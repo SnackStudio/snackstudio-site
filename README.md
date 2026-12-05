@@ -1,33 +1,35 @@
 # SnackStudio
 
-Vite + TypeScript, GSAP, Matter.js and on-device MediaPipe. No React, no 3D.
-
-## Development
-
-- `npm install`
-- `npm run dev`
-- `npm run build`
-- `npm run preview -- --port 4173`
-- `npx playwright install chromium` (one-time browser install)
-- `npm run format`
-- `npm test` (against the preview on port 4173)
-- `npm run audit` (against the preview on port 4173; Chrome required)
-
-Vercel uses `npm run build`, output `dist`, and the `/api/pantry` function. Configure the two server-only Upstash Redis variables in `.env.example` for the shared jar and anonymous ghost crumbs. Never expose Redis credentials in Vite variables. Without that service the local experience works and worldwide counts are not fabricated.
-
-Original supplied PNGs are in `public/brand`. The four requested vector originals, WORK.md, ESSAYS.md, recipient list, commissioned audio, and session footage were not supplied. Missing editorial content is visible on the site. See MECHANICS.md for implementation and limitations; deliverables/ contains submission materials and acceptance checks.
-
-Camera permission is explicit. Frames stay in memory and go only to a locally running landmark model. Model files and WASM runtimes are served from public/models and loaded only after opting in; see MECHANICS.md. Nothing from camera or landmarks is sent to the pantry API. Jaw landmarks estimate a bite; they cannot measure the actual cookie's bitten edge.
-
-## Deployment and review
-
-`vercel deploy --prod --yes --project snackstudio-site` publishes to the authenticated Vercel account. The custom domain must belong to that account before attaching it. GitHub publication uses a new `SnackStudio/snackstudio-site` repository; do not modify existing SnackStudio applications.
-
-`npm run build` creates a fingerprinted offline shell and a real 404 document. `npm run audit` measures a mobile profile. Supplied PNG files remain the source of truth; any compressed delivery copies must preserve their geometry.
+The website for SnackStudio, Zach Shallbetter's product and engineering studio in Spokane, WA. It is an interactive "edible" page: a cookie you bite, crumbs that fall under physics, and an opt-in camera mode that estimates a bite from your jaw. It is built with Vite and TypeScript, GSAP, Matter.js and on-device MediaPipe. No React, no 3D.
 
 ## Status
 
-The default branch currently holds only this README, the license and `.gitignore`. The application source, the `npm` scripts above and the deliverables are on the `feat/edible-studio` branch (draft pull request #1). The package is private and untagged, and the repository has no CI workflow. See MECHANICS.md on that branch for limitations.
+The default branch currently holds only this README, the license, `.gitignore` and the repository governance files. The application source, the `npm` scripts below, `MECHANICS.md` (the implementation record and its known gaps) and `deliverables/` are on the `feat/edible-studio` branch, in draft [pull request #1](https://github.com/SnackStudio/snackstudio-site/pull/1). The package is private and untagged, and the repository has no CI workflow. The site is a review build: some editorial content, commissioned audio and physical-run records were not supplied, and the pages say where content is missing.
+
+## Development
+
+From the `feat/edible-studio` branch:
+
+```bash
+npm install
+npx playwright install chromium   # one-time browser install
+npm run dev                       # local dev server
+npm run build                     # type-check, build, write the offline shell and a 404 page
+npm run preview -- --port 4173    # preview the build
+npm test                          # Playwright tests, against the preview on port 4173
+npm run audit                     # Lighthouse mobile profile, against the preview; Chrome required
+npm run format                    # Prettier
+```
+
+Vercel builds with `npm run build`, serves `dist`, and runs the `/api/pantry` function. The shared jar and anonymous ghost crumbs need the two server-only Upstash Redis variables listed in `.env.example`; never expose them as Vite variables. Without that service the site works locally and no worldwide counts are shown.
+
+## Camera and privacy
+
+Camera use is opt-in. Frames stay in memory and go only to a landmark model that runs in the browser; model files and WASM runtimes are served from `public/models` and load only after you opt in. Nothing from the camera or landmarks is sent to the pantry API. Jaw landmarks estimate a bite; they cannot measure the edge of a real bitten cookie.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Conduct, support and security: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md).
 
 ## License
 
