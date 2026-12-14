@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two taps for zero points · Snack Studio Journal</title>
+<meta name="description" content="Two starters exchange positions. The score stays put. On Monday only one lineup still has a substitute.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Draft Smarter · 4 min read</p><h1>Two taps for zero points</h1><p class="story-deck">Two starters exchange positions. The score stays put. On Monday only one lineup still has a substitute.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="Two foil-wrapped chocolate footballs trade places in cocoa powder." fetchpriority="high">
+</header><div class="story-copy"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running back</td>
+<td>Monday's running back</td>
+<td>Sunday's running back</td>
+</tr>
+<tr>
+<td>Flex</td>
+<td>Sunday's running back</td>
+<td>Monday's running back</td>
+</tr>
+<tr>
+<td>Bench</td>
+<td>Monday's receiver</td>
+<td>Monday's receiver</td>
+</tr>
+</tbody>
+</table>
+<p>That's the whole proposed change. Same players on the field, same player on the bench, same projected points. A lineup optimizer could spend a very productive afternoon proving that those two columns are equivalent. They stop being equivalent on Sunday afternoon.</p>
+<p>Draft Smarter had a version of this problem in its Today view. The starting lineup was already optimal and the app said there was nothing to do. A running back with a questionable designation played on Monday. Every running back on the bench played Sunday. There <em>was</em> a receiver available on Monday, but by then the only slot that would take him was occupied by somebody who'd already played. Nobody was missing from the roster. They were sitting in a particularly unfortunate arrangement of chairs.</p>
+<p>The table above strips the actual lineup down to three people. The flex slot in this example can take either a running back or a receiver. The running-back slot can only take a running back. Sunday morning, the two starters can trade positions without changing who plays. After Sunday's kickoff one of those starters is locked. If the late starter can play on Monday, both versions produce the same lineup. If he can't, one version can still put the receiver in. Our two taps purchase a decision the person doesn't yet have enough information to make.</p>
+<p>I'd be suspicious of a card that said “increase your projected points” here. I'd be equally suspicious of one claiming to know the chance of a player sitting out. The status comes from a provider. The product can name the designation, compare scheduled kickoffs, and inspect the eligibility rules for this particular league. That's enough to name the receiver who could go in. It would take quite a different source to say how likely you are to need him. The copy ends by telling the reader the starters and projected points stay the same, which is rather an important thing to tell someone you're asking to rearrange a winning lineup.</p>
+<p>There are plenty of ways for this recommendation to do more work than the person needs. If an eligible running back on the bench plays at the same time or later, the original slot already has a replacement. No card. If the supposed fallback has already played by the time the questionable starter kicks off, the arrangement buys nothing. No card. If either starter's game has already begun, we can't tell someone to make a change that required a time machine. An unknown kickoff isn't especially helpful either. The calculation needs to know which choices will still exist.</p>
+<p>Then there's the question that made the implementation more interesting: what if the Sunday starter is questionable too? It's possible to give the late starter a beautifully flexible slot by moving the earlier problem into a slot with no cover. The person now gets a confident explanation of how we solved half their problem. The code checks the partner's new slot for another available replacement who plays late enough for <em>him</em>. It excludes the receiver it already promised as Monday's fallback. You can't reserve the same chair for both people just because you wrote about them in separate paragraphs.</p>
+<p>The deadline on the recommendation belongs to the earlier kickoff of the two starters being exchanged. The decision about the receiver can wait until Monday. Those are two different clocks, and getting them mixed up would give somebody a thoughtful, fully explained recommendation a day after they could act on it. A useful card can therefore be quite specific about an action worth taking now even though the news everyone is waiting for hasn't arrived.</p>
+<p>I think this is a particularly nice problem for software meant for someone who doesn't already think in roster permutations. Explain “late-swap optionality” and we've given the reader some additional vocabulary to acquire before Sunday. Show the two names to exchange, identify the person who can then stand in, and tell them why the move expires, and they can decide whether it's worth two taps.</p>
+<p>The difficult part wasn't discovering a more lucrative combination of players. Nobody had to move up a ranking. It was noticing that a forecast about points had been asked a question about time. Both columns are worth exactly the same today. On Monday I'd quite like the one on the right.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/what-the-second-yes-means/"><img src="/journal/what-the-second-yes-means/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>What the second yes means <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

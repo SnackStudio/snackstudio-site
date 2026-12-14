@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The printer would like a unit · Snack Studio Journal</title>
+<meta name="description" content="InDesign returned a perfectly plausible number for the height of an A4 page. The ruler supplies the missing part.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Creative MCP · 4 min read</p><h1>The printer would like a unit</h1><p class="story-deck">InDesign returned a perfectly plausible number for the height of an A4 page. The ruler supplies the missing part.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="A precision caliper measures a rectangular cracker." fetchpriority="high">
+</header><div class="story-copy"><p>A new A4 page in InDesign is 70.157 tall. If that looks troublingly small, I left off the unit. So did the Creative MCP tool that returned it. The page was fine.</p>
+<p>Creative MCP connects creative applications to software that can call their tools. That puts a little distance between a person asking about a document and the part of the application that normally explains the answer. InDesign has rulers. Its users have expectations about those rulers. A text response saying the margins are 4.724 is an unusually effective way of leaving both behind.</p>
+<p>I've been thinking about the series of ordinary questions between installing one of these connectors and getting a number a designer can use. The questions come up at different desks. They have a habit of getting the same green check.</p>
+<p>At the first desk there's a Mac with a creative application and an existing client configuration. Installing a connector requires changing one part of that configuration. It may already list other servers and settings the installer has no business rearranging. The Creative MCP CLI edits the named registration, keeps the other entries and backs up an existing file before its first change in the run. That last qualification matters if several changes go into the same file. The useful backup is the one from before we arrived.</p>
+<p>An existing file containing malformed JSON is a particularly good test of the installer. Locally, the cheapest recovery would be to start with an empty object and write a nice fresh configuration. Our connector might work splendidly after such a repair. The other entries would have had a rather more eventful installation. The CLI reports the parse error and leaves the file alone. The person gets an actionable failure in the part of the system that actually failed.</p>
+<p>At the next desk the configuration is readable and names a program. Can the client launch it? A command that works in somebody's interactive shell has had the benefit of that shell's search path. The graphical client may have no idea where to find the same executable. The installer resolves an installed command to an absolute path when it can. That's a small courtesy to the person who would otherwise spend the afternoon demonstrating that, yes, the command <em>does</em> work on this Mac.</p>
+<p>There is a useful question the CLI can now ask the program directly. Start it, send the protocol's initialization request and read the server information it returns. Now we have a name and a version from the other end. We can also go one exchange further, call a tool, and distinguish an error reported by the tool from a successful response carrying text. That's real progress. We're at the point where we can get an answer out of the system. We'd still like to know what 70.157 means. <a href="https://creativemcp.com/start.html">Creative MCP setup</a></p>
+<p>A4 is 297 millimetres tall. InDesign supplied the bounds in picas, which made the number it returned quite ordinary. The connector had read the object model successfully and passed the numbers along unlabelled. Other tools in the same server used millimetres. A caller prepared to draw a mark at the bottom of the page could quite reasonably put it a long way from the bottom. Reading the bounds and margins in millimetres and labelling the result returns the missing piece of the ruler to the person at the far end.</p>
+<p>There's a cheap way to make a review of that fix meaningless. Check that the response contains four numbers. The old output had four numbers too. A more interesting document has known dimensions and a unit setting that will make an accidental assumption obvious. Ask for its bounds, read the units in the response, and see whether the resulting rectangle would actually cover the page. Suddenly a sheet of standard office paper makes a rather good piece of test equipment.</p>
+<p>Each of those little checks is worth having. The configuration backup can't tell us what the application measures. Looking at a sheet of paper can't tell us whether a new client's launcher will find the connector. If the installer reports which observation it actually made, someone standing at the next desk can start there. I would happily put a green check beside “InDesign answered.” I'd put the unit beside the number.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/the-chair-has-more-than-one-edge/"><img src="/journal/the-chair-has-more-than-one-edge/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>A chair, seen from here <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

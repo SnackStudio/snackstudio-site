@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040509">
+  <title>Snack Studio</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #040509 }
+    @media (prefers-reduced-motion: no-preference) { body.interactive { min-height: 250svh } }
+    main { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; touch-action: pan-y }
+    img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    img { object-fit: cover; object-position: 34% 50%; transform-origin: 34% 50%; transform: scale(calc(1 / .945)) }
+    canvas { opacity: 0; pointer-events: none }
+    canvas.ready { opacity: 1 }
+    .lander-lamp { display: none; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      canvas.ready + .lander-lamp { display: block; position: absolute; aspect-ratio: 1;
+        transform: translate(-50%,-50%); pointer-events: none; border-radius: 50%;
+        background: radial-gradient(circle, #fff5ce 0%, #ffbe6355 32%, transparent 70%);
+        animation: lamp-glow 5s ease-in-out infinite alternate; }
+    }
+    @keyframes lamp-glow { from { opacity: .06 } to { opacity: .58 } }
+    @media (prefers-reduced-motion: reduce) { canvas.ready { opacity: 0 } }
+  </style>
+  <script defer src="vendor/three/three.min.js"></script>
+  <script defer src="scene.js"></script>
+</head>
+<body>
+  <main aria-label="Snack Studio">
+    <img src="hero/opening-frame.jpeg" width="3061" height="1312" fetchpriority="high" alt="Two astronauts and a lander stand on a pink lunar ridge beneath Earth, with fragments floating beyond the cliff.">
+    <canvas aria-hidden="true"></canvas>
+    <span class="lander-lamp" aria-hidden="true"></span>
+  </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way does page eleven turn? · Snack Studio Journal</title>
+<meta name="description" content="Reverse a page turn and watch the lettering. Then read the panels in order.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Infinite Suite · 4 min read</p><h1>Which way does page eleven turn?</h1><p class="story-deck">Reverse a page turn and watch the lettering. Then read the panels in order.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="A wafer-paper book with a curling page." fetchpriority="high">
+</header><div class="story-copy"><p>Open a two-page spread and look for something asymmetrical. A bit of lettering will do. Keep your eye on it as you turn the page. The corner ought to travel the way your hand expects. The letters ought to remain letters. Now read the panels on the spread you just reached. You can get the first two things right and still deliver the punch line before the setup.</p>
+<p>Pages ten and eleven of the Kaito example in the Infinite Suite case study are a nice place to look. A contact sheet can show you the drawings. A spread tells you something about the relation between them. A turn adds another piece of information, which edge the reader can pick up to get to the next drawing. When a publisher delivers pages in one order and a reader lays them out in another, none of the individual pictures has to look broken. <a href="/work/infinite-suite/">The Kaito spread and reader study</a></p>
+<p><img src="/work/infinite-suite/page.webp" alt="Page ten of the Kaito sample chapter." /></p>
+<p>I'd be wary of writing “reverse the page” on a ticket for this. A person doing exactly what I asked could reverse the direction of progression, the arrangement of the spread, the surface of the paper, or the drawing printed on it. Only the last of those would give the illustrator an entirely new handedness. A letter in the drawing makes a better acceptance check than a particularly beautiful cloud.</p>
+<p>One part of the reader handles a right-to-left curl by flipping the geometry and compensating when it samples the page texture. Think of tracing a letter on a transparent sheet. Looking through the back gives you a mirrored letter. You can use essentially the same bent sheet to make a turn travel the opposite way, provided you account for which image coordinates end up on which part of the sheet. The renderer needs to know enough about direction to move the paper and enough about the art to leave the letter alone.</p>
+<p>There's another place to look for the direction of this particular book. It's in a database migration, several steps away from any page you could turn. A detection job carries a reading direction. When the table was introduced, the column required a value and supplied right-to-left if a writer omitted it. That's a plausible guess for manga. It's also a rather powerful thing to let a database guess about somebody else's book.</p>
+<p>By the time the job is created, ingestion has already resolved the publication's reading direction. The writer has it in the graph metadata and explicitly includes it when it queues the job. Going back through the implementation turned up exactly one writer. It already supplied the value. So the corrective migration drops the default, keeps the column required, and changes nothing in any existing row.</p>
+<p>I find that last detail worth sitting with. Nobody got a corrected page turn the morning that change went in. There wasn't a backlog of backwards books to fix. What changed was the experience of the next developer adding a way to enqueue a job. Omit the direction and the new job can't be written. With the old definition it would have gone through carrying an apparently authoritative answer. By the time somebody came looking, the invented answer would have been indistinguishable from one the publication actually supplied.</p>
+<p>The reader had provided a small demonstration of how easily it happens. An earlier implementation hardcoded left-to-right while the broker was already serving the work's real direction. The database offered right-to-left. Each default would have passed a perfectly reasonable demonstration using a sympathetic book. Giving them the same constant would have made for an admirably consistent error.</p>
+<p>There's an editorial consequence to all of this. The author gets to decide when the reader sees the reaction on the other side of a spread. If we present that reaction early, the artwork can arrive at full resolution, the page can curl convincingly under a finger, and we've still edited the scene. It's an odd amount of editorial power to hand to a fallback value.</p>
+<p>For a reader review I'd bring two works that read in opposite directions and at least one spread with lettering. I'd turn forward, turn back, and read the exchange the panels contain. For a storage review I'd leave the column out of a new job and want the write to fail. They look like entirely different reviews. Both give the book a say in which way page eleven goes.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/the-note-at-220/"><img src="/journal/the-note-at-220/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>The sound a picture makes <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

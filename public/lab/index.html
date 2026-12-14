@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snack Lab · Snack Studio</title>
+<link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/chapter.css">
+<script defer src="/chapter.js?v=instrument-split"></script>
+<link rel="stylesheet" href="/chapter-content.css">
+<script defer src="/lab-previews.js"></script>
+<script defer src="/lab-instrument.js"></script>
+</head>
+<body class="inside chapter-lab">
+<header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/">Journal</a>
+<a href="/lab/" aria-current="page">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/">Journal</a>
+<a href="/lab/" aria-current="page">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main>
+<div class="chapter-glide">
+<section class="mast" data-world="lab">
+<div>
+<p class="eyebrow">Snack Lab</p>
+<h1>A taste of what we’re trying<em>.</em></h1>
+<p class="deck">Working studies in interaction, camera movement, and spatial storytelling.</p>
+<a class="button pink" href="#content">Explore the lab <span aria-hidden="true">↓</span>
+</a>
+</div>
+<img class="scene-art" src="/layout/scenes/lab.webp" alt="" fetchpriority="high">
+<small class="scene-name">Popcorn Belt</small>
+</section>
+</div>
+<section class="chapter-row" id="content"><div class="chapter-lead"><p class="eyebrow">Playable study</p><h2>Cookie Moon landing<em>.</em></h2><p>Move your pointer across the ridge, then scroll toward the astronauts. Keep an eye on Earth as the ground slips beneath the camera.</p></div><a class="card" href="/concepts/landing.html"><img src="/hero/opening-frame.jpeg" alt="" loading="lazy"><span class="caption"><strong>Enter the landing</strong><small>Pointer and scroll study</small><b aria-hidden="true">↗</b></span></a></section><section id="workbench" class="catalog-section work-lab"><div class="catalog-heading"><div><p class="eyebrow">Workbench</p><h2>Try an experiment<em>.</em></h2><p>Play a tone, trace an edge, or explore a fractal here.</p></div></div><!-- lab shelf -->
+<div class="lab-shelf">
+<article class="lab-study lab-instrument"><h3>Audio Reactive Studio</h3><p>Shape a wave and hear its pitch.</p>
+<img src="/layout/catalog/audio-reactive.webp" alt="" loading="lazy">
+<canvas aria-hidden="true"></canvas>
+<div class="lab-controls" hidden><button type="button">Play tone</button>
+<label>Pitch <input type="range" min="110" max="440" value="220" step="1"><output>220 Hz</output></label></div>
+</article>
+<article class="lab-study lab-demo" data-demo="align"><h3>3D Object Align</h3><p>Slide the contour onto the chair.</p><div class="demo-stage"><img src="/layout/catalog/studio-chair.webp" alt="" loading="lazy"><canvas></canvas></div><div class="demo-controls"><label>Offset<input type="range" min="-50" max="50" value="24"></label></div></article>
+<article class="lab-study lab-demo" data-demo="portrait"><h3>Living Portrait</h3><p>Sweep the studio light across the portrait.</p><div class="demo-stage"><img src="/layout/catalog/studio-portrait.webp" alt="" loading="lazy"><i></i></div><div class="demo-controls"><label>Light angle<input type="range" min="0" max="100" value="65"></label></div></article>
+<article class="lab-study lab-demo" data-demo="tokens"><h3>Token Inspector</h3><p>Inspect the word tokens in a prompt.</p><div class="demo-stage"><div class="token-stream"></div></div><div class="demo-controls"><label>Prompt<input type="text" maxlength="140" value="A moon made of crumbs."></label></div></article>
+<article class="lab-study lab-demo" data-demo="fractal"><div class="study-caption"><h3>Fractal Explorer</h3><p>Dive into the edge of the Mandelbrot set.</p></div><div class="demo-stage"><canvas width="480" height="300"></canvas></div><div class="demo-controls"><label>Zoom<input type="range" min="0" max="100" value="20"></label></div></article>
+<article class="lab-study lab-demo" data-demo="trace"><h3>Blueprint Tracer</h3><p>Extract the edges of a studio photograph.</p><div class="demo-stage"><img src="/layout/catalog/studio-chair.webp" alt="" loading="lazy"><canvas></canvas></div><div class="demo-controls"><label>Sensitivity<input type="range" min="1" max="80" value="40"></label></div></article>
+<article class="lab-study lab-demo" data-demo="score"><div class="study-caption"><h3>Bardcore</h3><p>Audition a plucked tabletop score.</p></div><div class="demo-stage"><img src="/layout/catalog/tavern-lute.webp" alt="" loading="lazy"></div><div class="demo-controls"><label for="bard-scene">Scene</label><select id="bard-scene"><option>Tavern</option><option>Dungeon</option></select><button type="button">Play score</button></div></article>
+
+</div>
+<!-- end lab shelf --></section>
+</main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
+</html>
+

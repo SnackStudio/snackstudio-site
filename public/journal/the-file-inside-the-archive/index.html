@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owns the second folder? · Snack Studio Journal</title>
+<meta name="description" content="Two deliveries named artwork.zip, one corrected file, and a decision Finder leaves to Peel.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Peel · 5 min read</p><h1>Who owns the second folder?</h1><p class="story-deck">Two deliveries named artwork.zip, one corrected file, and a decision Finder leaves to Peel.</p></div>
+<img src="cover.webp" width="762" height="334" alt="An orange peel unwinds from the fruit in one continuous spiral." fetchpriority="high">
+</header><div class="story-copy"><p>Monday's delivery is called <code>artwork.zip</code>. So is Thursday's. Somewhere between the two, a designer has opened Monday's artwork, corrected the black plate, and left the correction in the folder beside the archive. On Thursday a new ZIP arrives under the old name. What should a double-click do?</p>
+<p>This is a hypothetical handoff, although the decision it forces is quite real. Peel is a Mac utility that opens archives in Finder. A person looking at its site gets a straightforward promise: the archive opens like a folder. The trouble with making something behave like a folder is that people will take you at your word. They put things in folders. They work there. Then they expect their work to be there on Thursday. <a href="https://filesunwrapped.com/how-it-works.html">How Peel works</a></p>
+<p>Start with Monday, before there's anything precious to lose. There are two ways Peel can deliver the experience of walking into an archive. Where macOS allows its filesystem extension, the archive can appear as a mounted volume. Finder can ask for a directory listing and subsequently for the contents of a file. On the other path, Peel materializes a browse folder. Both give the person filenames and an ordinary place to navigate. Only the latter has produced a directory of ordinary files that the app may later need to clean up.</p>
+<p>That distinction disappears remarkably quickly in Finder. An archive from a project export might contain a single outer directory bearing the project's name. The browse path can promote that directory so the person lands among the files they came for. From the desk, that's one fewer double-click. From the utility's side, it's another reason that comparing names won't settle whose folder this is.</p>
+<p>Consider four versions of Thursday.</p>
+<p><strong>The folder was there before Peel.</strong> The designer has their own <code>artwork</code> directory beside the ZIP. Its name is a perfect match. Peel checks whether it owns that folder and whether it belongs to this archive. If either check fails, the existing directory is somebody else's business. Peel can build its browse copy under Application Support. Opening the delivery needn't involve negotiating the fate of a directory the designer already uses.</p>
+<p><strong>It's Monday's archive again.</strong> Peel recognizes the browse folder, the source archive matches, and its recorded stamp still agrees. The decision in the code is to reuse the folder. This check comes <em>before</em> asking whether the person changed anything inside. There is no fresh delivery to reconcile. Reopening the same archive needn't trigger an inspection of the designer's edits.</p>
+<p><strong>The delivery changed and nobody touched the folder.</strong> This time the archive stamp differs. If the directory still represents the copy Peel built, it can move that copy to the Trash and make a new one beside the archive. The Trash is a meaningful implementation detail here. “Replace” in a flowchart leaves a surprising amount open to interpretation on somebody else's Mac.</p>
+<p><strong>The designer fixed the black plate.</strong> Same new archive, same familiar directory, one different fact. The browse folder contains work that didn't come from the archive. Peel releases the directory to the user. In the implementation, release means removing the marker and dropping the folder from tracking. The edited file stays in place. The fresh archive can open elsewhere. Nobody has to notice a warning at precisely the right moment to keep Monday's correction.</p>
+<p>Those four cases take only a handful of branches in the Swift code. The interesting part is the order. Same name gets no vote. Peel establishes that the folder is one it built for this archive. It asks whether the source changed. Only when replacement is a real possibility does it ask the more expensive and consequential question about changes inside. Clear Cache and routine maintenance have to respect the same ownership boundary. Otherwise a careful double-click policy buys protection until the next housekeeping pass. <a href="https://filesunwrapped.com/articles/browsing-an-archive-two-ways.html">Peel's account of its two browsing paths</a></p>
+<p>There's a second version of this decision that lasts only as long as it takes to open a large archive. Say I double-click it in Downloads and then move on to another Finder window while Peel is working. At completion, which window gets the result? Taking whichever window happens to be in front would make a fast archive feel native. A slow archive could send me halfway across my Mac in the middle of another task.</p>
+<p>Peel records the window identifier and the folder it showed when the open began. When the contents are ready, it can retarget that particular window if it still shows the archive's folder. If I've moved on, the result needs a different home. The folder comparison even has to account for two paths that name the same place. A trailing slash is a poor reason to open another window. A genuinely different directory is a very good one.</p>
+<p>Both decisions came out of a modest ambition. I wanted to open an archive where I was already working. On a clean machine with one Finder window and an untouched ZIP, almost any implementation can produce the right screenshot. The customer who gives the product its real specification is the one who edited something, downloaded another copy, and got on with their afternoon. On Thursday there should be two pieces of artwork: the one the printer just sent and the one the designer corrected. Only one of them remains Peel's to manage.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/the-dumbbells-in-the-hotel-gym/"><img src="/journal/the-dumbbells-in-the-hotel-gym/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Who put dumbbells in the hotel gym? <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

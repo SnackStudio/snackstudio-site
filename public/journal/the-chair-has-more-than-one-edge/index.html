@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chair, seen from here · Snack Studio Journal</title>
+<meta name="description" content="A chair can line up beautifully in a photograph and still be the wrong size. Start with its front foot.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">3D Object Align · 5 min read</p><h1>A chair, seen from here</h1><p class="story-deck">A chair can line up beautifully in a photograph and still be the wrong size. Start with its front foot.</p></div>
+<img src="cover.webp" width="762" height="335" alt="A slice of cheese drapes over a metal block, tracing its edges." fetchpriority="high">
+</header><div class="story-copy"><p><img src="/layout/catalog/studio-chair.webp" alt="A bent plywood chair against a plum background. Cyan light catches its left edge, pink light its right." /></p>
+<p>Look at the plywood along the front lip of the seat. It's possible to follow several layers of wood around the curve. Look a few inches farther back and a large part of the seat almost disappears into its own backrest. The color hardly changes there. A person still sees a chair with somewhere to sit. A program looking for changes in brightness has much better evidence for the individual plies than it does for the distinction between seat and back.</p>
+<p>This is the source image for two experiments on our Lab page. In 3D Object Align, a visitor slides a blue contour over the photograph. In Blueprint Tracer, a sensitivity control changes which edges survive. Both use the same chair and much of the same code. Spending a little time with that photograph explains why I'd keep both experiments, and why I wouldn't use either of their results to order plywood.</p>
+<h2 id="reading-the-print">Reading the print</h2>
+<p>Three details in the picture do different kinds of work.</p>
+<p>The first is the backrest against the dark background. That's a boundary between two things. If someone cuts out the chair to place it in another room, this is the sort of edge they'll want to keep. Most of the curve has a generous change in brightness, which gives the computer plenty to work with.</p>
+<p>The second is the plywood lip. Those thin stripes belong to one part. Following each of them produces a wonderful description of how the seat was made. It also produces several plausible lines for a tool that was asked for the front edge. Only the outermost one tells us where the seat ends. Turning up the sensitivity gives us more candidates just where we'd like a decision.</p>
+<p>The third is under the chair. Colored light falls across the floor and the feet cast shadows into it. Some of the changes in the floor are stronger than the changes across the pale wood. They deserve to appear in a drawing of this particular photograph. A model of the chair that took them along would arrive in its next room with a small piece of the previous floor attached.</p>
+<p>The code in the preview has one job across all three regions. It draws the image into a 480-pixel-wide canvas and converts color to a brightness estimate. Green contributes more than red, red more than blue. At each sample it adds the magnitude of the brightness change to the right and the change below. In the alignment view, a sum over ten gets a cyan mark. The other samples go transparent so the underlying photograph can show through. There is no step that asks which side of a mark is made of wood.</p>
+<p>To see how much the choice of subject matters, I repeated that calculation on a bilinear resize of the site's 900-by-600 image. In a 4,400-sample patch inside the pale backrest, three samples cleared ten. In a much smaller strip across the layered front lip, 523 of 1,260 cleared it. Raise the threshold to thirty and the backrest patch goes quiet. The lip still supplies 219 marks. These counts describe those two crops and that resampling method. A browser can produce slightly different counts. The concentration is what interests me. The most talkative part of the image is a narrow piece of laminated wood.</p>
+<h2 id="a-second-use-for-the-same-line">A second use for the same line</h2>
+<p>In Blueprint Tracer that concentration is something to explore. A visitor can vary the threshold and decide how much of the wood to draw. In the alignment card the threshold stays put. The contour moves as a single sheet. Slide it away, then bring it back while watching where the front foot meets the floor. That little corner gives the eye a place to judge errors in two directions. A long straight run can slide some distance along itself and still look quite convincing. <a href="/lab/#workbench">Both studies are on the Lab workbench.</a></p>
+<p>The alignment card has an unusually generous advantage. Its contour came from the image underneath it. The correct horizontal offset is known before the visitor touches the control. That's useful for teaching someone what registration looks like. It also means that an excellent result on this example says very little about our ability to position an independently built model.</p>
+<p>Suppose a furniture maker sends a model of a similar chair. Its front edge fits, the back rises to the right height, and from this camera the feet appear to land in sensible places. We still have a problem with scale. For an ideal perspective camera, image size depends on an object's size relative to its distance from the camera. Double both and the projected size can stay the same. An exact match at the backrest is consistent with two chairs of different sizes. The math that sends a known three-dimensional point into an image runs in a more accommodating direction than the question we're trying to answer. <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">OpenCV's camera model</a></p>
+<p>I'd ask the furniture maker for different evidence depending on what happens to the picture next. For a catalog composite from this viewpoint, the useful extra photograph might be the empty room, taken with the camera undisturbed. It would help separate the chair's shadow from the light already on the floor. For a replacement that actually has to fit under a desk, a seat-height measurement is worth more than another thousand points on its outline. For a shot that moves around the chair, I'd want another view far enough to one side to separate the legs that overlap here.</p>
+<p>All three jobs started with the same image. They stop agreeing at the first thing someone wants to do with the chair. That is where I'd put the next hour of work, before spending it persuading a blue line to hug the plywood a little tighter.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/before-the-cards-turned-over/"><img src="/journal/before-the-cards-turned-over/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Before the cards turned over <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

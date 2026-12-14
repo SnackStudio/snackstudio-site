@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sound a picture makes · Snack Studio Journal</title>
+<meta name="description" content="What a Chladni plate, a piece of chocolate and a browser oscillator can each tell you about sound.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Audio Reactive Studio · 5 min read</p><h1>The sound a picture makes</h1><p class="story-deck">What a Chladni plate, a piece of chocolate and a browser oscillator can each tell you about sound.</p></div>
+<img src="cover.webp" width="1500" height="830" alt="A colorful nebula stretches through dark space." fetchpriority="high">
+</header><div class="story-copy"><p>We put salt on a chocolate bar because I wanted a picture for a sound article. By the end there was a tuning fork on the counter, a broken square so the chocolate would read as chocolate, and an arrangement of salt crystals that could have taken a patient food stylist most of the morning. The picture had acquired every object needed to explain the idea. It still looked staged. We used a nebula.</p>
+<p>The odd part is that the reference images needed almost no explanation. A square of black metal. A little pale grit. A frequency written above it. At one setting the grains made loops around the middle. At another they traced a set of little enclosures across the plate. The tabletop was unremarkable. Nobody had gone to much trouble with the lighting. I found them considerably more interesting than the chocolate.</p>
+<p>I've been trying to pin down what survived in those poor pictures and went missing in our rather expensive-looking one. It has something to do with what a person is entitled to infer from a mark.</p>
+<p>On a Chladni plate, grains collect where the plate moves least. A bow or a mechanical driver supplies the energy. The plate can vibrate in several different arrangements, with lines that stay relatively still between regions of greater motion. The grains migrate until some of those lines become visible. Harvard's demonstration uses a particularly nice intervention: a fingernail held at a point on the rim makes that point a node. Moving a finger changes which patterns the demonstrator can excite. Suddenly the person's hand belongs in the account of the picture. <a href="https://sciencedemonstrations.fas.harvard.edu/presentations/chladni-plates">Harvard's Chladni plate demonstration</a></p>
+<p>There's a small trap in putting a frequency above the result. It's tempting to read a figure as the shape of that note. The plate has dimensions, a material, a support and a place where someone is holding it. Another plate has its own modes. Harvard lists an 830 Hz bow-tie figure for one large plate and a sequence of other frequencies for other figures on that apparatus. That's enough information to try a setting on their rig. It would be a peculiar instruction to give a chocolatier. <a href="https://sciencedemonstrations.fas.harvard.edu/presentations/big-chladni-plate">Large-plate settings and apparatus</a></p>
+<p>The failure of our cover was more interesting than its appearance. A photograph of the real demonstration inherits a history. Someone excited the plate, the grains moved, and the camera recorded where they settled. In the chocolate image the crystals occupied their places because we asked for a picture with crystals in those places. Adding a tuning fork improved the account of how they <em>might</em> have got there. It couldn't supply the missing event. An invented nebula asks considerably less of its caption.</p>
+<p>There's a much smaller version of that question inside Audio Reactive Studio. It lives on the Lab page and has a button, a pitch slider, and a colored drawing. Its starting value is 220 Hz. With sound enabled, moving the slider to 440 takes the note up an octave. Moving it back down with the button off still changes the drawing. It's an easy thing to try before deciding what the drawing represents. <a href="/lab/#workbench">Play the study.</a></p>
+<p>Underneath that card are two clocks. The audio clock belongs to the browser's audio system. Pressing Play creates an oscillator, sends it through a gain control and connects the result to the audio output. A slider movement gives the running oscillator a new target frequency. The code uses a time constant of 15 milliseconds to approach the target. That distinction matters when describing the control: 15 milliseconds sets the rate of approach, rather than a deadline at which the pitch jumps. Starting and stopping have their own short gain changes so the experiment can come in and out gently. <a href="https://www.w3.org/TR/webaudio-1.0/#dom-audioparam-settargetattime">Web Audio automation</a></p>
+<p>The drawing runs on the display clock. Twenty-eight lines cross a canvas, each a little displaced from its neighbor. The pitch value sets how many folds fit across the width. The animation timestamp advances their phase. Those are separate decisions. Doubling the pitch packs twice as many cycles into the drawing; the phase still advances at the same rate. There's enough correspondence to see which way the slider went. Counting crests drifting past a spot on the screen would be a terrible way to tune a guitar.</p>
+<p>That independence buys something I wouldn't want to give away. With reduced motion enabled, the picture can hold still between adjustments and the oscillator can carry on playing. When the card leaves the viewport or the document goes into the background, the implementation stops the tone. That makes a surprising amount of difference to the etiquette of a portfolio page. A person can try a note, scroll down to inspect a chair and reasonably expect the chair to be quiet.</p>
+<p>It would also be possible to make a different instrument. If the question were “what came out of this signal chain?”, the drawing could sample the audio after the gain control. A gain of zero should then leave a flat trace even when the oscillator is busy. If the question were “what can I hear at this desk?”, even that trace would be upstream of the speakers, the room and the microphone needed to hear them. Each version gives the picture a different place to get its information. The ingredients can look almost identical on a project card.</p>
+<p>For this little study, the interesting part is already available to anyone willing to press the button. There's a note, and moving one control changes the note. The drawing gives the hand something to work with. The nebula gets to be the cover. Somewhere along the way I was trying to make a piece of chocolate do all three jobs.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/ninety-over-one-fifty/"><img src="/journal/ninety-over-one-fifty/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Ninety over one fifty <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

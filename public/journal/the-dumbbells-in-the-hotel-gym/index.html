@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who put dumbbells in the hotel gym? · Snack Studio Journal</title>
+<meta name="description" content="A room with one treadmill produced a dumbbell workout. The missing equipment was hiding in an empty list.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">CanDo · 4 min read</p><h1>Who put dumbbells in the hotel gym?</h1><p class="story-deck">A room with one treadmill produced a dumbbell workout. The missing equipment was hiding in an empty list.</p></div>
+<img src="cover.webp" width="762" height="335" alt="A dumbbell rests beside two tracks in cocoa powder." fetchpriority="high">
+</header><div class="story-copy"><p>A hotel gym with one treadmill produced a dumbbell workout. The equipment list in CanDo had started with everything the person hadn't ruled out. Nobody had ruled out dumbbells. Somewhere between those two sentences we furnished a room.</p>
+<p>There's a particular indignity to discovering this at the start of a workout. The app has already done the enjoyable part. It has arranged a session, put the movements in order, and given Miranda, our illustrated companion, something to demonstrate. The person standing next to the treadmill is the only participant who can see the problem. Now they get to do some setup.</p>
+<p>I like this bug because you can reproduce the interesting part without a camera, a recommendation model, or even a workout. Put three things in a catalogue. Give the person an empty inventory. Ask which things are available. Our first regression test expects an empty list. The old behavior could have supplied a pretty good demonstration of the other screens.</p>
+<p>A catalogue makes for a wonderfully cheap first inventory screen. Each piece already has an ID and a display name. Take six of those, put a switch beside each one, and the app and the person ostensibly have a shared vocabulary. The trouble comes when the screen closes. A switch the person never touched starts to look remarkably like an answer. Which answer depends on which way the designer happened to draw the switch.</p>
+<p><img src="/work/cando/equipment.webp" alt="CanDo waiting for an equipment photo." /></p>
+<p>CanDo gets equipment from several places. You can identify something in a scan, choose it from the catalogue, or type in an item the camera missed. A kettlebell entered through any of the three ought to buy you exactly one kettlebell's worth of planning. There's a test that makes the trip all three ways and compares the resulting lists. It's an unusually good specification for an interface you can't see. You could replace every pixel of the confirmation screen and still owe the person that result.</p>
+<p>Then try a squat rack. An earlier representation could express only the six catalogue entries. It didn't matter how beautifully the camera recognized the rack if the handoff to planning required one of six IDs and none of them meant squat rack. A manual entry has the same problem. This is where “you can always correct the scan” tends to get a little optimistic. A correction that survives only until you leave the screen is a very elaborate way of dismissing somebody.</p>
+<p>The revised inventory keeps confirmed catalogue entries and can carry equipment outside the catalogue. If the scan suggests a weight plate and a treadmill and the person rejects the plate, the planner gets the treadmill. If the scan says “Dumbbell,” the person adds “dumbbells,” and the catalogue switch for dumbbells is on, the planner gets one entry. That's agreement on a kind of equipment. It tells us nothing about the number of dumbbells in the room, their weight, or whether someone else is currently using them. I wouldn't try to extract any of those facts from capitalization.</p>
+<p>My favorite test takes a small detour through tomorrow. Save a room containing dumbbells, a squat rack, and a treadmill. Load the saved inventory and compare it with a fresh scan of the same equipment. The loader has some bookkeeping to do. It routes entries it recognizes back to catalogue choices and carries the others as additions. From the workout's end of the arrangement, both trips should deliver the same three things. That's the moment a saved gym earns its place in the product. It saves the person another walk around the room with a camera.</p>
+<p>There's still an honest limit to that convenience. A saved list describes a previous visit. A rejected detection might be a towel the camera mistook for something else, or a perfectly real piece of equipment the person can't use today. We don't need a theory of towels to leave that item out of today's plan. We <em>would</em> need more information before declaring that the hotel doesn't own one.</p>
+<p>Most of the visual attention on a fitness app goes to the movement. It makes sense. There's a character, a body in motion, a piece of instruction you can assess by watching. A great deal of the work of making that screen credible happens one step earlier, in the small, fairly dull-looking list of things the person agreed were there. In the hotel case the correct list is one line long. Quite a respectable size for a gym inventory.</p>
+<p><a href="/work/cando/">CanDo Workout, including its equipment and planning screens</a></p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/which-way-does-page-eleven-turn/"><img src="/journal/which-way-does-page-eleven-turn/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Which way does page eleven turn? <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

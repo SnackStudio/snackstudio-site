@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>There&#x27;s an accent on the second letter · Snack Studio Journal</title>
+<meta name="description" content="A five-letter word travels from a Mac keyboard to an Apple TV. The difficult part is knowing what’s already in the box.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Couch · 4 min read</p><h1>There&#x27;s an accent on the second letter</h1><p class="story-deck">A five-letter word travels from a Mac keyboard to an Apple TV. The difficult part is knowing what’s already in the box.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="Chocolate and citrus peel form an accented letter." fetchpriority="high">
+</header><div class="story-copy"><p>The test word in Couch is <em>héllo</em>. Five letters, one accent, no particular reason to go hunting through the Apple TV catalogue for it. On the Mac it becomes a binary property list. There's a second property list in the test, made in Python with pyatv. Decode both, compare what they contain, and a little piece of a living-room remote can be checked without turning on the television.</p>
+<p>The thing I want in the living room is much less interesting. Someone has already entered half a title with the TV remote. I have a Mac keyboard within reach. I'd like to finish the title. If the text box on my Mac opens empty, I now have two screens and no particularly good reason to believe either one.</p>
+<p>Couch is a Mac menu-bar and Control Center remote. Its text entry card appears when the Apple TV has a focused field. For ordinary text, the card starts with what the television says is there. It keeps a local editable string and a second string representing the text it last synchronized or submitted. Populating the box sets both. That way the Mac can show three existing letters without interpreting their appearance as a request to type the same three letters again.</p>
+<p>For a simple example, give the TV the word <em>star</em>. Seeing <em>star</em> appear on the Mac costs zero new letters. Add an <em>s</em> at the end and the remote can send just the <em>s</em>. Move the cursor to the beginning and change <em>star</em> to <em>guitar</em>, and appending the difference would be a curious way to spell guitar. The implementation compares the old string with the beginning of the new one. When the new text extends the old it sends the suffix. For a different edit it replaces the field. Clear is the particularly economical case where the replacement has nothing to insert.</p>
+<p>It would be possible to build a more elaborate editor around positions, ranges and cursor motion. The prefix check covers a surprising amount of what someone wants from a borrowed keyboard. It also makes a fairly legible promise about a correction in the middle. Replace the text with what the person can see. There's a cost: at the protocol level replacement involves a clear followed by an insert. Those are two operations, and the network can stop cooperating between them. A local string that remembers the last submission isn't a receipt from the television.</p>
+<p>Order matters even in the straightforward case. The person typing <em>stars</em> does not pause between keys to give the network a sporting chance. In the remote store, each queued edit waits for the previous typing task. If a replacement and a suffix are both headed for the same field, getting them there in order is a good deal more important than shaving a few milliseconds off either trip. It would be particularly unfortunate for the delayed half of a correction to undo the letter you could already see.</p>
+<p>A television can also move focus from one field to another. Both fields might contain exactly the same text. A password field might tell the remote nothing useful about its contents at all. The card synchronizes when it appears and when the field session identifier changes. A secure field starts blank on the Mac. That blank is a decision about what the companion interface should expose. The appearance of the box alone doesn't issue a clear operation to the TV.</p>
+<p>Back to <em>héllo</em>. The reference fixture has a known session identifier, sixteen bytes running from zero through fifteen, and a known insert operation. Couch constructs its own payload in Swift. Comparing decoded property lists lets the two encoders disagree about details that don't change the message. It still catches an operation, session or string encoded differently in the data the recipient will read. Credit for the reference matters here: pyatv supplies an independent account of how this conversation works. Passing a word from one half of our own implementation into the other would be a much more agreeable witness. <a href="https://pyatv.dev/">pyatv</a></p>
+<p>What would I still want from a sofa test? Start a search with the TV remote. Continue it on the Mac. Correct the first letter, clear the box, then move to another field with the TV remote in hand. The little protocol fixture can tell me a good deal about how the accent travels. Only the two screens will tell me whether a person can finish typing without thinking about which machine owns the word.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/three-correct-answers/"><img src="/journal/three-correct-answers/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Three right answers, eight days off <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

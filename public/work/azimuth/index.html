@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZIMUTH · Snack Studio</title>
+<link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/chapter.css">
+<link rel="stylesheet" href="/chapter-content.css">
+<script defer src="/work/azimuth/compare.js"></script>
+
+<link rel="stylesheet" href="/work/cases.css">
+<script defer src="/work/cases.js"></script>
+</head>
+<body class="inside chapter-work case-study">
+<header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/" aria-current="location">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/" aria-current="location">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main>
+<section class="case-hero"><img class="case-back" src="orbital-hero.webp" alt="" fetchpriority="high">
+<div class="case-heading"><a href="/work/">← All work</a><h1>Azimuth<em>.</em></h1><p>A real-time world renderer for Earth and near space.</p><a class="button pink" href="#experience">Explore the layers ↓</a></div>
+<nav aria-label="On this page"><a href="#section-1">Overview</a><a href="#experience">Experience</a><a href="#section-2">Technology</a><a href="#use">Applications</a></nav></section>
+<section class="chapter-row " id="section-1"><div class="chapter-lead"><p class="eyebrow">Overview</p><h2>The world, as it is.<br><em>In real time</em><em>.</em></h2><p>Azimuth began as a way to put flight tracks in context. Terrain, cloud cover, and a time-dependent sky put a flight back where it happened.</p></div>
+<figure class="case-viewer"><img class="view-frame" src="/work/azimuth/cloud-light-b.webp" alt="Renderer capture showing sunlit clouds along the limb of Earth.">
+<div class="view-options" aria-label="Choose a view"><a href="/work/azimuth/cloud-light-b.webp" data-caption="Renderer capture showing sunlit clouds along the limb of Earth." aria-label="View Cloud light"><img loading="lazy" src="/work/azimuth/cloud-light-b.webp" alt=""><span>Cloud light</span></a><a href="/work/azimuth/orbital-hero.webp" data-caption="Orbital illustration composed from Azimuth’s surface, cloud, and night textures." aria-label="View Orbital view"><img loading="lazy" src="/work/azimuth/orbital-hero.webp" alt=""><span>Orbital view</span></a><a href="/work/azimuth/client-hero.webp" data-caption="The Blue Skies Matter site opens with the embedded Azimuth globe." aria-label="View Blue Skies Matter"><img loading="lazy" src="/work/azimuth/client-hero.webp" alt=""><span>Blue Skies Matter</span></a></div><figcaption aria-live="polite">Renderer capture showing sunlit clouds along the limb of Earth.</figcaption></figure></section>
+<section class="chapter-row case-wide" id="experience"><div class="chapter-lead"><p class="eyebrow">Experience</p><h2>Explore a living system<em>.</em></h2><p>Inspect the Earth textures, then compare two cloud-lighting passes captured from the same camera position.</p></div>
+<div class="orbit-cards">
+<article><h3>Scale</h3><p>Move closer to the surface.</p><div class="orbit-window zoom"><img src="/work/azimuth/full.webp" alt="" loading="lazy"></div><label>Magnification <input id="orbit-zoom" type="range" min="1" max="3" step=".05" value="1"></label></article>
+<article><h3>Day and night</h3><p>Blend the two source maps.</p><div class="orbit-window blend"><img src="/work/azimuth/surface.webp" alt="" loading="lazy"><img src="/work/azimuth/lights.webp" alt="" loading="lazy"></div><label>Night lights <input id="orbit-night" type="range" min="0" max="100" value="35"></label></article>
+<article><h3>Data layers</h3><p>Inspect an individual texture.</p><div class="orbit-window layers"><img src="/work/azimuth/clouds.webp" alt="" loading="lazy"></div><label>Texture <select id="orbit-layer"><option value="clouds">Clouds</option><option value="surface">Surface</option><option value="lights">City lights</option></select></label></article>
+<article><h3>Cloud lighting</h3><p>Compare two renderer passes.</p><div class="compare"><img src="cloud-light-a.webp" alt="First cloud pass"><img class="after" src="cloud-light-b.webp" alt="Revised cloud pass"><i></i></div><label class="compare-control" hidden>Split view<input type="range" min="0" max="100" value="50"></label></article>
+</div></section>
+<section class="chapter-row " id="section-2"><div class="chapter-lead"><p class="eyebrow">Technology</p><h2>Real science.<br>Real time<em>.</em></h2><p>The renderer combines surface imagery, weather fields, and a clock. These four views isolate the textures used for this orbital illustration.</p></div>
+<div class="layer-stack"><figure><img src="/work/azimuth/surface.webp" alt="" loading="lazy"><figcaption>Surface<small>Daytime imagery</small></figcaption></figure><figure><img src="/work/azimuth/clouds.webp" alt="" loading="lazy"><figcaption>Cloud cover<small>Cloud texture</small></figcaption></figure><figure><img src="/work/azimuth/lights.webp" alt="" loading="lazy"><figcaption>City lights<small>Night imagery</small></figcaption></figure><figure><img src="/work/azimuth/full.webp" alt="" loading="lazy"><figcaption>Composite<small>Light & atmosphere</small></figcaption></figure></div></section>
+<section class="chapter-row " id="use"><div class="chapter-lead"><p class="eyebrow">Applications</p><h2>From flight deck to film<em>.</em></h2><p>A single planetary view serves different readers. The flight console follows telemetry. Blue Skies Matter uses the globe to tell its story.</p></div>
+<div class="case-applications">
+<a href="cloud-light-b.webp"><img src="cloud-light-b.webp" alt="" loading="lazy"><strong>Renderer research ↗</strong><span>Inspect the revised light on the cloud tops.</span></a>
+<a href="client-hero.webp"><img src="client-hero.webp" alt="" loading="lazy"><strong>Blue Skies Matter ↗</strong><span>See the globe in the opening shot of the site.</span></a>
+<a href="#experience"><img src="orbital-hero.webp" alt="" loading="lazy"><strong>Interactive exploration ↓</strong><span>Isolate imagery, clouds, and city lights.</span></a>
+</div></section>
+<a class="case-next" href="/work/infinite-suite/"><span>Next project</span><strong>Infinite Suite ↗</strong><span>Manga reader</span></a>
+</main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
+</html>
+

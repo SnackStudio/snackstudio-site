@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The command that already ran · Snack Studio Journal</title>
+<meta name="description" content="The repair ran. The verification ran. The final report timed out. What exactly should Resume do?">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Pretzel · 4 min read</p><h1>The command that already ran</h1><p class="story-deck">The repair ran. The verification ran. The final report timed out. What exactly should Resume do?</p></div>
+<img src="cover.webp" width="762" height="336" alt="A pink plane of light cuts across the loops of a salted pretzel." fetchpriority="high">
+</header><div class="story-copy"><p>Two local model runs in Pretzel made their approved repairs. Each went back and read the result. Each then timed out trying to write the final report. This leaves a slightly awkward question for a terminal application with a Resume button. Which part would you like to do again?</p>
+<p>Pretzel has a graphical composer as well as a terminal. You can write a shell command, leave it half finished, and work on a separate draft for an agent. A shell draft can also become a named recipe. None of this requires a model. There's a native integration check that inserts a recipe and watches the raw terminal input to establish a fairly modest fact about the operation. Nothing was sent.</p>
+<p>An empty observation is the right result here. Someone inserting six lines may need to change line four. Someone pasting Unicode into a shell draft is entitled to get the same text back when they save and reopen it. Undo should undo the insertion. If a recipe arrived at a live prompt with a trailing newline, undo in the composer would be an interesting service to offer after the command had already run.</p>
+<p>Running a recipe separately is a different interaction. The person chooses a project and can see the exact command and its timeout. The approved operation acts on a staged copy. A supported text change can come back as a candidate for review against the live file. That makes it possible to say yes to trying a command and then, entirely reasonably, say no to keeping the edit. It also gives us something more useful than a transcript when the run is interrupted. The staged change can outlast the explanation of how it got there.</p>
+<p>Suppose I save a recipe with a typo, start a task, notice the typo in my library and correct it. There are now two legitimate versions of the command. I want the corrected one next time I insert the recipe. For the task I already approved, I want the misspelling. Reconstructing that task by looking up the newest command with the same name would quietly change the work under review. Deleting the recipe would be even more peculiar. It would allow a little library housekeeping to erase the account of an operation that had already happened.</p>
+<p>Pretzel binds the recipe's ID, revision, name, body and timeout into the accepted task. Editing the library leaves that snapshot alone. Editing from two open copies of the catalogue uses an expected revision, so an older editor can be told that the item changed rather than silently replacing the newer text. Those are different jobs for a revision number. One keeps an agreement still. The other gives an editor a chance to catch up.</p>
+<p>Now come back to Resume. If the stored history already contains the observation for that exact recipe command, the recipe planner can produce the report without proposing the command again. An unknown outcome is a harder case and goes through reconciliation. Knowing that the interface never received a reply doesn't tell us the worker never received the request. There's no amount of enthusiasm for a retry that makes those the same event.</p>
+<p>The two timed-out runs involved a model, so success on the provider-free recipe path wouldn't settle them. The old failure handling marked a run failed and omitted an otherwise confirmed worker-end record. In the revised behavior the observed actions and checkpoints survive a reporting failure. Successful cleanup gets its own record. The user gets a paused task with an error summary. It would be possible to generate something friendly-sounding there. It would have to answer for a report the model never actually delivered.</p>
+<p>I like that a recipe with an observed exit code also pauses for inspection. A zero tells us what the process reported. If what I asked for was a paragraph repaired without touching its neighbor, the paragraph and its neighbor are available to read. That's a pleasantly inexpensive review compared with deciding whether a second execution might undo the first.</p>
+<p>There's a temptation to give every item in an interrupted workflow the same large button. Continue is a lovely short word. In a text editor it can mean put the cursor back. In a report it can mean finish the sentence. At a terminal it can mean do the thing again. The most useful work in this corner of Pretzel has been figuring out which of those verbs the person still owes us. Sometimes all that's left is a sentence.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/keeping-earth-in-place/"><img src="/journal/keeping-earth-in-place/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Keeping Earth in place <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

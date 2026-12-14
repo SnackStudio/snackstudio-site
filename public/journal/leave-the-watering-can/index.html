@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave the watering can where it is · Snack Studio Journal</title>
+<meta name="description" content="Two full moisture meters. One plant grows four times faster. Look below the surface of a garden tile.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Habitat · 4 min read</p><h1>Leave the watering can where it is</h1><p class="story-deck">Two full moisture meters. One plant grows four times faster. Look below the surface of a garden tile.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="A seedling grows from a slice of wet seeded bread." fetchpriority="high">
+</header><div class="story-copy"><p>I'd like to give you two beds in Habitat. Same plant, same weather, same soil quality, same hour of the day. There are no weeds in either bed. In the first, surface and shallow soil moisture are both at eighty percent. In the second they're both at a hundred. Which plant grows faster?</p>
+<p>The first one, by a factor of four. A person who has watered a houseplant to death may consider this an extravagant amount of simulation to arrive at familiar advice. The arithmetic is a little stranger than the advice, though. Both plants are getting full credit for the water.</p>
+<p>Habitat stores surface and shallow moisture separately. For the ordinary growth calculation it takes six tenths of the surface reading and seven tenths of the shallow reading, adds them, and caps the supply at one. Eight tenths in both places gives 1.04 before the cap. One in both gives 1.3. On the moisture-supply part of the calculation, the two beds are tied. If you gave a player one tidy meter for that number, both meters would be full.</p>
+<p>The second bed also satisfies a separate condition. Surface moisture is above ninety percent <em>and</em> shallow moisture is above eighty-five. Waterlogged roots get a quarter of the otherwise calculated growth. The first bed crosses neither threshold. All the other terms in this little experiment are equal, which is how a pair of identical moisture meters produce plants growing four to one. This is a description of the garden in the game. I wouldn't suggest digging up a real fern in search of the eighty-six percent switch.</p>
+<p>What I like about the tile inspector is that it can let both observations stand. The growth calculation can return the factors behind its result, including available moisture and waterlogging. A player can inspect the bed and see that the root zone has plenty of water and that saturation is slowing growth. If the inspector collapsed that to “poor growing conditions,” the watering can would still be sitting there looking very much like the solution.</p>
+<p>We could make the meter itself more complicated. Give it a sweet spot, turn the top end red, put a little plant face at the far right that looks increasingly worried. That would communicate a general relationship beautifully. It would also invite a new mistake. Surface moisture can be high while shallow moisture lags behind. The waterlogging check requires both. A single meter with a red end can't distinguish every arrangement of two depths, any more than the average temperature of a refrigerator and an oven tells you where to keep the butter.</p>
+<p>Once the plant grows slowly, several explanations become available. A weed on the plant's own tile multiplies one part of the calculation by 0.55. A weed in a neighboring cardinal tile supplies a separate factor of 0.8. Night changes the available light. Pulling a weed and checking the result after sunset is therefore a perfectly good way to confuse yourself, particularly if you expect the whole garden to hold still while you investigate. A comparison that fixes the hour and changes one tile has a much better chance of telling you what that weed did.</p>
+<p>There is even a reason to resist calling every consequence of slow growth “less activity.” Habitat calculates a depletion speed before applying the neighboring-weed and waterlogging factors to the final growth speed. Soil quality uses the depletion figure. If you assumed that a plant growing at one quarter speed necessarily exhausted the bed at one quarter speed, you'd make a prediction the implementation doesn't support. For a garden somebody can return to later, that's a meaningful difference. Time has been doing more than advancing a progress bar.</p>
+<p>I think this is where a simulation can afford to be fairly opinionated and still play fair. The coefficients are choices. You could argue for a gentler penalty or a smoother onset, and the two beds above would be a good place to start that conversation. The obligation is to let the person understand what happened in the particular garden we gave them. In this bed, at this hour, the plant already has all the water it can use. Put the can down and let the soil drain.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/a4-in-picas/"><img src="/journal/a4-in-picas/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>The printer would like a unit <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty times the sunlight · Snack Studio Journal</title>
+<meta name="description" content="Turning up the sunlight thirtyfold barely changed the picture. Following one cloud through the renderer explained why.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Azimuth · 5 min read</p><h1>Thirty times the sunlight</h1><p class="story-deck">Turning up the sunlight thirtyfold barely changed the picture. Following one cloud through the renderer explained why.</p></div>
+<img src="cover.webp" width="763" height="335" alt="A popcorn cloud casts a shadow across Earth." fetchpriority="high">
+</header><div class="story-copy"><p>At thirty times the intended strength, the sunlight on Azimuth's cloud tops looked about the same. There are occasions when an effect in a renderer really is too subtle to judge by eye. Thirty times seemed a reasonable place to stop having that discussion.</p>
+<p>The height texture was bound. The control value reached the shader. The application could report both facts, and both facts were true. The cloud code still had one more place to go before it could put light on a pixel. The failure was in the instructions the graphics card actually received.</p>
+<p>Azimuth uses Three.js to draw Earth. To add its own cloud lighting, the renderer took a piece of the library's shader source and inserted some instructions just before the final color went out. It located the insertion point by looking for a particular bit of text. The version of Three.js in the application didn't contain that text. JavaScript did precisely what it promises when a string replacement finds no match. It returned the original string.</p>
+<p>That is a perfectly good shader. It compiles. It draws Earth. It can draw a rather lovely Earth, which is inconvenient when the thing under investigation is a few minutes of additional sunlight on a high cloud. The same missing insertion point had also swallowed an earlier dawn-light effect. Two plausible controls, one perfectly serviceable planet, nobody obliged to throw an error.</p>
+<h2 id="the-first-picture-that-changed">The first picture that changed</h2>
+<p>The fix put the instructions immediately before the color assignment that this version of the library actually used. At one fixed view, with the same cloud composite, the two settings now differed across 28.2 percent of the image. Every changed pixel got brighter. The color moved in the expected warm direction.</p>
+<p>That was good news for about half a sentence. The light was supposed to pick out a narrow strip of high cloud over ground that had already gone dark. More than a quarter of the picture had acquired a warm wash. The comparison finally established that the control worked. It also made it quite difficult to keep the result.</p>
+<p>The reason to do this at all is visible from an airplane. The ground can lose the sun while the top of a cloud still catches it. From orbit, a whole collection of clouds at different heights ought to lose that light at different places. If the renderer gives every cloud the ground's sunset, the useful information in a cloud-height field disappears at exactly the moment it would be easiest to see.</p>
+<p>Two heights from the renderer tests give that some scale. A low deck with its top 113 meters up can remain in direct sun for about 38 kilometers past the ground's sunset line. A top at 11.8 kilometers can stay lit for about 387 kilometers. Those are distances along the ground in the model. They come from tracing a ray past the curve of Earth. They aren't distances measured from a photograph, or a promise that a real observer will see bright orange cloud for the entire strip. An increasingly long path through the atmosphere has something to say about how much light arrives.</p>
+<p>The difference between those decks is about 350 kilometers. A flight track was one of the original reasons for building Azimuth. Getting the plane to the right coordinates is only part of putting a flight back where it happened. An airplane over dark ground and an airplane above cloud still in sunlight can occupy the same spot on a flat map.</p>
+<h2 id="two-things-wrong-with-one-sunset">Two things wrong with one sunset</h2>
+<p>A later investigation started with a warm wedge and a kind of directional smear. Seen together, they looked enough like one rendering problem to invite one fix. The more useful decision in that investigation was made before anybody changed the image. The two proposed causes had to predict <em>where</em> their changes would show up.</p>
+<p>The cloud-top light should do most of its work near twilight. A control that changes the apparent form of the clouds should also affect clouds in full daylight. The comparison held the camera and time still and changed each control separately. Then it counted changed pixels in different parts of the globe. That last step matters. A full-frame difference can tell us that two images disagree. It loses the distinction the experiment was designed to find.</p>
+<p>Switching off the cloud-top contribution changed 2.53 percent of the visible disc in that view. Inside the twilight band, 6.87 percent changed. Switching off the cloud shaping changed 6.16 percent across the disc and less than one percent in twilight. On the fully lit side, the shaping control changed 13.35 percent. The top-light control changed zero. Two things really had been happening in the same sunset.</p>
+<p>One proposed explanation still failed. It had seemed possible that the light was running away as the viewing angle became shallow. Grouping the pixels by the sun's elevation showed a bounded effect. In that capture, it vanished outside the interval from four degrees below the horizon to one and a half above. Turn the camera obliquely along that band and it occupies a much larger share of the visible globe. The wedge was real. Its apparent width had been poor evidence for the proposed cause.</p>
+<p>I like the sequence of wrong answers here. First, a subtle effect turned out to be code that never ran. Then a working effect lit far too much of the picture. Later, a conspicuously broad patch turned out to have a fairly narrow geographic address. “Looks about right” could have ended the work on any of those frames. The best case for keeping the comparison on the project page is that a visitor can hold the coastline still, move the divider, and inspect a particular cloud. That small privilege took considerably more work than adding sunlight. <a href="/work/azimuth/#experience">Compare the Azimuth captures.</a></p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/the-file-inside-the-archive/"><img src="/journal/the-file-inside-the-archive/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Who owns the second folder? <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

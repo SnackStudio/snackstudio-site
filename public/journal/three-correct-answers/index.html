@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three right answers, eight days off · Snack Studio Journal</title>
+<meta name="description" content="A question comes back after one day, then three, then eight. Inside the arithmetic of a practice session.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Ascent · 5 min read</p><h1>Three right answers, eight days off</h1><p class="story-deck">A question comes back after one day, then three, then eight. Inside the arithmetic of a practice session.</p></div>
+<img src="cover.webp" width="1500" height="1000" alt="Clusters of popcorn separated by widening gaps." fetchpriority="high">
+</header><div class="story-copy"><p>Answer a new Ascent question correctly on Monday and it comes back on Tuesday. Get it right on Tuesday and it's due Friday. Get it right on Friday and the next interval is eight days. The answer key hasn't changed in the meantime. The interesting thing we've learned is that you could still answer after we left you alone for a while.</p>
+<p>Ascent is a certification trainer. A question can appear in a lesson, a practice session or a domain of exam preparation. The adaptive engine keeps a small review record for the individual question. A new record starts with an ease factor of 2.5. The first two successful intervals are fixed at one and three days. After that, the previous interval is multiplied by the current ease and rounded. Each success nudges ease up by 0.08, subject to a cap. Three times 2.66 gives 7.98, which explains the eight days. As far as the interface is concerned, someone just tapped an answer.</p>
+<p>I like following a single question through the machinery because a percentage on a dashboard can hide an astonishing number of editorial decisions. Change Friday's result to a miss. The next interval falls to one day, the run of successful repetitions goes back to zero, a lapse is recorded and the ease factor comes down. Saturday's practice now has a good reason to prefer this item. Other questions have their own histories. The question scheduler has learned something local. It hasn't established that the learner forgot project management on Friday.</p>
+<p>There are two ways the same person can earn 100 percent accuracy. Answer one question correctly. Answer every question in a domain correctly. A ring purporting to describe preparedness ought to behave differently in the two cases. In the iOS implementation, accuracy contributes thirty-five percent of the live domain score. Coverage contributes twenty-five. Another twenty comes from questions with at least two successful repetitions that are still within their scheduled interval. The final twenty comes from breadth across topics. Those weights are choices in the product. Neither the arithmetic nor the attractive ring around it makes them a measured probability of passing an exam.</p>
+<p>Here's a detail I would want to know as a learner. At ten percent coverage, only a fifth of the displayed domain score comes from that live calculation. The remainder still comes from the diagnostic baseline. By the time half of the domain has been seen, the live calculation carries the whole thing. If the number were allowed to swing entirely on the first couple of answers, you could learn a remarkable amount about your prospects by getting one multiple-choice item right over breakfast. That seems like a generous interpretation of breakfast.</p>
+<p>It's possible to work a whole tiny domain on paper. Give it ten questions in one topic and a diagnostic baseline of 60. Answer one unseen question correctly today. Accuracy is perfect, coverage is one tenth, and none of the questions has two successful repetitions. Topic breadth is zero because the nine untouched questions count in the topic average. The live calculation comes to 37.5. Blend a fifth of that with four fifths of the baseline and the ring rounds to 56. One right answer and the display goes <em>down</em> four points.</p>
+<p>That's an illustration using the implementation's weights, not a report from an Ascent learner. I wouldn't read it as evidence the learner got worse at anything. The balance between a placement estimate and practice evidence moved, and a nearly untouched question bank contributed very little evidence of retention or breadth. The example does make me want a good explanation within reach of that ring. Congratulating a person on a correct answer and then moving the needle backward is a perfectly defensible calculation with a fairly substantial interface problem attached.</p>
+<p>The practice deck has a different problem from the readiness ring. It must choose something for a person to <em>do</em>. Unseen items have a starting priority. Due items get a boost. A history of lapses raises priority, while recent appearances get a substantial discount in smart practice. Topic caps keep the first pass from filling the whole session with one subject. If the pool won't fill the session under that cap, a second pass fills the remaining spaces. You might have a genuinely weak topic and still benefit from being asked something else before the same item's wording has even left your head.</p>
+<p>There's a surprisingly consequential editorial tool underneath all of this: a stable question ID. Someone will eventually improve an awkward sentence or reorder two choices. For a question with a server-assigned identifier, that's an edit to the question you've already practiced. Older items without an ID use a hash based on the question and its first two choices. Fixing a typo can therefore give a legacy item a new identity. Imagine the learner who just earned the eight-day interval getting the same question tomorrow because a copy editor found a comma.</p>
+<p>I'd use that example as a test when deciding whether to keep an ID. Fix punctuation and Friday's success should follow the correction. Replace the problem with a different scenario requiring different reasoning and inheriting that success becomes much harder to defend. No hashing algorithm can make the editorial judgment about what the learner was asked to know.</p>
+<p>A progress ring occupies very little screen space. Inside this one are a calendar, several guesses about how much evidence to trust, an editorial history and a policy for deciding when to interrupt somebody again. Of the lot, the claim I'd be happiest to make to a person on Friday is a fairly small one. You got this one right three times. Go work on something else. We'll ask again in eight days.</p>
+<p><a href="https://ascent.guide">Ascent</a></p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/how-far-away-is-a-potato-chip/"><img src="/journal/how-far-away-is-a-potato-chip/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>How far away is a potato chip? <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

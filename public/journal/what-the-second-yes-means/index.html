@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the second yes means · Snack Studio Journal</title>
+<meta name="description" content="A value stays the same while the rules for reading it change. What belongs in the confirmation dialog?">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Pistachio · 4 min read</p><h1>What the second yes means</h1><p class="story-deck">A value stays the same while the rules for reading it change. What belongs in the confirmation dialog?</p></div>
+<img src="cover.webp" width="762" height="335" alt="A miniature metal jack holds a pistachio shell open." fetchpriority="high">
+</header><div class="story-copy"><p>Consider a confirmation dialog with one sentence of copy: “Change this item?” The person knows the item. They just edited it. They click yes. Tomorrow a program can read it without asking them.</p>
+<p>I'd like to put the missing part of that sentence back in the dialog.</p>
+<p>Pistachio keeps secret values in the Mac's keychain and lets a project refer to them by name. A command can receive the values it was allowed to use. An approval can tell the person which program is asking, where it's running, and what it wants. Those details are useful for an ordinary read. Things get more interesting when the proposed edit changes who gets asked <em>next time</em>. The question on screen has to describe a future interaction in which, if the person accepts, this screen may never appear. <a href="https://secretsinashell.com/">Pistachio</a></p>
+<p>There's a test for the least dramatic version of the edit. Start with a token that requires approval. Change its settings so agents may read it without approval. Leave the value alone. If you were reviewing a before-and-after comparison of the secret itself, there would be nothing to see. The people allowed to get at it, however, would have a somewhat different account of the afternoon. The test checks both things. The old value survives, and the approval reason names the newly permitted access.</p>
+<p>This is one place where “show a diff” is a slightly odd instinct. The one item people are accustomed to comparing is precisely the item we have gone to some trouble to keep out of view. You don't need either version of the secret to understand that future reads will stop prompting. Naming the change in plain language gives the person more relevant information and keeps a sensitive string out of the dialog. A different edit can reclassify a secret as a plain value. That consequence gets its own wording as well.</p>
+<p>A good dialog also knows when to shut up. In the tests, an item already allowing agent access gets a new value while the request repeats the same access setting. The prompt names the change to the item. It doesn't announce that agents are newly permitted to read it. If we listed all the capabilities an item happened to have every time anyone touched it, people would soon learn that the alarming clause was just what the dialog always said. A repeated warning is a poor place to hide an actual change.</p>
+<p>Now import two items at once. One existing token will become readable by agents without approval. Another item will be stored as a plain value. “Import two items” is an accurate description of the number of rows involved and an almost entirely useless description of the decision. Pistachio's disclosure tests look for each affected name paired with its particular consequence. It takes a few more words. Somebody reviewing the import can now spot the one row they intended to keep private without inspecting a single value.</p>
+<p>Restore is the case I keep coming back to. Imagine updating a token, then tightening its access settings and changing where it can be filled. Later you discover you need the older value. There is still an item in the store with a perfectly serviceable current policy. Restoring that earlier value shouldn't also undo the subsequent decision about who can read it. The test changes the value, tightens the settings, restores an earlier version, and checks the settings survived. The dialog can accurately offer to restore the item's <em>value</em>. That last word has to earn its place in the implementation.</p>
+<p>Bringing back a deleted item is different. There's no surviving item whose current access rules can be left in charge. If the restored item comes back readable by agents without another approval, the restore prompt says so. Otherwise the same innocuous verb would conceal two rather different outcomes depending on whether the item still happened to exist. It's a good argument for reviewing the copy alongside the state the operation leaves behind.</p>
+<p>I like working on this level of a product because small changes to a sentence can reveal quite substantial mistakes in what the software thinks it is doing. Ask a writer to finish “If you agree, tomorrow…” for each of those cases. Some of the endings are about a new value, some about the absence of a prompt, some about which rules persist. Once those are clear, the confirmation can be short. The person is already giving us a yes. We should be able to tell them what it buys.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/a-cloud-needs-somewhere-to-cast-a-shadow/"><img src="/journal/a-cloud-needs-somewhere-to-cast-a-shadow/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>Thirty times the sunlight <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninety over one fifty · Snack Studio Journal</title>
+<meta name="description" content="Two shadow layers can reassemble the same photograph perfectly. Put them on a different surface and they disagree.">
+<link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/chapter.css"><link rel="stylesheet" href="/journal/journal.css">
+</head><body class="inside journal-story"><header class="site-header">
+<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+<nav aria-label="Main navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+<details class="mobile-menu">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">
+<a href="/work/">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/approach/">Approach</a>
+<a href="/journal/" aria-current="location">Journal</a>
+<a href="/lab/">Lab</a>
+<a href="/contact/">Contact</a>
+</nav>
+</details>
+<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
+<script defer src="/mobile-menu.js"></script>
+</header>
+<main><article><header class="story-lead">
+<div><a class="journal-back" href="/journal/#content">← Journal</a><p class="eyebrow">Rotoscope · 4 min read</p><h1>Ninety over one fifty</h1><p class="story-deck">Two shadow layers can reassemble the same photograph perfectly. Put them on a different surface and they disagree.</p></div>
+<img src="cover.webp" width="762" height="336" alt="A red gummy bear casts a larger shadow on the wall." fetchpriority="high">
+</header><div class="story-copy"><p>Take one pixel from a photograph of a tabletop. Say its red channel reads 90. Move the object casting a shadow and photograph the bare tabletop again. This time the same channel reads 150. Assuming nothing else moved, we have a useful little description of what happened to the red at that spot. It retained about sixty percent of its value.</p>
+<p>Rotoscope usually has one photograph. The second one in that account is the interesting expense.</p>
+<p>The workspace pulls a scene into pieces. An audit proposes objects and their approximate bounds. A segmentation pass gives each object a matte that a person can refine. Select an object or a group and the patch operation fills in what might have been behind it. The reconstructed background is called a clean plate, a term I like because it describes a very practical thing a compositor needs without saying who washed the plate.</p>
+<p>Suppose the fill supplies 150 at our pixel. At full mask coverage, the shadow calculation divides 90 by 150 and stores the resulting factor for that channel, encoded into an image. Multiply it over the clean plate and, allowing for rounding, we're back at 90. Green and blue get their own calculations. The shadow can change the color of the surface, which a single black shape with an opacity slider could only approximate.</p>
+<p>Now give the fill another try. It supplies 180 instead. The factor is one half. Multiply that pair together and we're back at 90 again. A comparison with the original could award both reconstructions full marks. Take away the object and look at the bare tabletop, though, and the plates visibly disagree. It's easy to get an excellent score on the question “can I put these pieces back together?” while learning very little about what was actually under the object.</p>
+<p>Try the two shadow layers over a new background whose red channel reads 200. The first gives 120, the second 100. The outputs that tied on the only available photograph now differ by twenty levels. This is a useful review trick even if nobody intends to change the background. Put the layer over something it wasn't calculated from. The disagreements become visible without anyone needing a photograph of a parallel universe in which the coffee mug was on a different desk.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Reconstructed red</th>
+<th style="text-align: right;">Multiplier</th>
+<th style="text-align: right;">Back over its own plate</th>
+<th style="text-align: right;">Over red 200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<p>These are deliberately single-channel examples with a fully covered pixel. At a feathered edge the exported field also carries the matte's alpha. A half-covered pixel lets some of the replacement surface come through unaffected. If you inspect a thumbnail of the field by itself, a faint edge could mean weak attenuation or strong attenuation at low coverage. A useful compositing view lets you change the surface underneath, then inspect the matte separately. That's a far easier conversation to have with an artist than asking whether a little gray smudge is the correct gray smudge.</p>
+<p>There are limits built right into the arithmetic. A factor above one gets clamped to one. If the object bounced light onto the table or left a bright reflection there, this layer can't brighten a darker clean plate to recover it. The denominator also has a floor so a black channel can't turn a division into an undefined result. Those are reasonable choices for a multiply layer. They narrow what the word <em>shadow</em> can honestly mean in the asset viewer.</p>
+<p>The selection gets a vote as well. Where the matte has no coverage the field is transparent. If the selection follows the object tightly but the soft cast shadow reaches beyond it, that distant part won't magically arrive in the exported shadow PNG. It's especially easy to miss this in the combined view. Your eye is following the interesting object and its crisp little edge. Later somebody drags the object a few inches and discovers which marks are still attached to the table.</p>
+<p>The patch operation has a related but different boundary. It expands the selected patch region by forty pixels to give the fill room to cover soft edges. Successive patches start from the latest clean plate, so removing a second object builds on the first removal. The cutout still comes from the original photograph. That's a sensible way to keep two operations from fighting over an old background. It also means the area an inpainting model was allowed to repaint and the area represented by an individual shadow asset answer different questions. Forty extra pixels of painting latitude aren't forty extra pixels of observed shadow.</p>
+<p>The export keeps the cutouts, mattes and shadow fields separately. Given a choice between an impressive single reconstruction and those slightly argumentative pieces, I'd take the pieces. A compositor can repaint an edge, decide which shadow looks plausible on the replacement surface, or throw the field away entirely. The fraction earns its keep because somebody can work with it. All we really saw in the photograph was 90.</p>
+</div></article>
+<nav class="journal-return" aria-label="Continue reading">
+<a class="journal-next" rel="next" href="/journal/the-command-that-already-ran/"><img src="/journal/the-command-that-already-ran/thumb.webp" alt="" loading="lazy"><span><small>Next article</small><strong>The command that already ran <span aria-hidden="true">→</span></strong></span></a>
+<a href="/journal/#content">← All Journal articles</a>
+</nav></main>
+<footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+</footer></body></html>
