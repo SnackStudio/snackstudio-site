@@ -296,6 +296,10 @@
 .inside main > section:not(.mast,.case-hero) {
   padding-block:var(--section-space);
 }
+.inside main > :is(.portfolio-shelf,.partner-band,.work-contact,.home-capabilities) {
+  --section-space:var(--strip-space);
+  padding-block:var(--section-space);
+}
 .inside main > .band-separator + section {border-top:0}
 .inside main > .band-separator {background:var(--paper)}
 .inside main > .band-separator a {color:var(--ink)}
