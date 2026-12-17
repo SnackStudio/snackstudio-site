@@ -127,7 +127,7 @@
 .lab-instrument h3{font-size:clamp(26px,2.6vw,46px)}
 .lab-controls{display:flex;align-items:center;gap:14px;margin:auto 14px 14px;padding:9px 12px;border-radius:8px;background:#0c0918ed}
 .lab-controls[hidden]{display:none}
-.lab-controls button{border:0;border-radius:2em;background:var(--pink);color:white;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lab-controls button{border:0;border-radius:2em;background:var(--pink-fill);color:white;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
 .lab-controls label{display:flex;align-items:center;gap:8px;flex:1;font-size:13px}
 .lab-controls input{flex:1;min-width:24px;width:60px;accent-color:var(--pink)}
 .lab-controls output{min-width:44px;font-variant-numeric:tabular-nums}
