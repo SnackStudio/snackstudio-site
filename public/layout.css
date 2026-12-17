@@ -252,3 +252,25 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
   .inside .work-featured .projects {column-gap:var(--fold-gap)}
   .inside .brief-panel {min-width:0}
 }
+
+a[href="/work/cando/"] {--project-focus:57% 35%}
+a[href="/work/infinite-suite/"] {--project-focus:62% 38%}
+a[href="/work/azimuth/"] {--project-focus:46% 55%}
+:is(.work-band .card,.project-feature,.case-next,.journal-card):focus-visible {
+  outline:3px solid #ff9cc4;outline-offset:-4px;
+}
+.home-capabilities img {object-fit:contain;aspect-ratio:1}
+
+@media (prefers-reduced-motion:no-preference) {
+  .scene-entered :is(.orbit-art,.scene-art,.case-back,.world-track) {
+    animation:scene-art-in .62s ease-out backwards;
+  }
+  .scene-entered :is(.band-intro h2,.world-intro h2,.mast h1,.case-heading h1,blockquote) {
+    animation:scene-copy-in .48s cubic-bezier(.16,1,.3,1) 80ms backwards;
+  }
+  .scene-entered :is(.feature-scenes,.world-controls,.band-intro p,.deck,.case-heading p,dl) {
+    animation:scene-copy-in .44s cubic-bezier(.16,1,.3,1) 160ms backwards;
+  }
+  @keyframes scene-art-in {from {opacity:.68} to {opacity:1}}
+  @keyframes scene-copy-in {from {opacity:.35;transform:translateY(8px)} to {opacity:1;transform:translateY(0)}}
+}
