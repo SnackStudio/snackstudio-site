@@ -91,21 +91,35 @@
     rotate(calc((1 - var(--opened,0)) * var(--tilt,0deg)));
 }
 .art-bento {--art-ratio:0.894;--travel:6%}
-.art-peel {--art-ratio:0.769;--travel:5%;--tilt:-12deg}
-.art-pistachio {--art-ratio:0.754;--travel:0%}
-.art-jellybean {--art-ratio:0.739;--tilt:-18deg}
-.art-pretzel {--art-ratio:0.745;--tilt:-9deg}
-
-/* Trace the two shell edges around the kernel in the approved open pose. */
-.art-pistachio {
-  --left-seam:53% 20%,48% 22%,39% 29%,31% 41%,26% 53%,24% 61%,25% 69%,30% 77%,39% 86%;
+/* Move the food itself while the card layout stays fixed. */
+.food-art {mix-blend-mode:normal}
+.food-art img {transform-origin:50% 75%}
+.food-peel img {transform:translateY(calc(-3% * var(--opened,0))) rotate(calc(14deg * var(--opened,0)))}
+.food-pretzel img {transform:perspective(440px) rotateX(calc(-16deg * var(--opened,0))) rotate(calc(-7deg * var(--opened,0)))}
+.food-jellybean img {transform:rotate(calc(18deg * var(--opened,0))) scale(calc(1 + .05 * var(--opened,0)),calc(1 - .06 * var(--opened,0)))}
+.food-pistachio {
+  --left-edge:75% 12%,76% 17%,76% 21%,66% 22%,57% 25%,49% 30%,40% 40%,33% 50%,28% 60%,24% 72%,22% 82%,22% 86%;
+  --right-edge:22% 86%,31% 74%,44% 61%,57% 49%,72% 38%,82% 31%,87% 26%,85% 24%;
 }
-.art-pistachio .pose-hover:not(.shell-left,.shell-right) {
-  clip-path:polygon(var(--left-seam),54% 76%,63% 67%,70% 57%,75% 46%,77% 36%,75% 26%,70% 20%);
+.food-pistachio .shell-left {
+  clip-path:polygon(0 0,75% 0,var(--left-edge),22% 100%,0 100%);
+  transform:translateX(calc(-3% * var(--opened,0))) rotate(calc(-3deg * var(--opened,0)));
 }
-.art-pistachio .shell-left {clip-path:polygon(0 0,53% 0,var(--left-seam),39% 100%,0 100%);transform:translateX(calc(-3.5% * var(--opened,0)))}
-.art-pistachio .shell-right {clip-path:polygon(70% 0,100% 0,100% 100%,39% 100%,39% 86%,54% 76%,63% 67%,70% 57%,75% 46%,77% 36%,75% 26%,70% 20%);
-  transform:translateX(calc(3.5% * var(--opened,0)))}
+.food-pistachio .kernel {
+  clip-path:polygon(var(--left-edge),var(--right-edge),85% 0,75% 0);
+}
+.food-pistachio .shell-right {
+  clip-path:polygon(85% 0,100% 0,100% 100%,22% 100%,var(--right-edge));
+  transform:translateX(calc(3% * var(--opened,0))) rotate(calc(3deg * var(--opened,0)));
+}
+.product-card:active {--opened:1}
+.product-pose:has(.project-icon) {mix-blend-mode:normal;padding-block:12px}
+.project-icon {
+  display:block;width:min(82%,var(--art-height));height:auto;border-radius:25%;
+  transform:perspective(650px) translateY(calc(-2% * var(--opened,0))) rotateY(calc(-10deg * var(--opened,0)));
+  transition:transform 350ms cubic-bezier(.2,.75,.25,1);
+}
+@media (prefers-reduced-motion:reduce) {.project-icon {transition:none}}
 
 .product-intro {min-height:clamp(340px,34vw,560px);border-bottom:1px solid #ffffff20}
 .product-intro h1 {line-height:.94;letter-spacing:-.045em}
