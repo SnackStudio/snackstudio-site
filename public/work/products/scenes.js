@@ -1,4 +1,4 @@
-const examples = document.querySelectorAll('.peel-example');
+const examples = document.querySelectorAll('[data-product-scene]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function playExample(example) {
@@ -17,7 +17,7 @@ const onEntry = new IntersectionObserver(entries => {
 }, {threshold:0.35});
 
 for (const example of examples) {
-  const replay = example.querySelector('.peel-replay');
+  const replay = example.querySelector('[data-replay]');
   replay.hidden = reducedMotion.matches;
   replay.addEventListener('click', () => playExample(example));
   onEntry.observe(example);
@@ -25,6 +25,6 @@ for (const example of examples) {
 reducedMotion.addEventListener('change', () => {
   for (const example of examples) {
     example.classList.remove('playing');
-    example.querySelector('.peel-replay').hidden = reducedMotion.matches;
+    example.querySelector('[data-replay]').hidden = reducedMotion.matches;
   }
 });

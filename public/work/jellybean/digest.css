@@ -1,0 +1,50 @@
+.bean-example button {
+  min-height:44px; padding:8px 18px; border:1px solid #be8799; border-radius:24px;
+  background:#2d1e25; color:#ffdae6; font:inherit; cursor:pointer;
+}
+.bean-example button:focus-visible {outline:3px solid #ff95b6; outline-offset:4px}
+.bean-stage {
+  position:relative; isolation:isolate; overflow:hidden; height:clamp(260px,30vw,420px);
+  border-radius:14px; background:radial-gradient(ellipse at 50% 72%,#fff5e9,#f1cfd2 68%,#dbb6c4);
+}
+.bean-stage .bean-character {
+  position:absolute; left:28%; top:20%; width:44%; height:55%; object-fit:contain;
+  background:transparent; transform-origin:50% 85%;
+}
+.bean-floor {
+  position:absolute; left:36%; bottom:21%; width:28%; height:9%; border-radius:50%;
+  background:radial-gradient(ellipse,#7c3b444a,transparent 68%);
+}
+.bean-note,.bean-status {
+  position:absolute; font:600 clamp(12px,1.1vw,16px)/1.3 system-ui,sans-serif; color:#432938;
+}
+.bean-note {
+  top:15%; left:50%; padding:.7em .9em; border-radius:6px; background:#fffaf4;
+  box-shadow:0 4px 16px #6d435530; opacity:0;
+}
+.bean-status {bottom:7%; inset-inline:0; text-align:center}
+.bean-status span {grid-area:1/1; justify-self:center; opacity:0}
+.bean-status {display:grid}
+.bean-status span:last-child {opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  .playing .bean-note {animation:note-drop .8s ease-in both}
+  .playing .bean-character {
+    animation:bean-catch .62s .66s ease-in-out, bean-think 1.4s 1.28s ease-in-out, bean-pop .9s 2.68s ease-out;
+  }
+  .playing .bean-status span:nth-child(1) {animation:bean-label 1.28s step-end}
+  .playing .bean-status span:nth-child(2) {animation:bean-label 1.4s 1.28s step-end}
+  .playing .bean-status span:nth-child(3) {animation:bean-label .9s 2.68s step-end}
+  .playing .bean-status span:last-child {animation:bean-idle 3.58s step-end}
+}
+@keyframes note-drop {
+  0%,20% {opacity:1;transform:translate(8%,-20%) rotate(5deg)}
+  85% {opacity:1}
+  100% {opacity:0;transform:translate(-45%,160%) scale(.2)}
+}
+@keyframes bean-catch {
+  18% {transform:scale(1.18,.8)} 42% {transform:scale(.9,1.14)} 70% {transform:scale(1.04,.97)}
+}
+@keyframes bean-think {25%{transform:rotate(-5deg)} 75%{transform:rotate(5deg) scale(1.05)}}
+@keyframes bean-pop {38%{transform:scale(1.2)}}
+@keyframes bean-label {from{opacity:1}to{opacity:0}}
+@keyframes bean-idle {from{opacity:0}to{opacity:1}}
