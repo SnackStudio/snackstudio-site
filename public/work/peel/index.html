@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/work/products/products.css">
 <link rel="stylesheet" href="scenes.css">
 <script defer src="/work/products/scenes.js"></script>
+<script defer src="/work/products/pose.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/peel/","name":"Peel · Snack Studio","description":"Open an archive like a folder. Take the file you need.","inLanguage":"en","image":"https://snackstud.io/social/work-peel.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -59,8 +60,21 @@
 <script defer src="/mobile-menu.js"></script>
 </header>
 <main id="main-content" tabindex="-1" class="product-page" style="--product-tint:#382916">
-<section class="product-intro"><div><a class="product-back" href="/work/#product-families">← Studio products</a><h1>Peel</h1><p>Open an archive like a folder. Take the file you need.</p></div><img src="object.webp" alt=""></section>
-<section class="product-frame peel-example" data-product-scene data-example="browse">
+<section class="product-intro">
+  <div>
+    <a class="product-back" href="/work/#product-families">← Studio products</a>
+    <h1>Peel</h1>
+    <p>Open an archive like a folder. Take the file you need.</p>
+    <a class="button product-jump" href="#walkthrough">See Peel in Finder <span aria-hidden="true">↓</span></a>
+  </div>
+  <button type="button" class="product-pose" aria-label="Show Peel in motion" aria-pressed="false">
+    <span class="product-art art-peel" aria-hidden="true">
+      <img class="pose-rest" src="/work/peel/rest.webp" alt="" width="253" height="299">
+      <img class="pose-hover" src="/work/peel/hover.webp" alt="" width="253" height="329">
+    </span>
+  </button>
+</section>
+<section id="walkthrough" class="product-frame peel-example" data-product-scene data-example="browse">
   <div>
     <h2>Pull one logo from a ZIP.</h2>
     <p>Open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>

@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/work/products/products.css">
 <link rel="stylesheet" href="digest.css">
 <script defer src="/work/products/scenes.js"></script>
+<script defer src="/work/products/pose.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/jellybean/","name":"Jellybean · Snack Studio","description":"Ask your household a question from your Mac.","inLanguage":"en","image":"https://snackstud.io/social/work-jellybean.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -59,8 +60,21 @@
 <script defer src="/mobile-menu.js"></script>
 </header>
 <main id="main-content" tabindex="-1" class="product-page" style="--product-tint:#3e1b29">
-<section class="product-intro"><div><a class="product-back" href="/work/#product-families">← Studio products</a><h1>Jellybean</h1><p>Ask your household a question from your Mac.</p></div><img src="object.webp" alt=""></section>
-<section class="product-frame bean-example" data-product-scene>
+<section class="product-intro">
+  <div>
+    <a class="product-back" href="/work/#product-families">← Studio products</a>
+    <h1>Jellybean</h1>
+    <p>Ask your household a question from your Mac.</p>
+    <a class="button product-jump" href="#walkthrough">Watch the bean <span aria-hidden="true">↓</span></a>
+  </div>
+  <button type="button" class="product-pose" aria-label="Show Jellybean in motion" aria-pressed="false">
+    <span class="product-art art-jellybean" aria-hidden="true">
+      <img class="pose-rest" src="/work/jellybean/rest.webp" alt="" width="243" height="299">
+      <img class="pose-hover" src="/work/jellybean/hover.webp" alt="" width="243" height="329">
+    </span>
+  </button>
+</section>
+<section id="walkthrough" class="product-frame bean-example" data-product-scene>
   <div>
     <h2>Give the bean a file.</h2>
     <p>In this motion prototype, a sample note lands on Jellybean. Watch the bean squash to catch it, rock while it thinks, and pop when it’s done.</p>
