@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Snack Studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/layout.css">
+  <style>
+    .missing {min-height:100svh; display:grid; align-content:center; padding:clamp(28px,8vw,128px);
+      background:linear-gradient(90deg,#08090deb 0%,#08090dc7 48%,#08090d70),url('/hero/stars.webp') center/cover}
+    .missing .logo {width:142px; margin-bottom:clamp(40px,7vh,86px)}
+    .missing h1 {font:400 clamp(48px,7vw,100px)/1 var(--heading-font); max-width:10ch; margin:14px 0 26px}
+    .missing nav {display:flex; flex-wrap:wrap; gap:12px}
+    .missing .button {min-height:44px}
+  </style>
+</head>
+<body>
+  <main class="missing">
+    <a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <nav aria-label="Continue exploring">
+      <a class="button pink" href="/">Back to the homepage <span aria-hidden="true">→</span></a>
+      <a class="button" href="/work/">Explore our work</a>
+    </nav>
+  </main>
+</body>
+</html>
