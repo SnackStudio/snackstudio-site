@@ -1,31 +1,32 @@
-# SnackStudio
+# Snack Studio
 
-The website for SnackStudio, Zach Shallbetter's product and engineering studio in Spokane, WA. It is an interactive "edible" page: a cookie you bite, crumbs that fall under physics, and an opt-in camera mode that estimates a bite from your jaw. It is built with Vite and TypeScript, GSAP, Matter.js and on-device MediaPipe. No React, no 3D.
+This release checkout serves the studio website directly from `public/`. Its canonical origin is `https://snackstud.io`. Vercel serves the static directory with no build command. Git deployments are disabled in `vercel.json`.
 
-## Status
+## Preview and verify
 
-The default branch currently holds only this README, the license, `.gitignore` and the repository governance files. The application source, the `npm` scripts below, `MECHANICS.md` (the implementation record and its known gaps) and `deliverables/` are on the `feat/edible-studio` branch, in draft [pull request #1](https://github.com/SnackStudio/snackstudio-site/pull/1). The package is private and untagged, and the repository has no CI workflow. The site is a review build: some editorial content, commissioned audio and physical-run records were not supplied, and the pages say where content is missing.
+Start a registered local preview from the checkout.
 
-## Development
-
-From the `feat/edible-studio` branch:
-
-```bash
-npm install
-npx playwright install chromium   # one-time browser install
-npm run dev                       # local dev server
-npm run build                     # type-check, build, write the offline shell and a 404 page
-npm run preview -- --port 4173    # preview the build
-npm test                          # Playwright tests, against the preview on port 4173
-npm run audit                     # Lighthouse mobile profile, against the preview; Chrome required
-npm run format                    # Prettier
+```sh
+~/Projects/_worktrees/.register/reg serve studio-preview -- python3 -m http.server '{port}' --bind 127.0.0.1 --directory public
 ```
 
-Vercel builds with `npm run build`, serves `dist`, and runs the `/api/pantry` function. The shared jar and anonymous ghost crumbs need the two server-only Upstash Redis variables listed in `.env.example`; never expose them as Vite variables. Without that service the site works locally and no worldwide counts are shown.
+Pass the printed origin to the responsive check. It exercises navigation and selected interactions across phone, tablet, spanned and desktop layouts in Chrome.
 
-## Camera and privacy
+```sh
+~/Projects/_worktrees/.register/reg build --label responsive -- uv run --no-project --with playwright python scripts/check-responsive.py "$PREVIEW_ORIGIN"
+```
 
-Camera use is opt-in. Frames stay in memory and go only to a landmark model that runs in the browser; model files and WASM runtimes are served from `public/models` and load only after you opt in. Nothing from the camera or landmarks is sent to the pantry API. Jaw landmarks estimate a bite; they cannot measure the edge of a real bitten cookie.
+## Discovery and sharing
+
+Publish page titles, descriptions, canonical URLs and sharing metadata in the HTML head. Project and chapter cards are 1200 × 630 JPEGs in `public/social/`. Journal articles use their own cover artwork. Keep card dimensions, accessible descriptions and structured data in sync with the page.
+
+Run `python3 scripts/site-index.py` after changing routes, titles or descriptions. Run `python3 scripts/site-index.py --check` to check the generated sitemap and text directory against the canonical pages. Concept studies and pages marked `noindex` are excluded.
+
+## Analytics
+
+The production hostname loads Vercel Web Analytics through `public/analytics.js`. The integration reports the canonical page URL and honors Global Privacy Control and Do Not Track. Local previews skip collection. Form contents are never passed to analytics.
+
+Enable Web Analytics in the Vercel project for the release, then check that the analytics script loads on the deployed origin and a page view appears in the dashboard. [Vercel setup](https://vercel.com/docs/analytics/quickstart)
 
 ## Contributing
 

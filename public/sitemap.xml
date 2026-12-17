@@ -1,34 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://snackstud.io/approach/</loc></url>
-<url><loc>https://snackstud.io/concepts/descent.html</loc></url>
-<url><loc>https://snackstud.io/concepts/landing.html</loc></url>
-<url><loc>https://snackstud.io/concepts/lip.html</loc></url>
-<url><loc>https://snackstud.io/concepts/rings/</loc></url>
-<url><loc>https://snackstud.io/contact/</loc></url>
-<url><loc>https://snackstud.io/</loc></url>
-<url><loc>https://snackstud.io/journal/a-cloud-needs-somewhere-to-cast-a-shadow/</loc></url>
-<url><loc>https://snackstud.io/journal/a4-in-picas/</loc></url>
-<url><loc>https://snackstud.io/journal/accent-on-the-second-letter/</loc></url>
-<url><loc>https://snackstud.io/journal/before-the-cards-turned-over/</loc></url>
-<url><loc>https://snackstud.io/journal/how-far-away-is-a-potato-chip/</loc></url>
-<url><loc>https://snackstud.io/journal/</loc></url>
-<url><loc>https://snackstud.io/journal/keeping-earth-in-place/</loc></url>
-<url><loc>https://snackstud.io/journal/leave-the-watering-can/</loc></url>
-<url><loc>https://snackstud.io/journal/ninety-over-one-fifty/</loc></url>
-<url><loc>https://snackstud.io/journal/the-chair-has-more-than-one-edge/</loc></url>
-<url><loc>https://snackstud.io/journal/the-command-that-already-ran/</loc></url>
-<url><loc>https://snackstud.io/journal/the-dumbbells-in-the-hotel-gym/</loc></url>
-<url><loc>https://snackstud.io/journal/the-file-inside-the-archive/</loc></url>
-<url><loc>https://snackstud.io/journal/the-lineup-that-scored-exactly-the-same/</loc></url>
-<url><loc>https://snackstud.io/journal/the-note-at-220/</loc></url>
-<url><loc>https://snackstud.io/journal/three-correct-answers/</loc></url>
-<url><loc>https://snackstud.io/journal/what-the-second-yes-means/</loc></url>
-<url><loc>https://snackstud.io/journal/which-way-does-page-eleven-turn/</loc></url>
-<url><loc>https://snackstud.io/lab/</loc></url>
-<url><loc>https://snackstud.io/studio/</loc></url>
-<url><loc>https://snackstud.io/work/azimuth/</loc></url>
-<url><loc>https://snackstud.io/work/cando/</loc></url>
-<url><loc>https://snackstud.io/work/</loc></url>
-<url><loc>https://snackstud.io/work/infinite-suite/</loc></url>
+  <url>
+    <loc>https://snackstud.io/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/approach/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/contact/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/lab/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/studio/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/a-cloud-needs-somewhere-to-cast-a-shadow/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/a4-in-picas/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/accent-on-the-second-letter/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/before-the-cards-turned-over/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/keeping-earth-in-place/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/leave-the-watering-can/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/ninety-over-one-fifty/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-chair-has-more-than-one-edge/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-command-that-already-ran/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-dumbbells-in-the-hotel-gym/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-file-inside-the-archive/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-lineup-that-scored-exactly-the-same/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/the-note-at-220/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/three-correct-answers/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/what-the-second-yes-means/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/journal/which-way-does-page-eleven-turn/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/azimuth/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/bento/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/cando/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/infinite-suite/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/jellybean/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/peel/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/pistachio/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/pretzel/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/bento/guide/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/jellybean/guide/</loc>
+  </url>
 </urlset>
