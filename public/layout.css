@@ -91,7 +91,7 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
 .moon-overlay {isolation:isolate}
 .moon-overlay::before {
   content:"";position:absolute;inset:-28px -54px 0 0;z-index:-1;pointer-events:none;
-  background:#060d20 url("hero/01_space_stars.png") 80% 30% / cover no-repeat;
+  background:#060d20 url("hero/stars.webp") 80% 30% / cover no-repeat;
   --arc:var(--moon-reveal,1);
   mask-image:radial-gradient(ellipse max(.1px,calc(clamp(32rem,66vw,71rem) * var(--arc))) max(.1px,calc(clamp(29rem,57vw,42rem) * var(--arc))) at calc(9% * var(--arc)) 100%,
     #000 0%,rgba(0,0,0,.94) 50%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.36) 85%,transparent 100%);

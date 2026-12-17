@@ -86,7 +86,7 @@
   }
   async function prepare() {
     const stars=new Image();
-    stars.src='hero/01_space_stars.png';
+    stars.src='hero/stars.webp';
     await Promise.all([stars,...shot.querySelectorAll('img')].map(image=>image.decode()));
     document.body.classList.add('descent-ready');
     window.addEventListener('scroll',scroll,{passive:true});

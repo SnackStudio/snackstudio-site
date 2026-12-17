@@ -31,7 +31,7 @@
     .crossing.active { visibility:visible }
     .crossing .sky, .crossing .ground { position:absolute; left:0; top:0; transform-origin:0 0 }
     .crossing img { position:absolute; height:auto; transform:none; object-fit:fill; max-width:none }
-    .sky { width:3061px; height:1312px; background:url(hero/01_space_stars.png) center/cover }
+    .sky { width:3061px; height:1312px; background:url(hero/stars.webp) center/cover }
     .sky img { inset:144px auto auto 1904px; width:493px }
     .ground { width:1530px; height:2150px }
     .ground .panorama { width:100% }
@@ -48,11 +48,11 @@
 </head>
 <body>
   <main aria-label="Snack Studio">
-    <img src="hero/opening-frame.jpeg" width="3061" height="1312" fetchpriority="high" alt="Two astronauts and a lander stand on a pink lunar ridge beneath Earth, with fragments floating beyond the cliff.">
+    <img src="hero/opening-frame.webp" srcset="hero/opening-1920.webp 1920w, hero/opening-frame.webp 3061w" sizes="(max-width: 700px) 960px, 100vw" width="3061" height="1312" fetchpriority="high" alt="Two astronauts and a lander stand on a pink lunar ridge beneath Earth, with fragments floating beyond the cliff.">
     <canvas aria-hidden="true"></canvas>
     <span class="lander-lamp" aria-hidden="true"></span>
     <div class="crossing" aria-hidden="true">
-      <div class="sky"><img src="hero/earth.png" alt=""></div>
+      <div class="sky"><img src="hero/earth.webp" alt=""></div>
       <div class="ground">
         <img class="panorama" src="concepts/landing-to-cliff.webp" alt="">
       </div>

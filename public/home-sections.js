@@ -4,9 +4,27 @@ controls.hidden = false;
 controls.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button === controls.firstElementChild) worlds.prepend(worlds.lastElementChild);
-  else worlds.append(worlds.firstElementChild);
+  const previous = button === controls.firstElementChild;
+  const wrapped = previous ? worlds.lastElementChild : worlds.firstElementChild;
+  const positions = new Map();
+  for (const world of worlds.children) {
+    positions.set(world, world.getBoundingClientRect().left);
+    for (const animation of world.getAnimations()) animation.cancel();
+  }
+  if (previous) worlds.prepend(wrapped);
+  else worlds.append(wrapped);
   worlds.scrollLeft = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const world of worlds.children) {
+      const distance = positions.get(world) - world.getBoundingClientRect().left;
+      const from = world === wrapped
+        ? {opacity:0, transform:`translateX(${previous ? -20 : 20}px)`}
+        : {transform:`translateX(${distance}px)`};
+      world.animate([from, {opacity:1, transform:'none'}], {
+        duration:350, easing:'cubic-bezier(.2,.7,.3,1)'
+      });
+    }
+  }
   announce.textContent = worlds.firstElementChild.innerText;
 });
 const announce = document.createElement('span');
@@ -49,6 +67,7 @@ const projectTrack = document.getElementById('featured-projects');
 const projectControls = document.querySelector('.feature-controls');
 const [previousProject, nextProject] = projectControls.querySelectorAll('button');
 function syncProjectControls() {
+  projectControls.hidden = projectTrack.scrollWidth <= projectTrack.clientWidth + 1;
   previousProject.disabled = projectTrack.scrollLeft <= 1;
   nextProject.disabled = projectTrack.scrollLeft >= projectTrack.scrollWidth - projectTrack.clientWidth - 1;
 }
@@ -64,4 +83,3 @@ nextProject.addEventListener('click', () => stepProject(1));
 projectTrack.addEventListener('scroll', syncProjectControls, {passive:true});
 new ResizeObserver(syncProjectControls).observe(projectTrack);
 syncProjectControls();
-projectControls.hidden = false;
