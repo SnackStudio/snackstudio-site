@@ -178,7 +178,9 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
 :root {
   --content-max:1600px;
   --content-inset:max(clamp(20px,3.45vw,72px),calc((100% - var(--content-max)) / 2));
-  --section-space:20svh;
+  --strip-space:clamp(24px,3vw,40px);
+  --section-space:clamp(48px,5.5vw,80px);
+  --scene-space:clamp(72px,8vw,120px);
 }
 .band-separator {display:flex;align-items:center;--label-gap:clamp(10px,1vw,18px);gap:var(--label-gap)}
 .band-separator::before,.band-separator::after {content:"";height:1px;background:#35363b}
