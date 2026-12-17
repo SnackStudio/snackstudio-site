@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/chapter.css">
 <link rel="stylesheet" href="/work/products/products.css">
+<link rel="stylesheet" href="scenes.css">
+<script defer src="scenes.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 </head>
 <body class="inside chapter-work case-study">
@@ -55,9 +57,39 @@
 </header>
 <main class="product-page" style="--product-tint:#382916">
 <section class="product-intro"><div><a class="product-back" href="/work/#product-families">← Studio products</a><h1>Peel</h1><p>Open an archive like a folder. Take the file you need.</p></div><img src="object.webp" alt=""></section>
+<section class="product-frame peel-example" data-example="browse">
+  <div>
+    <h2>Pull one logo from a ZIP.</h2>
+    <p>Open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>
+    <button class="peel-replay" hidden>Replay logo handoff ↻</button>
+  </div>
+  <figure class="peel-desk" role="img" aria-label="Finder opens Brand assets.zip and copies Studio logo.svg to the desktop.">
+    <div class="peel-window">
+      <div class="peel-bar"><i></i><span class="peel-before">Downloads</span><span class="peel-after">Brand assets.zip</span></div>
+      <div class="peel-files peel-before"><div class="file-row chosen">Brand assets.zip</div></div>
+      <div class="peel-files peel-after"><div class="file-row chosen">Studio logo.svg</div><div class="file-row">Brand guide.pdf</div><div class="file-row">Credits.txt</div></div>
+    </div>
+    <div class="peel-copy"><b>✳</b>Studio logo.svg</div>
+  </figure>
+</section>
+<section class="product-frame peel-example" data-example="search">
+  <div>
+    <h2>Which archive has the floor plan?</h2>
+    <p>You remember the filename. Type it into Spotlight and Peel helps you find the archive it’s packed in.</p>
+    <button class="peel-replay" hidden>Replay Spotlight search ↻</button>
+  </div>
+  <figure class="peel-desk search-desk" role="img" aria-label="A Spotlight search for Floor plan.pdf finds Exhibit handoff.7z.">
+    <div class="peel-search">
+      <div class="peel-query"><span aria-hidden="true">⌕</span><strong>Floor plan.pdf</strong></div>
+      <div class="peel-match"><small>Archives</small><div class="file-row chosen">Exhibit handoff.7z</div></div>
+    </div>
+  </figure>
+</section>
+<details class="peel-captures"><summary>See the original Finder walkthrough</summary>
 <section class="product-frame"><div><h2>Open the handoff</h2><p>Peel brings archive browsing into Finder. In this sample handoff, one ZIP holds print files and notes. The job is to retrieve a single exhibit label.</p><p>Open Launch kit.zip with Peel. On this Mac, Peel presents a browse folder beside the original archive.</p></div><figure><a href="archive.webp" aria-label="Enlarge image: Finder showing Launch kit.zip, its browse folder, and a Selected folder."><picture><source media="(max-width:599px)" srcset="archive-detail.webp"><img src="archive.webp" loading="lazy" alt="Finder showing Launch kit.zip, its browse folder, and a Selected folder."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Find the label</h2><p>Inside Print, the exhibit label sits beside the credits. You can inspect the file list before choosing what to take.</p></div><figure><a href="browse.webp" aria-label="Enlarge image: Print folder showing Credits.txt and Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Print folder showing Credits.txt and Exhibit label.txt."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Take just that file</h2><p>Copy Exhibit label.txt to Selected. The destination holds the one file you wanted, and the original ZIP stays available for the next person.</p></div><figure><a href="selected.webp" aria-label="Enlarge image: Selected folder containing only Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="selected-detail.webp"><img src="selected.webp" loading="lazy" alt="Selected folder containing only Exhibit label.txt."></picture></a></figure></section>
+</details>
 <section class="product-note"><h2>Open your own archive</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button pink" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel <span aria-hidden="true">→</span></a></section>
 <a class="product-return" href="/work/#product-families">← All studio products</a>
 </main>
