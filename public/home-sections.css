@@ -102,7 +102,7 @@
 .orbit-journal {background:linear-gradient(90deg,#0a0b10f5,#0a0b1050),url('/layout/journal.webp') center/cover;border:1px solid #fff2}
 .orbit-journal strong {font-size:clamp(17px,1.45vw,32px);line-height:1.09;letter-spacing:-.04em;padding-right:40px}
 .orbit-journal>span {position:absolute;right:10px;bottom:10px;display:grid;place-items:center}
-.orbit-signup {background:#e9226a}
+.orbit-signup {background:var(--pink-fill)}
 .orbit-signup small {color:#fff}
 .orbit-signup strong {line-height:1.15}
 .orbit-signup form {display:flex;border:1px solid #fff8;border-radius:30px;padding:2px 2px 2px 10px}
