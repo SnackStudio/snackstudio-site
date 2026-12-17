@@ -94,14 +94,14 @@
 .quote-band dl div {display:flex;flex-direction:column-reverse;padding:0 1.4vw;border-left:1px solid #fff4}
 .quote-band dt {color:#c7c5c8;font-size:clamp(10px,.85vw,16px)}
 .quote-band dd {margin:0;font-size:clamp(18px,1.65vw,30px);font-weight:700}
-.orbit-band {display:grid;grid-template-columns:3fr 1.05fr .95fr;gap:14px;align-items:stretch;padding-block:var(--section-space)}
+.orbit-band {display:grid;grid-template-columns:minmax(0,2.7fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,1.4vw,24px);align-items:stretch;padding-block:clamp(24px,2.8vw,48px)}
 .collab-strip {align-self:center}
 .collab-strip>div {display:flex;align-items:center;gap:.65vw;margin-top:15px}
 .collab-strip img {min-width:0;width:9.6%;height:32px;object-fit:contain;mix-blend-mode:lighten}
 .collab-strip a {font-size:11px;white-space:nowrap}
 .orbit-journal,.orbit-signup {position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:clamp(13px,1.2vw,28px);border-radius:8px}
 .orbit-journal {background:linear-gradient(90deg,#0a0b10f5,#0a0b1050),url('/layout/journal.webp') center/cover;border:1px solid #fff2}
-.orbit-journal strong {font-size:clamp(17px,1.45vw,32px);line-height:1.09;letter-spacing:-.04em;padding-right:22px}
+.orbit-journal strong {font-size:clamp(17px,1.45vw,32px);line-height:1.09;letter-spacing:-.04em;padding-right:40px}
 .orbit-journal>span {position:absolute;right:10px;bottom:10px;display:grid;place-items:center}
 .orbit-signup {background:#e9226a}
 .orbit-signup small {color:#fff}
@@ -142,8 +142,9 @@
   .quote-band dl {width:fit-content;background:#0a0a10db}
   .quote-band dl div {padding:0 8px}
   .orbit-band {grid-template-columns:1fr}
-  .collab-strip>div {flex-wrap:wrap;gap:8px}
-  .collab-strip img {width:18%}
+  .collab-strip>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .collab-strip img {width:100%}
+  .collab-strip a {grid-column:1/-1}
   .partner-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
   .partner-top p {max-width:25ch}
 }
