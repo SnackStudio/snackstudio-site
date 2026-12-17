@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/chapter.css">
 <link rel="stylesheet" href="/work/products/products.css">
 <link rel="stylesheet" href="scenes.css">
-<script defer src="scenes.js"></script>
+<script defer src="/work/products/scenes.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 </head>
 <body class="inside chapter-work case-study">
@@ -57,11 +57,11 @@
 </header>
 <main class="product-page" style="--product-tint:#382916">
 <section class="product-intro"><div><a class="product-back" href="/work/#product-families">← Studio products</a><h1>Peel</h1><p>Open an archive like a folder. Take the file you need.</p></div><img src="object.webp" alt=""></section>
-<section class="product-frame peel-example" data-example="browse">
+<section class="product-frame peel-example" data-product-scene data-example="browse">
   <div>
     <h2>Pull one logo from a ZIP.</h2>
     <p>Open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>
-    <button class="peel-replay" hidden>Replay logo handoff ↻</button>
+    <button class="peel-replay" data-replay hidden>Replay logo handoff ↻</button>
   </div>
   <figure class="peel-desk" role="img" aria-label="Finder opens Brand assets.zip and copies Studio logo.svg to the desktop.">
     <div class="peel-window">
@@ -72,11 +72,11 @@
     <div class="peel-copy"><b>✳</b>Studio logo.svg</div>
   </figure>
 </section>
-<section class="product-frame peel-example" data-example="search">
+<section class="product-frame peel-example" data-product-scene data-example="search">
   <div>
     <h2>Which archive has the floor plan?</h2>
     <p>You remember the filename. Type it into Spotlight and Peel helps you find the archive it’s packed in.</p>
-    <button class="peel-replay" hidden>Replay Spotlight search ↻</button>
+    <button class="peel-replay" data-replay hidden>Replay Spotlight search ↻</button>
   </div>
   <figure class="peel-desk search-desk" role="img" aria-label="A Spotlight search for Floor plan.pdf finds Exhibit handoff.7z.">
     <div class="peel-search">
