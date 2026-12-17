@@ -3,8 +3,7 @@
 }
 .product-collection h2,.product-page h2 {font-size:clamp(32px,4vw,64px);line-height:1.03}
 .product-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:clamp(12px,1.4vw,24px);margin-top:28px}
-.product-card {display:grid;align-content:start;gap:8px;padding:16px;background:#101216;border:1px solid #ffffff25;border-radius:9px}
-.product-card img {width:100%;height:clamp(110px,12vw,190px);object-fit:contain;margin-bottom:12px}
+.product-card {--art-height:clamp(126px,13vw,210px);display:grid;align-content:start;gap:8px;padding:16px;background:#101216;border:1px solid #ffffff25;border-radius:9px}
 .product-card h3 {font-size:clamp(20px,1.65vw,29px);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .product-card h3 span {font-size:.7em;color:#f79abb}
 .product-card p,.product-page p,.product-page figcaption {color:#ceccd0;line-height:1.55}
@@ -13,7 +12,6 @@
 .product-card:focus-visible,.product-page a:focus-visible {outline:3px solid #ff89b5;outline-offset:3px}
 .product-page {background:#0a0b0d}
 .product-intro {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;background:radial-gradient(ellipse at 76% 62%,var(--product-tint),transparent 57%),#090a0c}
-.product-intro img {width:100%;max-height:clamp(180px,23vw,360px);object-fit:contain}
 .product-intro h1 {font-size:clamp(48px,7vw,110px);line-height:1;margin:24px 0 12px}
 .product-intro p {max-width:32ch;font-size:clamp(20px,2vw,32px);line-height:1.22}
 .product-page .product-back {color:#e4dce0;text-decoration:underline;text-underline-offset:4px}
@@ -30,10 +28,9 @@
 .product-return {display:block;color:#fda3c5}
 @media(max-width:700px){
   .product-frame {grid-template-columns:1fr}
-  .product-intro {grid-template-columns:minmax(0,1fr) minmax(76px,27%);gap:10px}
+  .product-intro {grid-template-columns:minmax(0,1fr) minmax(100px,34%);gap:10px}
   .product-intro h1 {font-size:clamp(39px,9vw,60px)}
   .product-intro p {font-size:1.12rem}
-  .product-intro img {max-height:140px}
 }
 @media(horizontal-viewport-segments:2){
   .product-intro,.product-frame {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
@@ -47,7 +44,7 @@
 @media(max-width:599px) {
   .product-grid {grid-template-columns:1fr}
   .product-card {grid-template-columns:clamp(68px,20vw,106px) minmax(0,1fr);column-gap:18px;row-gap:4px;align-content:center}
-  .product-card img {grid-row:1/3;align-self:center;height:82px;margin:0}
+  .product-card .product-art {grid-row:1/3;align-self:center;--art-height:84px}
   .product-card p {grid-column:2;font-size:.94rem}
 }
 
@@ -76,3 +73,64 @@
 @media(horizontal-viewport-segments:2) {
   .product-viewer {width:calc(env(viewport-segment-width 0 0) - 32px);margin-inline:16px auto}
 }
+
+/* Both poses share a frame so the captions and hero never move. */
+.product-art {
+  display:block;position:relative;justify-self:center;margin-inline:auto;
+  width:min(100%,calc(var(--art-height) * var(--art-ratio)));
+  aspect-ratio:var(--art-ratio);mix-blend-mode:lighten;pointer-events:none;
+}
+.product-art img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transition:opacity 230ms ease,transform 420ms cubic-bezier(.2,.75,.25,1);
+}
+.product-art .pose-rest {opacity:calc(1 - var(--opened,0))}
+.product-art .pose-hover {
+  opacity:var(--opened,0);
+  transform:translateY(calc((1 - var(--opened,0)) * var(--travel,3%)))
+    rotate(calc((1 - var(--opened,0)) * var(--tilt,0deg)));
+}
+.art-bento {--art-ratio:0.894;--travel:6%}
+.art-peel {--art-ratio:0.769;--travel:5%;--tilt:-12deg}
+.art-pistachio {--art-ratio:0.754;--travel:0%}
+.art-jellybean {--art-ratio:0.739;--tilt:-18deg}
+.art-pretzel {--art-ratio:0.745;--tilt:-9deg}
+
+/* Trace the two shell edges around the kernel in the approved open pose. */
+.art-pistachio {
+  --left-seam:53% 20%,48% 22%,39% 29%,31% 41%,26% 53%,24% 61%,25% 69%,30% 77%,39% 86%;
+}
+.art-pistachio .pose-hover:not(.shell-left,.shell-right) {
+  clip-path:polygon(var(--left-seam),54% 76%,63% 67%,70% 57%,75% 46%,77% 36%,75% 26%,70% 20%);
+}
+.art-pistachio .shell-left {clip-path:polygon(0 0,53% 0,var(--left-seam),39% 100%,0 100%);transform:translateX(calc(-3.5% * var(--opened,0)))}
+.art-pistachio .shell-right {clip-path:polygon(70% 0,100% 0,100% 100%,39% 100%,39% 86%,54% 76%,63% 67%,70% 57%,75% 46%,77% 36%,75% 26%,70% 20%);
+  transform:translateX(calc(3.5% * var(--opened,0)))}
+
+.product-intro {min-height:clamp(340px,34vw,560px);border-bottom:1px solid #ffffff20}
+.product-intro h1 {line-height:.94;letter-spacing:-.045em}
+.product-pose {
+  --art-height:clamp(170px,25vw,350px);display:grid;place-items:center;width:100%;
+  background:transparent;border:0;padding:0;color:inherit;mix-blend-mode:lighten;
+}
+.product-pose:focus-visible {outline:2px solid #ff89b5;outline-offset:5px;border-radius:10px}
+.product-card:focus-visible,.product-pose[aria-pressed="true"],.product-pose[data-preview] {--opened:1}
+@media (hover:hover) {
+  .product-card:hover {--opened:1}
+}
+@media (max-width:700px) {
+  .product-intro {min-height:250px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .product-art img {transition:none}
+}
+
+.product-intro .product-jump {margin-top:20px}
+.product-intro small {display:block;margin-top:8px}
+.product-art.art-bento .pose-hover {clip-path:inset(0 0 0 5%)}
+.product-pose {position:relative;overflow:clip}
+.product-pose::after {
+  content:"↻";position:absolute;right:8%;bottom:4%;display:grid;place-items:center;
+  width:30px;height:30px;border:1px solid #ffffff60;border-radius:50%;font:20px/1 system-ui;
+}
+.product-pose[aria-pressed="true"]::after {color:#ff9bc3;border-color:currentColor}

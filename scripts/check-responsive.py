@@ -60,6 +60,11 @@ def check_device(browser, origin, routes, width, height):
                 assert bounds["x"] >= 574 or bounds["x"] + bounds["width"] <= 540, href
             card.click()
             assert page.url == origin + href
+            pose = page.locator(".product-pose")
+            pose.tap()
+            assert pose.get_attribute("aria-pressed") == "true", href
+            pose.tap()
+            assert pose.get_attribute("aria-pressed") == "false", href
             assert page.locator(".product-frame img").count() >= 2, href
             assert page.locator(".product-note .button").is_visible(), href
             assert not page.locator("video[autoplay]").count(), href

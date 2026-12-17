@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/chapter.css">
 <link rel="stylesheet" href="/work/products/products.css">
+<script defer src="/work/products/pose.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/bento/","name":"Bento · Snack Studio","description":"Keep one coding setup across your apps.","inLanguage":"en","image":"https://snackstud.io/social/work-bento.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -57,8 +58,22 @@
 <script defer src="/mobile-menu.js"></script>
 </header>
 <main id="main-content" tabindex="-1" class="product-page" style="--product-tint:#38291f">
-<section class="product-intro"><div><a class="product-back" href="/work/#product-families">← Studio products</a><h1>Bento</h1><p>Keep one coding setup across your apps.</p><small>Bento · Judgment Machines</small></div><img src="object.webp" alt=""></section>
-<section class="product-frame"><div><h2>Start in the Library</h2><p>Keep skills and rules in a folder you own. Bento shows which coding apps receive each item and previews the changes before you apply them.</p><p>One row represents one skill. The badges at the right show where it goes. Pick the destinations before applying a change.</p></div><figure><a href="library.webp" aria-label="Enlarge image: Bento Library with skills and their destination apps."><picture><source media="(max-width:599px)" srcset="library-detail.webp"><img src="library.webp" loading="lazy" alt="Bento Library with skills and their destination apps."></picture></a></figure></section>
+<section class="product-intro">
+  <div>
+    <a class="product-back" href="/work/#product-families">← Studio products</a>
+    <h1>Bento</h1>
+    <p>Keep one coding setup across your apps.</p>
+    <small>Bento · Judgment Machines</small>
+    <a class="button product-jump" href="#walkthrough">Tour the library <span aria-hidden="true">↓</span></a>
+  </div>
+  <button type="button" class="product-pose" aria-label="Show Bento in motion" aria-pressed="false">
+    <span class="product-art art-bento" aria-hidden="true">
+      <img class="pose-rest" src="/work/bento/rest.webp" alt="" width="294" height="299">
+      <img class="pose-hover" src="/work/bento/hover.webp" alt="" width="294" height="329">
+    </span>
+  </button>
+</section>
+<section id="walkthrough" class="product-frame"><div><h2>Start in the Library</h2><p>Keep skills and rules in a folder you own. Bento shows which coding apps receive each item and previews the changes before you apply them.</p><p>One row represents one skill. The badges at the right show where it goes. Pick the destinations before applying a change.</p></div><figure><a href="library.webp" aria-label="Enlarge image: Bento Library with skills and their destination apps."><picture><source media="(max-width:599px)" srcset="library-detail.webp"><img src="library.webp" loading="lazy" alt="Bento Library with skills and their destination apps."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Read one row</h2><p>The skill stays in the store. Apply creates the links the selected apps read. Once a plain skill is linked, editing its instructions reaches both destinations.</p></div><figure><a href="destinations.webp" aria-label="Enlarge image: Close view of a Library row with its destination badges."><img src="destinations.webp" loading="lazy" alt="Close view of a Library row with its destination badges."></a></figure></section>
 <section class="product-frame"><div><h2>Review before applying</h2><p>In a sample store, we added a skill called <code>review-copy</code>. Bento’s plan identified the two destinations below. After applying, we added one sentence to the original skill. Both apps’ files contained the edit.</p></div>
 <figure class="apply-review"><figcaption>Apply preview · sample skill</figcaption><dl><div><dt>Claude Code</dt><dd><code>~/.claude/skills/review-copy</code></dd></div><div><dt>Codex</dt><dd><code>~/.agents/skills/review-copy</code></dd></div></dl><p>Both read <q>Check each date against the exhibit schedule.</q></p></figure></section>
