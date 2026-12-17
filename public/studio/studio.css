@@ -25,3 +25,6 @@
   .studio-steps,.chapter-studio .projects,.studio-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
   .chapter-studio .projects .card:last-child {grid-column:1/-1;aspect-ratio:2.4;min-height:145px}
 }
+
+.studio-steps article {justify-content:flex-start}
+.studio-steps article img {width:100%;margin-top:auto;object-fit:contain;background:#0a0c10}

@@ -50,3 +50,11 @@
 .case-applications span {padding:0 12px 14px;color:#c6c2c9;font-size:14px}
 .case-applications a:hover strong {color:var(--pink)}
 @media(max-width:640px){.case-applications{grid-template-columns:1fr}.case-applications img {aspect-ratio:2.6}}
+
+.case-back[src$="cando-companion.webp"] {object-position:70% 31%}
+.case-back[src="page.webp"] {object-position:65% 42%}
+.case-back[src="orbital-hero.webp"] {object-position:62% 52%}
+.case-hero:after {background:linear-gradient(90deg,#03060bd9,transparent 66%,#03060ba6)}
+@media(max-width:700px) {
+  .case-hero:after {background:linear-gradient(0deg,#03060bf0,#03060b77 68%,transparent)}
+}

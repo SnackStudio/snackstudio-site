@@ -120,8 +120,7 @@ if (filters) {
 }
 
 const trailChips = document.querySelectorAll('.trail-chip');
-const cards = document.querySelectorAll('.project-feature');
-if (cards.length || trailChips.length) {
+if (trailChips.length) {
   const visible = new Set();
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let frame = 0;
@@ -139,7 +138,7 @@ if (cards.length || trailChips.length) {
     if (!frame && visible.size && !document.hidden && motion.matches) frame = requestAnimationFrame(updateGlide);
   }
   function syncMotion() {
-    for (const element of [...cards, ...trailChips]) {
+    for (const element of trailChips) {
       element.classList.toggle('is-moving', visible.has(element) && !document.hidden && motion.matches);
     }
     if (trailChips.length) queueGlide();
@@ -152,15 +151,6 @@ if (cards.length || trailChips.length) {
     syncMotion();
   });
   for (const chip of trailChips) observer.observe(chip);
-  for (const card of cards) {
-    observer.observe(card);
-    card.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch' || !card.classList.contains('is-moving')) return;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--pan-x', ((event.clientX - bounds.left) / bounds.width - 0.5) * 8 + 'px');
-      card.style.setProperty('--pan-y', ((event.clientY - bounds.top) / bounds.height - 0.5) * 8 + 'px');
-    });
-  }
   if (trailChips.length) {
     addEventListener('scroll', queueGlide, { passive:true });
     addEventListener('resize', queueGlide);
