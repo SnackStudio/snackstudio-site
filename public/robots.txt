@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snackstud.io/sitemap.xml
