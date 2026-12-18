@@ -71,10 +71,12 @@
     <img class="project-icon" src="artwork/icon-dark.webp" alt="" width="368" height="374">
   </button>
 </section>
-<section id="walkthrough" class="product-frame peel-example" data-product-scene data-example="browse">
+<section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
+  <header><p>How it works</p><h2 id="walkthrough-title">Inside an archive with Peel.</h2></header>
+<article class="product-frame peel-example" data-product-scene data-example="browse">
   <div>
-    <h2>Pull one logo from a ZIP.</h2>
-    <p>Open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>
+    <h3>Pull one logo from a ZIP.</h3>
+    <p>Set double-click to Browse, then open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>
     <button class="peel-replay" data-replay hidden>Replay logo handoff ↻</button>
   </div>
   <figure class="peel-desk" role="img" aria-label="Finder opens Brand assets.zip and copies Studio logo.svg to the desktop.">
@@ -85,10 +87,52 @@
     </div>
     <div class="peel-copy"><b>✳</b>Studio logo.svg</div>
   </figure>
-</section>
-<section class="product-frame peel-example" data-product-scene data-example="search">
+</article>
+<article class="product-frame peel-example" data-product-scene data-example="extract">
   <div>
-    <h2>Which archive has the floor plan?</h2>
+    <h3>Unpack a delivery beside the archive.</h3>
+    <p>Right-click the archive and choose Peel to extract it in place. Choose Peel to… for a different destination, or Peel &amp; Reveal to show the result in Finder.</p>
+    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+  </div>
+  <figure class="peel-desk workflow-desk" role="img" aria-label="A Finder menu extracts Project assets.7z and reveals the Project assets folder.">
+    <div class="peel-window"><div class="peel-bar"><i></i>Downloads</div>
+      <div class="peel-files"><div class="file-row chosen">Project assets.7z</div></div>
+    </div>
+    <div class="peel-action context-menu"><span>Peel</span><span>Peel to…</span><strong>Peel &amp; Reveal</strong></div>
+    <div class="peel-panel"><strong>Project assets</strong><div>Print</div><div>Brand guide.pdf</div></div>
+  </figure>
+</article>
+<article class="product-frame peel-example" data-product-scene data-example="quick-look">
+  <div>
+    <h3>Check the track list with Space.</h3>
+    <p>Select the first part of an album archive and press Space. Quick Look lists the tracks and their sizes before you extract the recording.</p>
+    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+  </div>
+  <figure class="peel-desk workflow-desk" role="img" aria-label="Quick Look previews two tracks and their sizes inside a multipart RAR.">
+    <div class="peel-window"><div class="peel-bar"><i></i>Music</div>
+      <div class="peel-files"><div class="file-row chosen">Session.part1.rar</div></div>
+    </div>
+    <kbd class="peel-action">Space</kbd>
+    <div class="peel-panel"><strong>Session.part1.rar</strong><div>01 Opening.flac · 48 MB</div><div>02 Finale.flac · 55 MB</div></div>
+  </figure>
+</article>
+<article class="product-frame peel-example" data-product-scene data-example="password">
+  <div>
+    <h3>Unlock the install notes.</h3>
+    <p>Open an encrypted ZIP, 7z or RAR and enter its password once. You can let Peel remember the password in your Mac’s Keychain.</p>
+    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+  </div>
+  <figure class="peel-desk workflow-desk" role="img" aria-label="A masked password prompt opens Install notes.7z and reveals its two files.">
+    <div class="peel-window"><div class="peel-bar"><i></i>Documents</div>
+      <div class="peel-files"><div class="file-row chosen">Install notes.7z</div></div>
+    </div>
+    <div class="peel-action unlock-dialog"><strong>Enter archive password</strong><span>••••••••</span></div>
+    <div class="peel-panel"><strong>Install notes</strong><div>Setup guide.pdf</div><div>Read me.txt</div></div>
+  </figure>
+</article>
+<article class="product-frame peel-example" data-product-scene data-example="search">
+  <div>
+    <h3>Which archive has the floor plan?</h3>
     <p>You remember the filename. Type it into Spotlight and Peel helps you find the archive it’s packed in.</p>
     <button class="peel-replay" data-replay hidden>Replay Spotlight search ↻</button>
   </div>
@@ -98,6 +142,7 @@
       <div class="peel-match"><small>Archives</small><div class="file-row chosen">Exhibit handoff.7z</div></div>
     </div>
   </figure>
+</article>
 </section>
 <details class="peel-captures"><summary>See the original Finder walkthrough</summary>
 <section class="product-frame"><div><h2>Open the handoff</h2><p>Peel brings archive browsing into Finder. In this sample handoff, one ZIP holds print files and notes. The job is to retrieve a single exhibit label.</p><p>Open Launch kit.zip with Peel. On this Mac, Peel presents a browse folder beside the original archive.</p></div><figure><a href="archive.webp" aria-label="Enlarge image: Finder showing Launch kit.zip, its browse folder, and a Selected folder."><picture><source media="(max-width:599px)" srcset="archive-detail.webp"><img src="archive.webp" loading="lazy" alt="Finder showing Launch kit.zip, its browse folder, and a Selected folder."></picture></a></figure></section>
