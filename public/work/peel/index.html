@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/chapter.css">
 <link rel="stylesheet" href="/work/products/products.css">
 <link rel="stylesheet" href="scenes.css">
-<script defer src="/work/products/scenes.js"></script>
+<script defer src="finder-demos.js"></script>
 <script defer src="/work/products/pose.js"></script>
 <script defer src="/work/products/viewer.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/peel/","name":"Peel · Snack Studio","description":"Open an archive like a folder. Take the file you need.","inLanguage":"en","image":"https://snackstud.io/social/work-peel.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
@@ -72,75 +72,171 @@
   </button>
 </section>
 <section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
-  <header><p>How it works</p><h2 id="walkthrough-title">Inside an archive with Peel.</h2></header>
-<article class="product-frame peel-example" data-product-scene data-example="browse">
+  <div class="peel-guide-intro"><p>How it works</p><h2 id="walkthrough-title">Inside an archive with Peel.</h2><a class="peel-source" href="https://filesunwrapped.com/#how">See the full walkthrough on Peel’s site ↗</a></div>
+<article class="product-frame peel-example">
   <div>
-    <h3>Pull one logo from a ZIP.</h3>
-    <p>Set double-click to Browse, then open Brand assets.zip in Finder. Drag the logo onto your desktop. The rest of the handoff stays in the archive.</p>
-    <button class="peel-replay" data-replay hidden>Replay logo handoff ↻</button>
+    <h3>Open a ZIP in Finder</h3>
+    <p>Set double-click to Browse and open the archive like a folder. With Finder automation enabled, Peel stays in the same window.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Open a ZIP in Finder">Replay demo ↻</button>
   </div>
-  <figure class="peel-desk" role="img" aria-label="Finder opens Brand assets.zip and copies Studio logo.svg to the desktop.">
-    <div class="peel-window">
-      <div class="peel-bar"><i></i><span class="peel-before">Downloads</span><span class="peel-after">Brand assets.zip</span></div>
-      <div class="peel-files peel-before"><div class="file-row chosen">Brand assets.zip</div></div>
-      <div class="peel-files peel-after"><div class="file-row chosen">Studio logo.svg</div><div class="file-row">Brand guide.pdf</div><div class="file-row">Credits.txt</div></div>
-    </div>
-    <div class="peel-copy"><b>✳</b>Studio logo.svg</div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="open">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>
+                      <span class="wtitle"><span class="ta">Downloads</span><span class="tb"><svg viewBox="0 0 16 13" width="16" height="13" aria-hidden="true" style="flex:none"><path d="M1.5 2.5A1.5 1.5 0 0 1 3 1h3l1.3 1.3H13A1.5 1.5 0 0 1 14.5 3.8v6.7A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#54b2f6"/><path d="M1.5 4.5h13v6A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#3b9ae8"/></svg>trip-photos</span></span>
+                    </div>
+                    <div class="grid-view">
+                      <div class="item c1 r1" data-i="zip"><div class="ic"><img src="finder-assets/zip.png" alt=""></div><span class="lb">trip-photos.zip</span></div>
+                      <div class="item c2 r1"><div class="ic"><i class="fi pdf" data-t="PDF"></i></div><span class="lb">boarding-pass.pdf</span></div>
+                      <div class="item c3 r1"><div class="ic"><i class="fi img"></i></div><span class="lb">IMG_2041.heic</span></div>
+                      <div class="item c4 r1"><div class="ic"><i class="fi txt" data-t="TXT"></i></div><span class="lb">notes.txt</span></div>
+                      <div class="item c1 r2"><div class="ic"><div class="fol"></div></div><span class="lb">Receipts</span></div>
+                    </div>
+                    <div class="list">
+                      <div class="hd"><span>Name</span><span>Size</span><span>Kind</span></div>
+                      <div class="rw"><span><i class="mi f"></i>Lisbon</span><span>--</span><span>Folder</span></div>
+                      <div class="rw"><span><i class="mi f"></i>Porto</span><span>--</span><span>Folder</span></div>
+                      <div class="rw"><span><i class="mi i"></i>sunset-tram.heic</span><span>3.1 MB</span><span>HEIC image</span></div>
+                      <div class="rw"><span><i class="mi i"></i>pasteis.jpg</span><span>2.4 MB</span><span>JPEG image</span></div>
+                      <div class="rw"><span><i class="mi i"></i>miradouro.jpg</span><span>2.8 MB</span><span>JPEG image</span></div>
+                      <div class="rw"><span><i class="mi p"></i>boarding-pass.pdf</span><span>88 KB</span><span>PDF</span></div>
+                      <div class="rw"><span><i class="mi t"></i>itinerary.txt</span><span>4 KB</span><span>Plain text</span></div>
+                    </div>
+                  </div>
+                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
   </figure>
 </article>
-<article class="product-frame peel-example" data-product-scene data-example="extract">
+<article class="product-frame peel-example">
   <div>
-    <h3>Unpack a delivery beside the archive.</h3>
-    <p>Right-click the archive and choose Peel to extract it in place. Choose Peel to… for a different destination, or Peel &amp; Reveal to show the result in Finder.</p>
-    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+    <h3>Extract from the context menu</h3>
+    <p>Right-click the archive and pick Peel to extract beside it. Peel to… lets you choose a destination, and Peel &amp; Reveal shows the result in Finder.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Extract from the context menu">Replay demo ↻</button>
   </div>
-  <figure class="peel-desk workflow-desk" role="img" aria-label="A Finder menu extracts Project assets.7z and reveals the Project assets folder.">
-    <div class="peel-window"><div class="peel-bar"><i></i>Downloads</div>
-      <div class="peel-files"><div class="file-row chosen">Project assets.7z</div></div>
-    </div>
-    <div class="peel-action context-menu"><span>Peel</span><span>Peel to…</span><strong>Peel &amp; Reveal</strong></div>
-    <div class="peel-panel"><strong>Project assets</strong><div>Print</div><div>Brand guide.pdf</div></div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="menu">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Downloads</span></span></div>
+                    <div class="grid-view">
+                      <div class="item c1 r1" data-i="arc"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">project-assets.7z</span></div>
+                      <div class="item c2 r1 hidden" data-i="out"><div class="ic"><div class="fol"></div></div><span class="lb">project-assets</span></div>
+                      <div class="item c3 r1"><div class="ic"><img src="finder-assets/tar.png" alt=""></div><span class="lb">backup.tar.gz</span></div>
+                      <div class="item c4 r1"><div class="ic"><i class="fi pdf" data-t="PDF"></i></div><span class="lb">invoice.pdf</span></div>
+                    </div>
+                  </div>
+                  <div class="menu menu-peel">
+                    <div>Open</div>
+                    <div class="dim">Open With <span>›</span></div>
+                    <hr>
+                    <div>Get Info</div>
+                    <div>Rename</div>
+                    <hr>
+                    <div class="pl" data-i="peel"><img src="finder-assets/favicon.png" alt="">Peel</div>
+                    <div class="pl"><img src="finder-assets/favicon.png" alt="">Peel to…</div>
+                    <div class="pl"><img src="finder-assets/favicon.png" alt="">Peel &amp; Reveal</div>
+                  </div>
+                  <div class="hud"><img src="finder-assets/favicon.png" alt=""><span class="tx">Peeling project-assets.7z</span><span class="pc">0%</span><span class="bar"><i></i></span></div>
+                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
   </figure>
 </article>
-<article class="product-frame peel-example" data-product-scene data-example="quick-look">
+<article class="product-frame peel-example">
   <div>
-    <h3>Check the track list with Space.</h3>
-    <p>Select the first part of an album archive and press Space. Quick Look lists the tracks and their sizes before you extract the recording.</p>
-    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+    <h3>Preview a multipart archive</h3>
+    <p>Press Space on the first part of a RAR. Quick Look shows the files and their sizes before extraction.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Preview a multipart archive">Replay demo ↻</button>
   </div>
-  <figure class="peel-desk workflow-desk" role="img" aria-label="Quick Look previews two tracks and their sizes inside a multipart RAR.">
-    <div class="peel-window"><div class="peel-bar"><i></i>Music</div>
-      <div class="peel-files"><div class="file-row chosen">Session.part1.rar</div></div>
-    </div>
-    <kbd class="peel-action">Space</kbd>
-    <div class="peel-panel"><strong>Session.part1.rar</strong><div>01 Opening.flac · 48 MB</div><div>02 Finale.flac · 55 MB</div></div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="look">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
+                    <div class="grid-view">
+                      <div class="item c1 r1 sel"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
+                      <div class="item c1 r2"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part2.rar</span></div>
+                    </div>
+                  </div>
+                  <div class="ql">
+                    <div class="ql-heading"><img src="finder-assets/rar.png" alt=""><div><b>album.part1.rar</b><small>Multipart RAR, 2 parts</small></div></div>
+                    <ul>
+                      <li><span>01 Opening.flac</span><span>48 MB</span></li>
+                      <li><span>02 Long Way Round.flac</span><span>61 MB</span></li>
+                      <li><span>03 Interlude.flac</span><span>12 MB</span></li>
+                      <li><span>04 Last Light.flac</span><span>55 MB</span></li>
+                      <li><span>artwork</span><span>Folder</span></li>
+                      <li class="in"><span>front.png</span><span>8.2 MB</span></li>
+                    </ul>
+                  </div>
+                  <div class="key">space</div>
+                </div>
+              </div>
   </figure>
 </article>
-<article class="product-frame peel-example" data-product-scene data-example="password">
+<article class="product-frame peel-example">
   <div>
-    <h3>Unlock the install notes.</h3>
-    <p>Open an encrypted ZIP, 7z or RAR and enter its password once. You can let Peel remember the password in your Mac’s Keychain.</p>
-    <button class="peel-replay" data-replay hidden>Replay demonstration ↻</button>
+    <h3>Open a password-protected archive</h3>
+    <p>Enter the archive password when prompted. Peel can remember it in your Mac’s Keychain.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Open a password-protected archive">Replay demo ↻</button>
   </div>
-  <figure class="peel-desk workflow-desk" role="img" aria-label="A masked password prompt opens Install notes.7z and reveals its two files.">
-    <div class="peel-window"><div class="peel-bar"><i></i>Documents</div>
-      <div class="peel-files"><div class="file-row chosen">Install notes.7z</div></div>
-    </div>
-    <div class="peel-action unlock-dialog"><strong>Enter archive password</strong><span>••••••••</span></div>
-    <div class="peel-panel"><strong>Install notes</strong><div>Setup guide.pdf</div><div>Read me.txt</div></div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="lock">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Documents</span></span></div>
+                    <div class="grid-view">
+                      <div class="item c1 r1" data-i="arc"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">tax-2025.7z</span></div>
+                      <div class="item c2 r1 hidden" data-i="out"><div class="ic"><div class="fol"></div></div><span class="lb">tax-2025</span></div>
+                      <div class="item c1 r2"><div class="ic"><i class="fi txt" data-t="TXT"></i></div><span class="lb">to-do.txt</span></div>
+                    </div>
+                  </div>
+                  <div class="pw">
+                    <svg class="lock" viewBox="0 0 60 60" aria-hidden="true">
+                      <path class="shackle" d="M19 27V19a11 11 0 0 1 22 0v8" fill="none" stroke="#8a7a68" stroke-width="5" stroke-linecap="round"/>
+                      <rect x="12" y="26" width="36" height="28" rx="7" fill="#f26b1d"/>
+                      <circle cx="30" cy="38" r="4" fill="#fff"/><rect x="28" y="40" width="4" height="7" rx="2" fill="#fff"/>
+                    </svg>
+                    <b>"tax-2025.7z" is encrypted</b>
+                    <span class="hint2">Enter the password to open it.</span>
+                    <div class="field"></div>
+                    <div class="err">That password didn't work. Try again.</div>
+                    <div class="btns"><span>Cancel</span><span class="ok">Open</span></div>
+                  </div>
+                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
   </figure>
 </article>
-<article class="product-frame peel-example" data-product-scene data-example="search">
+<article class="product-frame peel-example">
   <div>
-    <h3>Which archive has the floor plan?</h3>
-    <p>You remember the filename. Type it into Spotlight and Peel helps you find the archive it’s packed in.</p>
-    <button class="peel-replay" data-replay hidden>Replay Spotlight search ↻</button>
+    <h3>Find the archive with Spotlight</h3>
+    <p>Search for a filename and Spotlight can show which tar, 7z or RAR archive contains it.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Find the archive with Spotlight">Replay demo ↻</button>
   </div>
-  <figure class="peel-desk search-desk" role="img" aria-label="A Spotlight search for Floor plan.pdf finds Exhibit handoff.7z.">
-    <div class="peel-search">
-      <div class="peel-query"><span aria-hidden="true">⌕</span><strong>Floor plan.pdf</strong></div>
-      <div class="peel-match"><small>Archives</small><div class="file-row chosen">Exhibit handoff.7z</div></div>
-    </div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="spot">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
+                    <div class="grid-view">
+                      <div class="item c1 r1"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
+                      <div class="item c2 r1"><div class="ic"><img src="finder-assets/tar.png" alt=""></div><span class="lb">stems.tar.xz</span></div>
+                      <div class="item c3 r1"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">demos.7z</span></div>
+                    </div>
+                  </div>
+                  <div class="spot">
+                    <div class="spot-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><span class="spot-t"></span><i class="spot-caret"></i></div>
+                    <ul class="spot-r">
+                      <li class="hit"><img src="finder-assets/rar.png" alt=""><span><b>album.part1.rar</b><small>contains front.png</small></span></li>
+                      <li><img src="finder-assets/7z.png" alt=""><span><b>demos.7z</b><small>contains front-cover.psd</small></span></li>
+                      <li><img src="finder-assets/tar.png" alt=""><span><b>stems.tar.xz</b><small>contains front-vocal.wav</small></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
   </figure>
 </article>
 </section>
