@@ -6,12 +6,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peel · Snack Studio</title>
-<meta name="description" content="Open an archive like a folder. Take the file you need.">
+<meta name="description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
 <link rel="canonical" href="https://snackstud.io/work/peel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snack Studio">
 <meta property="og:title" content="Peel · Snack Studio">
-<meta property="og:description" content="Open an archive like a folder. Take the file you need.">
+<meta property="og:description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
 <meta property="og:url" content="https://snackstud.io/work/peel/">
 <meta property="og:image" content="https://snackstud.io/social/work-peel.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Peel · Snack Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Peel · Snack Studio">
-<meta name="twitter:description" content="Open an archive like a folder. Take the file you need.">
+<meta name="twitter:description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
 <meta name="twitter:image" content="https://snackstud.io/social/work-peel.jpg">
 <meta name="twitter:image:alt" content="Peel · Snack Studio">
 <link rel="stylesheet" href="/layout.css">
@@ -30,7 +30,7 @@
 <script defer src="finder-demos.js"></script>
 <script defer src="/work/products/pose.js"></script>
 <script defer src="/work/products/viewer.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/peel/","name":"Peel · Snack Studio","description":"Open an archive like a folder. Take the file you need.","inLanguage":"en","image":"https://snackstud.io/social/work-peel.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/peel/","name":"Peel · Snack Studio","description":"A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.","inLanguage":"en","image":"https://snackstud.io/social/work-peel.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
 </head>
 <body class="inside chapter-work case-study">
@@ -62,27 +62,38 @@
 <main id="main-content" tabindex="-1" class="product-page peel-page">
 <section class="product-intro peel-hero" aria-labelledby="peel-title">
   <div class="peel-hero-copy">
-    <a class="product-back" href="/work/#product-families">← Studio products</a>
+    <a class="product-back" href="/work/">← All work</a>
     <div class="peel-identity">
       <img src="artwork/icon-dark.webp" alt="" width="368" height="374">
-      <h1 id="peel-title">Peel</h1>
-      <span>For macOS</span>
+      <span>Case study · macOS</span>
     </div>
-    <p class="peel-headline">Get to <em>the good stuff.</em></p>
-    <p class="peel-description">Open archives like folders in Finder. Preview what’s inside and pull out just the files you need.</p>
+    <h1 class="peel-headline" id="peel-title">Peel<em>.</em></h1>
+    <p class="peel-description">Making archives feel like part of Finder.</p>
     <div class="peel-links">
-      <a class="button peel-primary" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">↗</span></a>
-      <a class="button peel-secondary" href="#walkthrough">See Peel in Finder <span aria-hidden="true">↓</span></a>
+      <a class="button pink" href="#walkthrough">Explore the Finder demos <span aria-hidden="true">↓</span></a>
+      <a class="button peel-secondary" href="#design">Read the design approach</a>
     </div>
   </div>
   <button type="button" class="product-pose peel-object food-peel" aria-label="Show Peel in motion" aria-pressed="false">
     <img src="artwork/work-object.webp" alt="" width="438" height="448" fetchpriority="high">
   </button>
 </section>
+<section id="design" class="product-frame peel-design" aria-labelledby="design-title">
+  <div>
+    <p class="peel-kicker">Design approach</p>
+    <h2 id="design-title">Make one file as easy to get as the whole archive<em>.</em></h2>
+    <p>A ZIP is often a delivery full of things you don’t need. We designed Peel around a smaller job: find the right file, inspect it, and take just that one.</p>
+    <p>Finder is the interface. Double-click browses, Space previews, and the context menu handles extraction. Spotlight gives you another way in when you remember a filename but have forgotten the archive.</p>
+  </div>
+  <figure>
+    <a href="browse.webp" aria-label="Enlarge Finder capture showing the contents of the Print folder"><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Finder showing Exhibit label.txt inside the archive’s Print folder alongside Credits.txt."></picture></a>
+    <figcaption>Finder capture from the exhibit handoff. The label is visible inside the archive before it’s copied out.</figcaption>
+  </figure>
+</section>
 <section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
   <div class="peel-guide-intro">
-    <div><p>How it works</p><h2 id="walkthrough-title">Peel in Finder.</h2></div>
-    <a class="peel-source" href="https://filesunwrapped.com/#how">Full walkthrough on Peel’s site ↗</a>
+    <div><p class="peel-kicker">Interaction &amp; engineering</p><h2 id="walkthrough-title">Five ways into an archive<em>.</em></h2></div>
+    <a class="peel-source" href="https://filesunwrapped.com/#how">Original demos on Peel’s site ↗</a>
   </div>
   <nav class="peel-demos-nav" aria-label="Finder demonstrations">
     <a href="#browse">Browse</a><a href="#extract">Extract</a><a href="#quick-look">Quick Look</a><a href="#unlock">Unlock</a><a href="#spotlight">Spotlight</a>
@@ -90,7 +101,7 @@
 <article id="browse" class="product-frame peel-example">
   <div>
     <h3>Open a ZIP in Finder</h3>
-    <p>Set double-click to Browse and open the archive like a folder. With Finder automation enabled, Peel stays in the same window.</p>
+    <p>Browse mode turns a double-click into folder navigation. With Finder Automation permission, Peel uses the current window. Otherwise, it opens a new Finder window.</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Open a ZIP in Finder">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -126,7 +137,7 @@
 <article id="extract" class="product-frame peel-example">
   <div>
     <h3>Extract from the context menu</h3>
-    <p>Right-click the archive and pick Peel to extract beside it. Peel to… lets you choose a destination, and Peel &amp; Reveal shows the result in Finder.</p>
+    <p>We put three outcomes in Finder’s context menu: extract beside the archive, choose a destination, or reveal the extracted files. The demo shows the in-place path and its progress indicator.</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Extract from the context menu">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -161,7 +172,7 @@
 <article id="quick-look" class="product-frame peel-example">
   <div>
     <h3>Preview a multipart archive</h3>
-    <p>Press Space on the first part of a RAR. Quick Look shows the files and their sizes before extraction.</p>
+    <p>The Quick Look integration presents entries and sizes from a multipart RAR. Pressing Space on the first part answers the question before extraction: is this the archive I need?</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Preview a multipart archive">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -193,7 +204,7 @@
 <article id="unlock" class="product-frame peel-example">
   <div>
     <h3>Open a password-protected archive</h3>
-    <p>Enter the archive password when prompted. Peel can remember it in your Mac’s Keychain.</p>
+    <p>The unlock prompt appears when the archive needs a password. The demo shows the retry after an incorrect entry. Saving the password in macOS Keychain is optional.</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Open a password-protected archive">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -227,7 +238,7 @@
 <article id="spotlight" class="product-frame peel-example">
   <div>
     <h3>Find the archive with Spotlight</h3>
-    <p>Search for a filename and Spotlight can show which tar, 7z or RAR archive contains it.</p>
+    <p>Spotlight can match filenames inside tar, 7z, and RAR archives. The result names the enclosing archive and shows the matching file inside it.</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Find the archive with Spotlight">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -254,12 +265,12 @@
   </figure>
 </article>
 </section>
-<details class="peel-captures"><summary>See the original Finder walkthrough</summary>
+<details class="peel-captures"><summary>Expand the exhibit handoff captures</summary>
 <section class="product-frame"><div><h2>Open the handoff</h2><p>Peel brings archive browsing into Finder. In this sample handoff, one ZIP holds print files and notes. The job is to retrieve a single exhibit label.</p><p>Open Launch kit.zip with Peel. On this Mac, Peel presents a browse folder beside the original archive.</p></div><figure><a href="archive.webp" aria-label="Enlarge image: Finder showing Launch kit.zip, its browse folder, and a Selected folder."><picture><source media="(max-width:599px)" srcset="archive-detail.webp"><img src="archive.webp" loading="lazy" alt="Finder showing Launch kit.zip, its browse folder, and a Selected folder."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Find the label</h2><p>Inside Print, the exhibit label sits beside the credits. You can inspect the file list before choosing what to take.</p></div><figure><a href="browse.webp" aria-label="Enlarge image: Print folder showing Credits.txt and Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Print folder showing Credits.txt and Exhibit label.txt."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Take just that file</h2><p>Copy Exhibit label.txt to Selected. The destination holds the one file you wanted, and the original ZIP stays available for the next person.</p></div><figure><a href="selected.webp" aria-label="Enlarge image: Selected folder containing only Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="selected-detail.webp"><img src="selected.webp" loading="lazy" alt="Selected folder containing only Exhibit label.txt."></picture></a></figure></section>
 </details>
-<section class="product-note peel-download"><h2>Open your own archive</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button peel-primary" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">→</span></a></section>
+<section class="product-note peel-download"><h2>Try the shipped app</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button pink" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">→</span></a></section>
 <a class="product-return" href="/work/#product-families">← All studio products</a>
 </main>
 <footer class="site-footer">
