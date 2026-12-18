@@ -78,30 +78,70 @@
     <img src="artwork/work-object.webp" alt="" width="438" height="448" fetchpriority="high">
   </button>
 </section>
-<section id="design" class="product-frame peel-design" aria-labelledby="design-title">
-  <div>
-    <p class="peel-kicker">Design approach</p>
-    <h2 id="design-title">Make one file as easy to get as the whole archive<em>.</em></h2>
-    <p>A ZIP is often a delivery full of things you don’t need. We designed Peel around a smaller job: find the right file, inspect it, and take just that one.</p>
-    <p>Finder is the interface. Double-click browses, Space previews, and the context menu handles extraction. Spotlight gives you another way in when you remember a filename but have forgotten the archive.</p>
+<section id="design" class="peel-design" aria-labelledby="design-title">
+  <div class="peel-guide-intro">
+    <div><p class="peel-kicker">Design approach</p><h2 id="design-title">One file out of a ZIP<em>.</em></h2></div>
+    <p class="peel-design-summary">In this exhibit handoff, the job is to pull out one print label. The Finder captures trace the path from the original archive to the copied file.</p>
   </div>
-  <figure>
-    <a href="browse.webp" aria-label="Enlarge Finder capture showing the contents of the Print folder"><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Finder showing Exhibit label.txt inside the archive’s Print folder alongside Credits.txt."></picture></a>
-    <figcaption>Finder capture from the exhibit handoff. The label is visible inside the archive before it’s copied out.</figcaption>
-  </figure>
+  <div class="peel-capture-grid">
+    <article class="product-frame">
+      <h2>Open the handoff</h2>
+      <figure><a href="archive.webp" aria-label="Enlarge the archive capture"><img src="archive-detail.webp" loading="lazy" width="812" height="235" alt="Launch kit.zip sits beside its browse folder and the Selected folder in Finder."></a></figure>
+    </article>
+    <article class="product-frame">
+      <h2>Find the label</h2>
+      <figure><a href="browse.webp" aria-label="Enlarge the Print folder capture"><img src="browse-detail.webp" loading="lazy" width="812" height="235" alt="The Print folder contains Credits.txt and Exhibit label.txt."></a></figure>
+    </article>
+    <article class="product-frame">
+      <h2>Copy just that file</h2>
+      <figure><a href="selected.webp" aria-label="Enlarge the Selected folder capture"><img src="selected-detail.webp" loading="lazy" width="812" height="235" alt="Only Exhibit label.txt appears in the Selected folder."></a></figure>
+    </article>
+  </div>
 </section>
 <section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
   <div class="peel-guide-intro">
-    <div><p class="peel-kicker">Interaction &amp; engineering</p><h2 id="walkthrough-title">Five ways into an archive<em>.</em></h2></div>
+    <div><p class="peel-kicker">Interaction &amp; engineering</p><h2 id="walkthrough-title">Finder, extended<em>.</em></h2></div>
     <a class="peel-source" href="https://filesunwrapped.com/#how">Original demos on Peel’s site ↗</a>
   </div>
   <nav class="peel-demos-nav" aria-label="Finder demonstrations">
-    <a href="#browse">Browse</a><a href="#extract">Extract</a><a href="#quick-look">Quick Look</a><a href="#unlock">Unlock</a><a href="#spotlight">Spotlight</a>
+    <a href="#quick-look">Quick Look</a><a href="#browse">Browse</a><a href="#extract">Extract</a><a href="#unlock">Unlock</a><a href="#spotlight">Spotlight</a>
   </nav>
+<article id="quick-look" class="product-frame peel-example">
+  <div>
+    <h3>Preview a multipart archive</h3>
+    <p>Press Space on the first part of a multipart RAR to see the full track list and file sizes before unpacking it.</p>
+    <button class="peel-replay" type="button" hidden aria-label="Replay: Preview a multipart archive">Replay demo ↻</button>
+  </div>
+  <figure class="peel-stage" aria-hidden="true">
+              <div class="scene" data-scene="look">
+                <div class="canvas">
+                  <div class="win">
+                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
+                    <div class="grid-view">
+                      <div class="item c1 r1 sel"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
+                      <div class="item c1 r2"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part2.rar</span></div>
+                    </div>
+                  </div>
+                  <div class="ql">
+                    <div class="ql-heading"><img src="finder-assets/rar.png" alt=""><div><b>album.part1.rar</b><small>Multipart RAR, 2 parts</small></div></div>
+                    <ul>
+                      <li><span>01 Opening.flac</span><span>48 MB</span></li>
+                      <li><span>02 Long Way Round.flac</span><span>61 MB</span></li>
+                      <li><span>03 Interlude.flac</span><span>12 MB</span></li>
+                      <li><span>04 Last Light.flac</span><span>55 MB</span></li>
+                      <li><span>artwork</span><span>Folder</span></li>
+                      <li class="in"><span>front.png</span><span>8.2 MB</span></li>
+                    </ul>
+                  </div>
+                  <div class="key">space</div>
+                </div>
+              </div>
+  </figure>
+</article>
 <article id="browse" class="product-frame peel-example">
   <div>
     <h3>Open a ZIP in Finder</h3>
-    <p>Browse mode turns a double-click into folder navigation. With Finder Automation permission, Peel uses the current window. Otherwise, it opens a new Finder window.</p>
+    <p>Double-click a ZIP in Browse mode to open it as a folder. With Automation permission, Peel can keep you in the same Finder window.</p>
     <button class="peel-replay" type="button" hidden aria-label="Replay: Open a ZIP in Finder">Replay demo ↻</button>
   </div>
   <figure class="peel-stage" aria-hidden="true">
@@ -165,38 +205,6 @@
                   </div>
                   <div class="hud"><img src="finder-assets/favicon.png" alt=""><span class="tx">Peeling project-assets.7z</span><span class="pc">0%</span><span class="bar"><i></i></span></div>
                   <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-                </div>
-              </div>
-  </figure>
-</article>
-<article id="quick-look" class="product-frame peel-example">
-  <div>
-    <h3>Preview a multipart archive</h3>
-    <p>The Quick Look integration presents entries and sizes from a multipart RAR. Pressing Space on the first part answers the question before extraction: is this the archive I need?</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Preview a multipart archive">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="look">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
-                    <div class="grid-view">
-                      <div class="item c1 r1 sel"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
-                      <div class="item c1 r2"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part2.rar</span></div>
-                    </div>
-                  </div>
-                  <div class="ql">
-                    <div class="ql-heading"><img src="finder-assets/rar.png" alt=""><div><b>album.part1.rar</b><small>Multipart RAR, 2 parts</small></div></div>
-                    <ul>
-                      <li><span>01 Opening.flac</span><span>48 MB</span></li>
-                      <li><span>02 Long Way Round.flac</span><span>61 MB</span></li>
-                      <li><span>03 Interlude.flac</span><span>12 MB</span></li>
-                      <li><span>04 Last Light.flac</span><span>55 MB</span></li>
-                      <li><span>artwork</span><span>Folder</span></li>
-                      <li class="in"><span>front.png</span><span>8.2 MB</span></li>
-                    </ul>
-                  </div>
-                  <div class="key">space</div>
                 </div>
               </div>
   </figure>
@@ -265,13 +273,19 @@
   </figure>
 </article>
 </section>
-<details class="peel-captures"><summary>Expand the exhibit handoff captures</summary>
-<section class="product-frame"><div><h2>Open the handoff</h2><p>Peel brings archive browsing into Finder. In this sample handoff, one ZIP holds print files and notes. The job is to retrieve a single exhibit label.</p><p>Open Launch kit.zip with Peel. On this Mac, Peel presents a browse folder beside the original archive.</p></div><figure><a href="archive.webp" aria-label="Enlarge image: Finder showing Launch kit.zip, its browse folder, and a Selected folder."><picture><source media="(max-width:599px)" srcset="archive-detail.webp"><img src="archive.webp" loading="lazy" alt="Finder showing Launch kit.zip, its browse folder, and a Selected folder."></picture></a></figure></section>
-<section class="product-frame"><div><h2>Find the label</h2><p>Inside Print, the exhibit label sits beside the credits. You can inspect the file list before choosing what to take.</p></div><figure><a href="browse.webp" aria-label="Enlarge image: Print folder showing Credits.txt and Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Print folder showing Credits.txt and Exhibit label.txt."></picture></a></figure></section>
-<section class="product-frame"><div><h2>Take just that file</h2><p>Copy Exhibit label.txt to Selected. The destination holds the one file you wanted, and the original ZIP stays available for the next person.</p></div><figure><a href="selected.webp" aria-label="Enlarge image: Selected folder containing only Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="selected-detail.webp"><img src="selected.webp" loading="lazy" alt="Selected folder containing only Exhibit label.txt."></picture></a></figure></section>
-</details>
-<section class="product-note peel-download"><h2>Try the shipped app</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button pink" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">→</span></a></section>
-<a class="product-return" href="/work/#product-families">← All studio products</a>
+<section class="peel-outro" aria-label="Peel releases and studio projects">
+  <div class="peel-release">
+    <img src="artwork/icon-dark.webp" alt="" width="368" height="374" loading="lazy">
+    <div><h2>Peel for macOS</h2><a class="peel-source" href="https://github.com/SnackStudio/peel-releases/releases">Installer and release notes ↗</a></div>
+  </div>
+  <div class="peel-next">
+    <a class="peel-next-project" href="/work/pretzel/">
+      <img src="/work/pretzel/artwork/work-object.webp" alt="" loading="lazy">
+      <span><small>Next project</small><strong>Pretzel <span aria-hidden="true">↗</span></strong></span>
+    </a>
+    <a class="product-return" href="/work/#product-families">All studio products →</a>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
 <a href="/">Snack Studio</a>
