@@ -158,9 +158,12 @@
     })(start);
   }
 
+  var controls = Array.from(document.querySelectorAll(".peel-demos-nav a"));
+  var demos = new Map();
   document.querySelectorAll(".peel-stage .scene").forEach(function (sc) {
     var def = SCENES[sc.dataset.scene];
-    var replay = sc.closest("article").querySelector(".peel-replay");
+    var panel = sc.closest("article");
+    var replay = panel.querySelector(".peel-replay");
     var timers = [];
 
     function showResult() {
@@ -173,7 +176,7 @@
     }
 
     function play() {
-      if (motion.matches || timers.length) return;
+      if (panel.hidden || motion.matches || timers.length) return;
       def.reset(sc);
       sc.classList.add("playing");
       replay.setAttribute("aria-disabled", "true");
@@ -191,10 +194,44 @@
     updateMotion();
     motion.addEventListener("change", updateMotion);
     replay.addEventListener("click", play);
-    new IntersectionObserver(function (entries, observer) {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      play();
-    }, { threshold: 0.35 }).observe(sc);
+    demos.set("#" + panel.id, { panel, play, showResult });
+  });
+
+  function selectDemo(hash, animate) {
+    var active = demos.get(hash) || demos.get(controls[0].hash);
+    for (var [key, demo] of demos) {
+      var selected = demo === active;
+      demo.panel.hidden = !selected;
+      if (!selected) demo.showResult();
+      var control = controls.find(function (link) { return link.hash === key; });
+      if (selected) control.setAttribute("aria-current", "true");
+      else control.removeAttribute("aria-current");
+    }
+    fit();
+    if (animate) active.play();
+  }
+
+  selectDemo(location.hash, false);
+  var entered = false;
+  var stage = document.querySelector(".peel-guide");
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    entered = true;
+    observer.disconnect();
+    selectDemo(location.hash, true);
+  });
+  observer.observe(stage);
+  controls.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      selectDemo(link.hash, true);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    if (demos.has(location.hash) || location.hash === "#walkthrough") {
+      selectDemo(location.hash, entered);
+    }
   });
 })();
