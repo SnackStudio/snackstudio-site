@@ -59,21 +59,35 @@
 <a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
 <script defer src="/mobile-menu.js"></script>
 </header>
-<main id="main-content" tabindex="-1" class="product-page" style="--product-tint:#382916">
-<section class="product-intro">
-  <div>
+<main id="main-content" tabindex="-1" class="product-page peel-page">
+<section class="product-intro peel-hero" aria-labelledby="peel-title">
+  <div class="peel-hero-copy">
     <a class="product-back" href="/work/#product-families">← Studio products</a>
-    <h1>Peel</h1>
-    <p>Open an archive like a folder. Take the file you need.</p>
-    <a class="button product-jump" href="#walkthrough">See Peel in Finder <span aria-hidden="true">↓</span></a>
+    <div class="peel-identity">
+      <img src="artwork/icon-dark.webp" alt="" width="368" height="374">
+      <h1 id="peel-title">Peel</h1>
+      <span>For macOS</span>
+    </div>
+    <p class="peel-headline">Get to <em>the good stuff.</em></p>
+    <p class="peel-description">Open archives like folders in Finder. Preview what’s inside and pull out just the files you need.</p>
+    <div class="peel-links">
+      <a class="button peel-primary" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">↗</span></a>
+      <a class="button peel-secondary" href="#walkthrough">See Peel in Finder <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <button type="button" class="product-pose" aria-label="Show Peel in motion" aria-pressed="false">
-    <img class="project-icon" src="artwork/icon-dark.webp" alt="" width="368" height="374">
+  <button type="button" class="product-pose peel-object food-peel" aria-label="Show Peel in motion" aria-pressed="false">
+    <img src="artwork/work-object.webp" alt="" width="438" height="448" fetchpriority="high">
   </button>
 </section>
 <section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
-  <div class="peel-guide-intro"><p>How it works</p><h2 id="walkthrough-title">Inside an archive with Peel.</h2><a class="peel-source" href="https://filesunwrapped.com/#how">See the full walkthrough on Peel’s site ↗</a></div>
-<article class="product-frame peel-example">
+  <div class="peel-guide-intro">
+    <div><p>How it works</p><h2 id="walkthrough-title">Peel in Finder.</h2></div>
+    <a class="peel-source" href="https://filesunwrapped.com/#how">Full walkthrough on Peel’s site ↗</a>
+  </div>
+  <nav class="peel-demos-nav" aria-label="Finder demonstrations">
+    <a href="#browse">Browse</a><a href="#extract">Extract</a><a href="#quick-look">Quick Look</a><a href="#unlock">Unlock</a><a href="#spotlight">Spotlight</a>
+  </nav>
+<article id="browse" class="product-frame peel-example">
   <div>
     <h3>Open a ZIP in Finder</h3>
     <p>Set double-click to Browse and open the archive like a folder. With Finder automation enabled, Peel stays in the same window.</p>
@@ -109,7 +123,7 @@
               </div>
   </figure>
 </article>
-<article class="product-frame peel-example">
+<article id="extract" class="product-frame peel-example">
   <div>
     <h3>Extract from the context menu</h3>
     <p>Right-click the archive and pick Peel to extract beside it. Peel to… lets you choose a destination, and Peel &amp; Reveal shows the result in Finder.</p>
@@ -144,7 +158,7 @@
               </div>
   </figure>
 </article>
-<article class="product-frame peel-example">
+<article id="quick-look" class="product-frame peel-example">
   <div>
     <h3>Preview a multipart archive</h3>
     <p>Press Space on the first part of a RAR. Quick Look shows the files and their sizes before extraction.</p>
@@ -176,7 +190,7 @@
               </div>
   </figure>
 </article>
-<article class="product-frame peel-example">
+<article id="unlock" class="product-frame peel-example">
   <div>
     <h3>Open a password-protected archive</h3>
     <p>Enter the archive password when prompted. Peel can remember it in your Mac’s Keychain.</p>
@@ -210,7 +224,7 @@
               </div>
   </figure>
 </article>
-<article class="product-frame peel-example">
+<article id="spotlight" class="product-frame peel-example">
   <div>
     <h3>Find the archive with Spotlight</h3>
     <p>Search for a filename and Spotlight can show which tar, 7z or RAR archive contains it.</p>
@@ -245,7 +259,7 @@
 <section class="product-frame"><div><h2>Find the label</h2><p>Inside Print, the exhibit label sits beside the credits. You can inspect the file list before choosing what to take.</p></div><figure><a href="browse.webp" aria-label="Enlarge image: Print folder showing Credits.txt and Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="browse-detail.webp"><img src="browse.webp" loading="lazy" alt="Print folder showing Credits.txt and Exhibit label.txt."></picture></a></figure></section>
 <section class="product-frame"><div><h2>Take just that file</h2><p>Copy Exhibit label.txt to Selected. The destination holds the one file you wanted, and the original ZIP stays available for the next person.</p></div><figure><a href="selected.webp" aria-label="Enlarge image: Selected folder containing only Exhibit label.txt."><picture><source media="(max-width:599px)" srcset="selected-detail.webp"><img src="selected.webp" loading="lazy" alt="Selected folder containing only Exhibit label.txt."></picture></a></figure></section>
 </details>
-<section class="product-note"><h2>Open your own archive</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button pink" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel <span aria-hidden="true">→</span></a></section>
+<section class="product-note peel-download"><h2>Open your own archive</h2><p>Peel is a Mac app. Its public releases include the installer and release notes.</p><a class="button peel-primary" href="https://github.com/SnackStudio/peel-releases/releases">Get Peel for Mac <span aria-hidden="true">→</span></a></section>
 <a class="product-return" href="/work/#product-families">← All studio products</a>
 </main>
 <footer class="site-footer">
