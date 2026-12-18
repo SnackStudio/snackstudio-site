@@ -13,23 +13,27 @@
 <meta property="og:title" content="Infinite Suite · Snack Studio">
 <meta property="og:description" content="A manga reader that follows the direction of the chapter.">
 <meta property="og:url" content="https://snackstud.io/work/infinite-suite/">
-<meta property="og:image" content="https://snackstud.io/social/snack-studio.jpg">
+<meta property="og:image" content="https://snackstud.io/social/work-infinite-suite.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
+<meta property="og:image:alt" content="Infinite Suite · Snack Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Infinite Suite · Snack Studio">
 <meta name="twitter:description" content="A manga reader that follows the direction of the chapter.">
-<meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
-<meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
+<meta name="twitter:image" content="https://snackstud.io/social/work-infinite-suite.jpg">
+<meta name="twitter:image:alt" content="Infinite Suite · Snack Studio">
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/chapter.css">
 <link rel="stylesheet" href="/chapter-content.css">
 <link rel="stylesheet" href="/work/cases.css">
 <script defer src="/work/cases.js"></script>
+<script defer src="/scene-entry.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/infinite-suite/","name":"Infinite Suite · Snack Studio","description":"A manga reader that follows the direction of the chapter.","inLanguage":"en","image":"https://snackstud.io/social/work-infinite-suite.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
+<script defer src="/analytics.js"></script>
 </head>
 <body class="inside chapter-work case-study">
+<a class="skip-nav" href="#main-content">Skip to content</a>
 <header class="site-header">
 <a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
 <nav aria-label="Main navigation">
@@ -54,9 +58,9 @@
 <a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
 <script defer src="/mobile-menu.js"></script>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="case-hero"><img class="case-back" src="page.webp" alt="" fetchpriority="high">
-<div class="case-heading"><a href="/work/">← All work</a><h1>Infinite Suite<em>.</em></h1><p>A manga reader that follows the direction of the chapter.</p><a class="button pink" href="#experience">See the walkthrough ↓</a></div>
+<div class="case-heading"><a href="/work/#content">← All work</a><h1>Infinite Suite<em>.</em></h1><p>A manga reader that follows the direction of the chapter.</p><a class="button pink" href="#experience">See the walkthrough ↓</a></div>
 <nav aria-label="On this page"><a href="#section-1">Overview</a><a href="#experience">Walkthrough</a><a href="#section-2">Design</a></nav></section>
 <section class="chapter-row " id="section-1"><div class="chapter-lead"><p class="eyebrow">Overview</p><h2>From a spread to a panel<em>.</em></h2><p>The chapter declares its reading direction. The reader uses it to arrange pages, order detected panels, and decide which way a page turns.</p></div>
 <figure class="case-viewer"><img class="view-frame" src="reader.webp" alt="Book-mode screenshot from the Infinite UI reader.">
@@ -65,7 +69,11 @@
 <div class="case-steps"><article><h3>Open a chapter</h3><p>The reader resolves the chapter’s reading direction when the screen opens.</p></article><article><h3>Turn a page</h3><p>A tap or a drag from the outer edge advances the book.</p></article><article><h3>Follow the panels</h3><p>Detected regions follow the chapter’s left-to-right or right-to-left order.</p></article></div></section>
 <section class="chapter-row " id="section-2"><div class="chapter-lead"><p class="eyebrow">Design</p><h2>Turn the stage.<br>Preserve the art<em>.</em></h2><p>Reading right to left reverses the spine, page order, and curl. The texture sampler compensates so lettering and drawings stay oriented as printed.</p></div>
 <figure class="detail-shot"><img loading="lazy" src="page.webp" alt="Source page 10 from the Kaito sample chapter."><figcaption>Source page 10 from the Kaito sample chapter.</figcaption></figure></section>
-<a class="case-next" href="/work/cando/"><span>Next project</span><strong>CanDo Workout ↗</strong><span>Guided workouts</span></a>
+<a class="case-next" href="/work/cando/">
+  <img src="/layout/cando-companion.webp" alt="" loading="lazy" width="160" height="100">
+  <span class="case-next-copy"><small>Next project</small><strong>CanDo Workout</strong><span>Guided workouts</span></span>
+  <span aria-hidden="true" class="case-next-arrow">→</span>
+</a>
 </main>
 <footer class="site-footer">
 <a href="/">Snack Studio</a>

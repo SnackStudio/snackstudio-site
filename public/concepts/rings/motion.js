@@ -15,7 +15,7 @@
   const eyeDistance = height/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   const loader = new THREE.TextureLoader().setPath(base);
   const [stars, planetTexture] = await Promise.all([
-    loader.loadAsync('../../hero/01_space_stars.png'), loader.loadAsync('planet.webp')
+    loader.loadAsync('../../hero/stars.webp'), loader.loadAsync('planet.webp')
   ]);
   const skyCrop = (width/height)/(stars.image.width/stars.image.height);
   stars.repeat.x = skyCrop;

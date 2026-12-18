@@ -50,6 +50,26 @@ def check_device(browser, origin, routes, width, height):
         if width <= 700:
             for control in page.locator(".mix-settings label").all():
                 assert control.bounding_box()["height"] >= 44
+        page.goto(origin + "/work/#product-families")
+        products = page.locator(".product-card")
+        assert products.count() == 5, "Work collection is missing a product"
+        for card in products.all():
+            href = card.get_attribute("href")
+            if hinge == "vertical":
+                bounds = card.bounding_box()
+                assert bounds["x"] >= 574 or bounds["x"] + bounds["width"] <= 540, href
+            card.click()
+            assert page.url == origin + href
+            pose = page.locator(".product-pose")
+            pose.tap()
+            assert pose.get_attribute("aria-pressed") == "true", href
+            pose.tap()
+            assert pose.get_attribute("aria-pressed") == "false", href
+            assert page.locator(".product-frame img").count() >= 2, href
+            assert page.locator(".product-note .button").is_visible(), href
+            assert not page.locator("video[autoplay]").count(), href
+            page.locator(".product-return").click()
+            assert page.url == origin + "/work/#product-families"
         if hinge == "vertical":
             page.goto(origin + "/contact/#content")
             form = page.locator("#project-brief").bounding_box()

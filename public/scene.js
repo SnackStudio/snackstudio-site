@@ -23,6 +23,8 @@ reduced.addEventListener('change', start);
 start();
 
 async function renderScene() {
+  await artwork.decode();
+  if (!window.THREE) await import('/vendor/three/three.min.js');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
   canvas.addEventListener('webglcontextlost', still);
   const scene = new THREE.Scene();
@@ -30,14 +32,13 @@ async function renderScene() {
   const loader = new THREE.TextureLoader();
   const filenames = {
     earth: 'earth',
-    rockColor: 'rock-color.webp', stars: '01_space_stars', terrain: 'terrain',
+    rockColor: 'rock-color.webp', stars: 'stars', terrain: 'terrain',
     geometry: 'geometry', surface: 'surface', light: 'light', albedo: 'albedo',
     emissive: 'emissive', silhouettes: 'silhouettes', subjects: 'subjects'
   };
-  await artwork.decode();
   const textures = {};
   async function loadTexture([name, file]) {
-    const texture = await loader.loadAsync('hero/' + (file.includes('.') ? file : file + '.png'));
+    const texture = await loader.loadAsync('hero/' + (file.includes('.') ? file : file + '.webp'));
     if (Math.max(texture.image.width, texture.image.height) > renderer.capabilities.maxTextureSize) {
       throw Error('Texture exceeds device limit.');
     }
@@ -58,7 +59,8 @@ async function renderScene() {
   const subjects = await subjectResponse.json();
 
   const pads = subjects.find(row => row[7] === 'lander')[8];
-  const w = artwork.naturalWidth, h = artwork.naturalHeight;
+  // Mesh coordinates are registered against the full terrain, independent of the responsive poster.
+  const {width:w, height:h} = textures.terrain.image;
   const landingProjection = new THREE.Matrix3();
   const support = new THREE.Vector4();
   const lampPosition = new THREE.Vector3();
@@ -227,7 +229,7 @@ async function renderScene() {
   // Keep a single draw call per surface type, including the depth-sorted cutouts.
   function meshGeometry(rectangles, step, atlas = textures.silhouettes.image) {
     const positions = [], maskCoords = [], depths = [], floating = [], pivots = [], indices = [];
-    const width = artwork.naturalWidth, height = artwork.naturalHeight;
+    const width = w, height = h;
     for (const [x,y,w,h,ax,ay,depth,isFragment] of rectangles) {
       const columns = Math.max(1, Math.ceil(w / step)), rows = Math.max(1, Math.ceil(h / step));
       const first = depths.length;
