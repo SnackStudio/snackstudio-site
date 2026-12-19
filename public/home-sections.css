@@ -236,3 +236,6 @@
  .mix-settings input::before {width:18px;height:18px}
  .mix-settings input:checked::before {transform:translateX(14px)}
 }
+.studio-home .site-footer{flex-wrap:wrap}
+.studio-home .footer-owner{flex-basis:100%;margin:0;opacity:.72}
+.studio-home .footer-owner a{display:inline;min-height:0;text-decoration:underline}
