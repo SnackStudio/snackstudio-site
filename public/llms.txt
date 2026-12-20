@@ -19,7 +19,7 @@
 - [CanDo Workout](https://snackstud.io/work/cando/): A workout built around the equipment in front of you.
 - [Infinite Suite](https://snackstud.io/work/infinite-suite/): A manga reader that follows the direction of the chapter.
 - [Jellybean](https://snackstud.io/work/jellybean/): Ask your household a question from your Mac.
-- [Peel](https://snackstud.io/work/peel/): Open an archive like a folder. Take the file you need.
+- [Peel](https://snackstud.io/work/peel/): A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.
 - [Pistachio](https://snackstud.io/work/pistachio/): Decide which commands can use your secrets.
 - [Pretzel](https://snackstud.io/work/pretzel/): Finish writing the command before you run it.
 - [Apply a skill to two apps](https://snackstud.io/work/bento/guide/): This example uses a sample skill named review-copy in a clean store and a separate test home.

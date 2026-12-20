@@ -66,7 +66,7 @@ def check_device(browser, origin, routes, width, height):
             pose.tap()
             assert pose.get_attribute("aria-pressed") == "false", href
             assert page.locator(".product-frame img").count() >= 2, href
-            assert page.locator(".product-note .button").is_visible(), href
+            assert page.locator(".product-note .button, .peel-secondary").first.is_visible(), href
             assert not page.locator("video[autoplay]").count(), href
             page.locator(".product-return").click()
             assert page.url == origin + "/work/#product-families"

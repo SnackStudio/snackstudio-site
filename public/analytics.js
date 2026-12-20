@@ -1,17 +1,15 @@
-// Static Vercel Web Analytics integration. Local and preview traffic stays out of production reports.
+// Google Analytics 4. Runs only on the production host, so local and preview traffic stays out of reports.
 (() => {
-  if (location.origin !== 'https://snackstud.io' ||
+  if (location.hostname !== 'snackstud.io' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
-  const canonical = document.querySelector('link[rel="canonical"]')?.href;
-  if (!canonical || new URL(canonical).origin !== location.origin) return;
-
-  window.va = window.va || function () {
-    (window.vaq = window.vaq || []).push(arguments);
-  };
-  window.va('beforeSend', event => ({...event, url:canonical}));
+  const id = 'G-Y2P7YZBBBZ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', id);
   const script = document.createElement('script');
-  script.src = '/_vercel/insights/script.js';
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
   script.async = true;
   document.head.append(script);
 })();

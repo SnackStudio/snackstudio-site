@@ -24,9 +24,9 @@ Run `python3 scripts/site-index.py` after changing routes, titles or description
 
 ## Analytics
 
-The production hostname loads Vercel Web Analytics through `public/analytics.js`. The integration reports the canonical page URL and honors Global Privacy Control and Do Not Track. Local previews skip collection. Form contents are never passed to analytics.
+The production hostname loads Google Analytics 4 through `public/analytics.js`. Every page includes that script. It honors Global Privacy Control and Do Not Track. Local previews skip collection. Form contents are never passed to analytics. Vercel Web Analytics stays off.
 
-Enable Web Analytics in the Vercel project for the release, then check that the analytics script loads on the deployed origin and a page view appears in the dashboard. [Vercel setup](https://vercel.com/docs/analytics/quickstart)
+After a release, check that `https://snackstud.io/analytics.js` serves the GA4 property and that a page view appears in GA4 Realtime.
 
 ## Contributing
 

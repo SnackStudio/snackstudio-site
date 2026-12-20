@@ -255,3 +255,6 @@
 .world-track a[href="/journal/"] img {padding:0}
 .research-layout article {background:linear-gradient(145deg,#141318,#0a0b0e)}
 .research-layout article img {object-position:center}
+.studio-home .site-footer{flex-wrap:wrap}
+.studio-home .footer-owner{flex-basis:100%;margin:0;opacity:.72}
+.studio-home .footer-owner a{display:inline;min-height:0;text-decoration:underline}
