@@ -38,3 +38,11 @@
 
 .story-lead img {width:min(calc(100% - 2 * var(--content-inset)),var(--content-max));margin-inline:auto}
 .journal-grid {column-gap:clamp(14px,1.5vw,24px)}
+
+.journal-card img {object-position:var(--cover-focus,50% 45%)}
+.journal-card[href*="the-dumbbells"] {--cover-focus:60% 45%}
+.journal-card[href*="cast-a-shadow"] {--cover-focus:48% 38%}
+@media(max-width:600px) {
+  .journal-card img {aspect-ratio:1.85}
+  .story-lead img {max-height:65svh}
+}

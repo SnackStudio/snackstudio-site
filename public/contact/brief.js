@@ -1,6 +1,13 @@
 const form = document.querySelector('#project-brief');
+const build = form.elements.namedItem('build');
+build.addEventListener('input', () => build.setCustomValidity(''));
 form.addEventListener('submit', event => {
   event.preventDefault();
+  if (!build.value.trim()) {
+    build.setCustomValidity('Add a short description of your project.');
+    build.reportValidity();
+    return;
+  }
   const fields = new FormData(form);
   const body = [
     ['Build', fields.get('build')],

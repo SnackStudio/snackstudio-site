@@ -1,0 +1,45 @@
+# Snack Studio
+
+> Interactive production for agencies.
+
+## Studio
+
+- [Snack Studio](https://snackstud.io/): Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.
+- [Approach](https://snackstud.io/approach/): Bring us the launch date, the deliverable, and the question that could put either at risk.
+- [Contact](https://snackstud.io/contact/): Bring us something difficult. Tell us what you want to make, who it is for, and what you already know.
+- [Journal](https://snackstud.io/journal/): Notes on the images, materials, and interactions behind the studio’s work.
+- [Snack Lab](https://snackstud.io/lab/): Working studies in interaction, camera movement, and spatial storytelling.
+- [Studio](https://snackstud.io/studio/): We design and build interactive experiences for agencies, from worlds you can explore to tools you can hold in your hands.
+- [Selected work](https://snackstud.io/work/): From equipment scans to interactive globes, see what we built and which part of your next production we could take on.
+
+## Projects and guides
+
+- [AZIMUTH](https://snackstud.io/work/azimuth/): A real-time world renderer for Earth and near space.
+- [Bento](https://snackstud.io/work/bento/): Keep one coding setup across your apps.
+- [CanDo Workout](https://snackstud.io/work/cando/): A workout built around the equipment in front of you.
+- [Infinite Suite](https://snackstud.io/work/infinite-suite/): A manga reader that follows the direction of the chapter.
+- [Jellybean](https://snackstud.io/work/jellybean/): Ask your household a question from your Mac.
+- [Peel](https://snackstud.io/work/peel/): A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.
+- [Pistachio](https://snackstud.io/work/pistachio/): Decide which commands can use your secrets.
+- [Pretzel](https://snackstud.io/work/pretzel/): Finish writing the command before you run it.
+- [Apply a skill to two apps](https://snackstud.io/work/bento/guide/): This example uses a sample skill named review-copy in a clean store and a separate test home.
+- [Where a household answer comes from](https://snackstud.io/work/jellybean/guide/): Jellybean is the interface on your device. The household server, titan, manages memory, connected services, and the conversation.
+
+## Journal articles
+
+- [Thirty times the sunlight](https://snackstud.io/journal/a-cloud-needs-somewhere-to-cast-a-shadow/): Turning up the sunlight thirtyfold barely changed the picture. Following one cloud through the renderer explained why.
+- [The printer would like a unit](https://snackstud.io/journal/a4-in-picas/): InDesign returned a perfectly plausible number for the height of an A4 page. The ruler supplies the missing part.
+- [There's an accent on the second letter](https://snackstud.io/journal/accent-on-the-second-letter/): A five-letter word travels from a Mac keyboard to an Apple TV. The difficult part is knowing what’s already in the box.
+- [Before the cards turned over](https://snackstud.io/journal/before-the-cards-turned-over/): Freeze a poker hand at the moment the coach asks a question. What could the player actually see?
+- [Keeping Earth in place](https://snackstud.io/journal/keeping-earth-in-place/): A lander’s pads and a distant Earth give the eye two places to measure camera movement.
+- [Leave the watering can where it is](https://snackstud.io/journal/leave-the-watering-can/): Two full moisture meters. One plant grows four times faster. Look below the surface of a garden tile.
+- [Ninety over one fifty](https://snackstud.io/journal/ninety-over-one-fifty/): Two shadow layers can reassemble the same photograph perfectly. Put them on a different surface and they disagree.
+- [A chair, seen from here](https://snackstud.io/journal/the-chair-has-more-than-one-edge/): A chair can line up beautifully in a photograph and still be the wrong size. Start with its front foot.
+- [The command that already ran](https://snackstud.io/journal/the-command-that-already-ran/): The repair ran. The verification ran. The final report timed out. What exactly should Resume do?
+- [Who put dumbbells in the hotel gym?](https://snackstud.io/journal/the-dumbbells-in-the-hotel-gym/): A room with one treadmill produced a dumbbell workout. The missing equipment was hiding in an empty list.
+- [Who owns the second folder?](https://snackstud.io/journal/the-file-inside-the-archive/): Two deliveries named artwork.zip, one corrected file, and a decision Finder leaves to Peel.
+- [Two taps for zero points](https://snackstud.io/journal/the-lineup-that-scored-exactly-the-same/): Two starters exchange positions. The score stays put. On Monday only one lineup still has a substitute.
+- [The sound a picture makes](https://snackstud.io/journal/the-note-at-220/): What a Chladni plate, a piece of chocolate and a browser oscillator can each tell you about sound.
+- [Three right answers, eight days off](https://snackstud.io/journal/three-correct-answers/): A question comes back after one day, then three, then eight. Inside the arithmetic of a practice session.
+- [What the second yes means](https://snackstud.io/journal/what-the-second-yes-means/): A value stays the same while the rules for reading it change. What belongs in the confirmation dialog?
+- [Which way does page eleven turn?](https://snackstud.io/journal/which-way-does-page-eleven-turn/): Reverse a page turn and watch the lettering. Then read the panels in order.
