@@ -45,6 +45,11 @@ def check_device(browser, origin, routes, width, height):
         page.goto(origin + "/#snack-universe")
         universe = page.locator("#snack-universe")
         assert universe.locator(".world-art img").count() == 5
+        broken = universe.locator("img").evaluate_all("""async images => {
+            const results = await Promise.allSettled(images.map(img => img.decode()));
+            return images.filter((img, i) => results[i].status === "rejected").map(img => img.src);
+        }""")
+        assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
         assert universe.locator(".world-pause").is_hidden()
         assert page.locator("footer").is_visible()
         assert page.locator("dialog .dialog-body").count() == 1
