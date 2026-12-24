@@ -36,6 +36,16 @@ def check_device(browser, origin, routes, width, height):
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
+        cards = page.locator("#featured-projects .card")
+        assert cards.count() == 4
+        assert page.locator(".feature-controls").is_visible() == (width <= 700)
+        if width > 700:
+            assert page.locator("#featured-projects").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        if hinge == "vertical":
+            for item in page.locator("#featured-projects .card, .capability-band li, .process-band li, "
+                                     ".mix-board, .research-layout article, .orbit-journal, .orbit-signup").all():
+                rect = item.bounding_box()
+                assert rect["x"] >= 574 or rect["x"] + rect["width"] <= 540, item.inner_text()
         first = page.locator(".world-track a").first
         start = first.get_attribute("href")
         page.get_by_role("button", name="Next world").tap()
