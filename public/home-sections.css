@@ -2,8 +2,8 @@
 .home-band h2 {margin:.3em 0;font-size:clamp(30px,3.1vw,68px);letter-spacing:-.055em;line-height:.98}
 .home-band em {color:var(--pink);font-style:normal}
 .home-band .eyebrow,.capability-band .eyebrow,.mix-kicker,.research-layout .eyebrow {margin:0;font-size:clamp(11px,.85vw,14px);line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:#c5c4cb}
-.band-intro>p:not(.eyebrow) {color:#c1c1c6;line-height:1.48;max-width:43ch}
-.band-intro .button {margin-top:1.25em}
+.band-intro>p:not(.eyebrow) {color:#47363e;line-height:1.48;max-width:43ch}
+.band-intro .button {margin-top:1.25em;color:white}
 .process-band {display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);gap:clamp(32px,3vw,56px);align-items:center}
 .work-band {padding:var(--section-space) var(--content-inset);background:#080a0c}
 .feature-intro {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:var(--strip-space)}
@@ -38,7 +38,7 @@
 .process-band li {position:relative;display:flex;flex-direction:column}
 .process-band li small {color:#fa5490;font-weight:700}
 .process-band li h3 {margin:4px 0 2px;font-size:clamp(16px,1.2vw,24px)}
-.process-band li p {margin-bottom:18px;line-height:1.4;font-size:clamp(12px,1vw,19px);color:#bcbac0}
+.process-band li p {margin-bottom:18px;line-height:1.4;font-size:clamp(14px,1.12vw,19px);color:#47363e}
 .process-band li div {position:relative;margin-top:auto}
 .process-band li div:before {content:"";position:absolute;top:50%;left:100%;width:3.4vw;border-top:1px solid #77747d}
 .process-band li:last-child div:before {display:none}
@@ -264,11 +264,16 @@
  .research-intro {grid-column:1/-1;max-width:var(--panel-width)}
 }
 
-.collab-strip {background:#000;border:0;padding:clamp(40px,5vw,100px) var(--content-inset)}
-.collab-heading {display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* A single print-like spread between the two lunar landscapes. */
+.process-band,.collab-strip {background:#fff0f4;color:#160b11;border:0}
+.process-band {padding-block:clamp(64px,7vw,132px);scroll-margin-top:8vw}
+.process-band .eyebrow,.collab-strip .eyebrow,.process-band li small,.process-band em {color:#b01851}
+.process-band h2 {font-size:clamp(46px,5vw,88px);margin:.22em 0}
+.collab-strip {padding:0 var(--content-inset) clamp(48px,5vw,100px)}
+.collab-heading {border-top:1px solid #160b1133;padding-top:clamp(18px,2vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .collab-strip a {font-size:14px;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .collab-logos {display:grid;grid-template-columns:repeat(8,1fr);align-items:center;gap:16px;margin-top:clamp(18px,2vw,40px)}
-.collab-strip img {width:100%;height:clamp(40px,3.7vw,64px);object-fit:contain;filter:grayscale(1) contrast(1.2) brightness(1.35)}
+.collab-strip img {width:100%;height:clamp(40px,3.7vw,64px);object-fit:contain;filter:grayscale(1) contrast(1.35) brightness(1.55) invert(1);mix-blend-mode:multiply}
 @media(max-width:900px) {
   .collab-logos {grid-template-columns:repeat(4,1fr)}
 }
@@ -307,7 +312,8 @@
 .site-footer .footer-links {display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}
 .footer-links a {display:flex;align-items:center;min-height:44px}
 .site-footer .footer-links a:first-child {margin:0;font-weight:inherit}
-.footer-links a:hover,.collab-strip a:hover,.contact-actions .reel:hover {color:#ff92bd}
+.collab-strip a:hover {color:#b01851}
+.footer-links a:hover,.contact-actions .reel:hover {color:#ff92bd}
 .orbit-signup {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
 .orbit-signup label,.orbit-signup small {grid-column:1/-1}
 .orbit-signup label {font-size:17px;font-weight:700}

@@ -51,6 +51,8 @@ def check_device(browser, origin, routes, width, height):
         }""")
         assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
         assert universe.locator(".world-pause").is_hidden()
+        assert page.locator("#snack-universe + #how-we-work + #collaborators + #lunar-diner").count() == 1
+        page.locator(".diner-art").scroll_into_view_if_needed()
         page.locator(".diner-art").evaluate("img => img.decode()")
         assert page.locator('.diner a[href="/contact/#content"]').is_visible()
         assert page.locator('.collab-strip a[href="/work/#partners"]').is_visible()
@@ -58,6 +60,7 @@ def check_device(browser, origin, routes, width, height):
         assert page.locator(".orbit-signup input[type=email]").is_visible()
         assert page.get_by_role("button", name="Watch reel").is_visible()
         assert page.locator("dialog .dialog-body").count() == 1
+        universe.scroll_into_view_if_needed()
         if width == 1440:
             universe.locator('[data-world="work"]').focus()
             page.keyboard.press("Tab")
