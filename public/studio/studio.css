@@ -1,3 +1,4 @@
+.chapter-studio .mast {overflow:clip}
 .chapter-studio em {color:var(--pink);font-style:normal}
 .chapter-studio .mast h1 {max-width:12ch}
 .chapter-studio .deck {max-width:39ch}
@@ -29,30 +30,40 @@
 .studio-steps article {justify-content:flex-start}
 .studio-steps article img {width:100%;margin-top:auto;object-fit:contain;background:#0a0c10}
 
-.chapter-studio [data-pass="middle"] {
-  mix-blend-mode:screen;
-  opacity:.72;
-  mask-image:linear-gradient(110deg,transparent 26%,black 76%);
+.chapter-studio .singularity {
+  width:81%;
+  height:142%;
+  top:-22%;
+  right:-14%;
+  transform-origin:48% 50%;
+  z-index:0;
 }
-.chapter-studio [data-pass="near"] {
-  width:52%;
-  top:5%;
-  height:90%;
-  object-fit:contain;
-  object-position:center;
-  transform-origin:28% 55%;
+.chapter-studio .mast>div {position:relative;z-index:1;pointer-events:none;text-shadow:0 2px 18px #06050a80}
+.chapter-studio .mast h1 {font-size:clamp(48px,6.15vw,108px)}
+.chapter-studio .mast a {pointer-events:auto}
+.singularity img,.singularity canvas {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+}
+.singularity canvas {opacity:0;pointer-events:none}
+.singularity.ready img,.singularity:not(.ready)+small span {display:none}
+.singularity.ready canvas {opacity:1;touch-action:none;cursor:grab;pointer-events:auto}
+.singularity canvas:active {cursor:grabbing}
+.singularity canvas:focus-visible {outline:2px solid var(--pink);outline-offset:-6px;border-radius:50%}
+.chapter-studio .scene-name {pointer-events:none;z-index:1;text-shadow:0 1px 5px black}
+@media(min-width:701px) {
+  .chapter-studio .singularity {mask-image:linear-gradient(to right,transparent 7%,black 29%)}
 }
 @media(max-width:700px) {
   .chapter-studio .mast {flex-direction:column;align-items:stretch;padding-top:70px;gap:20px}
   .studio-actions {flex-wrap:wrap;gap:12px}
-  .chapter-studio [data-pass="near"] {
+  .chapter-studio .singularity {
     position:relative;
     inset:auto;
     order:-1;
-    z-index:0;
-    margin:auto;
-    width:100%;
-    height:clamp(180px,54vw,310px);
-    transform-origin:40% 32%;
+    align-self:center;
+    width:128vw;
+    height:min(120vw,570px);
+    margin:-10vw 0 -7vw;
   }
+  .chapter-studio .mast:after {background:linear-gradient(transparent 31%,#07080b 67%)}
 }

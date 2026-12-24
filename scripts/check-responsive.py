@@ -35,8 +35,19 @@ def check_device(browser, origin, routes, width, height):
             assert heading and heading["x"] + heading["width"] <= width + 1, route
             if route == "/studio":
                 donut = page.locator('.mast [data-pass="near"]')
-                donut.evaluate("img => img.decode()")
-                assert "/layout/universe/donut" in donut.evaluate("img => img.currentSrc")
+                donut.locator("img").evaluate("img => img.decode()")
+                assert "/studio/singularity/donut.webp" in donut.locator("img").evaluate("img => img.currentSrc")
+                page.locator('.mast [data-pass="far"]').evaluate("img => img.decode()")
+                if width in (390, 1440):
+                    canvas = donut.locator('canvas[tabindex="0"]')
+                    canvas.wait_for(state="visible")
+                    canvas.focus()
+                    initial = canvas.screenshot()
+                    canvas.press("ArrowRight")
+                    canvas.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                    assert canvas.screenshot() != initial, "Donut did not rotate"
+                    canvas.press("Home")
+                    assert page.locator(".mast").evaluate("hero => hero.scrollLeft === 0 && hero.scrollTop === 0")
                 if width <= 700:
                     art = donut.bounding_box()
                     assert art and art["y"] + art["height"] <= heading["y"], "Donut overlaps title"
@@ -146,7 +157,7 @@ def check_device(browser, origin, routes, width, height):
         if width in (390, 1440):
             universe.get_by_role("link", name="Studio", exact=True).tap()
             page.wait_for_url(origin + "/studio/")
-            assert page.locator(".scene-name").text_content() == "Donut Black Hole"
+            assert page.locator(".scene-name").text_content().startswith("Donut Singularity")
             page.go_back()
         page.locator('#snack-universe a[href="/lab/"]').tap()
         page.wait_for_url(origin + "/lab/")

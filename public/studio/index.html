@@ -25,7 +25,9 @@
 <meta name="twitter:image:alt" content="Studio · Snack Studio">
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/chapter.css">
-<link rel="stylesheet" href="/studio/studio.css?v=8ddec756a8">
+<link rel="stylesheet" href="/studio/studio.css?v=singularity-2">
+<script defer src="/vendor/three/three.min.js"></script>
+<script type="module" src="/studio/singularity/scene.js"></script>
 <script defer src="/chapter.js?v=a95211c0d7"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/studio/","name":"Studio · Snack Studio","description":"We design and build interactive experiences for agencies, from worlds you can explore to tools you can hold in your hands.","inLanguage":"en","image":"https://snackstud.io/social/studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
@@ -66,10 +68,12 @@
 <p class="deck">We design and build interactive experiences for agencies, from worlds you can explore to tools you can hold in your hands.</p>
 <div class="studio-actions"><a class="button pink" href="/contact/">Talk about a build ↗</a><a href="#process">Our approach ↓</a></div>
 </div>
-<img class="scene-art" data-pass="far" src="/layout/universe/sky.webp" alt="">
-<img class="scene-art" data-pass="middle" src="/layout/universe/chocolate.webp" alt="">
-<img class="scene-art" data-pass="near" src="/layout/universe/donut-large.webp" srcset="/layout/universe/donut.webp 768w, /layout/universe/donut-large.webp 1536w" sizes="(max-width:700px) 86vw, 52vw" alt="" fetchpriority="high">
-<small class="scene-name">Donut Black Hole</small>
+<img class="scene-art" data-pass="far" src="/hero/stars.webp" alt="">
+<span class="scene-art singularity" data-pass="near">
+<img src="/studio/singularity/donut.webp" alt="A chocolate donut breaking apart around a black hole" fetchpriority="high">
+<canvas tabindex="-1" aria-label="Donut Singularity. Drag or use arrow keys to rotate. Double-click or press Home to reset."></canvas>
+</span>
+<small class="scene-name">Donut Singularity<span> · Drag to rotate</span></small>
 </section>
 </div>
 <!-- capabilities -->
