@@ -33,6 +33,13 @@ def check_device(browser, origin, routes, width, height):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), route
             heading = page.locator("main h1").first.bounding_box()
             assert heading and heading["x"] + heading["width"] <= width + 1, route
+            if route == "/studio":
+                donut = page.locator('.mast [data-pass="near"]')
+                donut.evaluate("img => img.decode()")
+                assert "/layout/universe/donut" in donut.evaluate("img => img.currentSrc")
+                if width <= 700:
+                    art = donut.bounding_box()
+                    assert art and art["y"] + art["height"] <= heading["y"], "Donut overlaps title"
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
