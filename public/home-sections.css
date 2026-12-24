@@ -38,18 +38,13 @@
 /* One sky extends from the diagrams to the lunar foreground. */
 .research-sky {--lift:0px;position:relative;isolation:isolate;overflow:clip;background:#030305}
 .star-field {
-  position:absolute;inset:3% 0 auto;width:100%;height:94%;object-fit:cover;object-position:65% center;
-  mask-image:linear-gradient(transparent,#000 28%,#000 76%,transparent);
+  position:absolute;inset:-16px 0 auto;width:100%;height:calc(100% + 32px);object-fit:cover;object-position:65% center;
+  mask-image:linear-gradient(transparent,#000 10%,#000 85%,transparent);
   z-index:-2;pointer-events:none;opacity:.78;
 }
 .research-band {
   position:relative;isolation:isolate;
-  background:linear-gradient(#07070a,rgba(7,7,10,.72) 25%,rgba(4,4,7,.48) 72%,transparent);
-}
-.research-band::before {
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
-  background:url('/layout/drafting-grid.svg') center top;
-  mask-image:linear-gradient(transparent 9%,#0009 42%,transparent 79%);
+  background:linear-gradient(#07070a,rgba(4,4,7,.36) 26%,rgba(4,4,7,.44) 77%,transparent);
 }
 .research-layout button {position:relative;isolation:isolate}
 .research-layout button::before {
@@ -143,7 +138,7 @@
   .lunar-scene {transform:translateY(calc(-.38 * var(--lift)))}
 }
 @media(max-width:850px), (horizontal-viewport-segments:2) {
-  .star-field {top:8%;height:75%}
+  .star-field {height:86%}
   .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px;--ground:150px}
   .world-track {display:contents}
   .world-intro {padding:0}
@@ -251,7 +246,7 @@
 /* lab */
 .work-band {
   border:0;
-  background:linear-gradient(#07070a,transparent 38%,#07070a),url('/layout/drafting-grid.svg') center top,#101014;
+  background:linear-gradient(#000,#07070a66 32%,#07070a),url('/layout/universe/sky.webp') center/cover #000;
 }
 .work-band .eyebrow,.mix-kicker,.research-layout .eyebrow {color:#ff91b6}
 .mix-lab,.research-band {padding:var(--section-space) var(--content-inset);color:#faf9f7}
@@ -395,33 +390,38 @@
 @keyframes burn {to {transform:scale(.86,.74)}}
 @keyframes stars {from {transform:translateY(-60px);opacity:0} 40% {opacity:1} to {transform:translateY(60px);opacity:0}}
 
-/* Keep the backdrop continuous across the process and client rows. */
-.process-band,.collab-strip {color:#faf9f6;border:0}
-.process-band {
-  padding-block:clamp(64px,7vw,132px);scroll-margin-top:8vw;overflow:clip;
-  background:linear-gradient(#000,#101014 50%,#08080b)
+/* The star field continues behind the process and client rows, fading into the diner. */
+.studio-sky {
+  background:linear-gradient(#000,rgba(0,0,0,.58) 29%,rgba(0,0,0,.32) 74%,#000),
+    url('/layout/universe/sky.webp') center / cover #000;
 }
-.process-band ol::before {content:"";grid-row:1/2}
-.process-band ol::before,.process-band ol::after {
-  position:absolute;inset:-24px auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;
-  background:url('/layout/drafting-grid.svg') center top;
-  mask-image:linear-gradient(transparent,#000 23%,#000 53%,transparent 80%)
-}
-@media(max-width:900px),(horizontal-viewport-segments:2) {
-  .process-band ol::after {content:"";grid-row:2/3}
-}
-.process-band .eyebrow,.collab-strip .eyebrow,.process-band li small,.process-band em {color:#ff81b2}
+.process-band,.collab-strip {color:#faf9f6;border:0;background:transparent}
+.process-band {padding-block:clamp(64px,7vw,132px);scroll-margin-top:8vw;overflow:clip}
+.process-band .eyebrow,.process-band li small,.process-band em {color:#ff81b2}
 .process-band h2 {font-size:clamp(46px,5vw,88px);margin:.22em 0}
-.collab-strip {background:linear-gradient(#08080b,#000);padding:0 var(--content-inset) clamp(48px,5vw,100px)}
-.collab-heading {border-top:1px solid #cadae336;padding-top:clamp(18px,2vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.collab-strip a {font-size:14px;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-.collab-logos {display:grid;grid-template-columns:repeat(8,1fr);align-items:center;gap:16px;margin-top:clamp(18px,2vw,40px)}
-.collab-strip img {width:100%;height:clamp(40px,3.7vw,64px);object-fit:contain;filter:grayscale(1) contrast(1.35) brightness(1.35);mix-blend-mode:screen}
-@media(max-width:900px) {
-  .collab-logos {grid-template-columns:repeat(4,1fr)}
+.collab-strip {padding:0 var(--content-inset) clamp(64px,7vw,120px)}
+.collab-heading {
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-top:1px solid #ffffff29;padding-top:clamp(32px,3.6vw,68px);
 }
-@media(max-width:480px) {
-  .collab-logos {grid-template-columns:repeat(2,1fr)}
+.collab-heading h2 {margin:0;font-size:clamp(28px,3.25vw,58px);text-wrap:balance}
+.collab-strip a {display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-size:clamp(14px,1.25vw,20px);white-space:nowrap}
+.collab-logos {
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;
+  gap:24px 8px;margin-top:clamp(32px,3.6vw,68px);
+}
+.collab-strip img {
+  width:100%;height:clamp(54px,5.8vw,96px);object-fit:contain;
+  filter:grayscale(1) contrast(1.45) brightness(1.6);mix-blend-mode:screen;
+}
+@media(max-width:1000px) {
+  .collab-logos {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:540px) {
+  .collab-logos {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collab-heading {flex-wrap:wrap;gap:4px}
+  .collab-heading h2 {font-size:clamp(26px,7.45vw,38px)}
+  .collab-logos {margin-top:18px}
 }
 
 .world-backdrop {border-bottom:0}

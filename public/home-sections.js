@@ -135,9 +135,10 @@ settings.addEventListener('change', updateMix);
       if (origin !== null && (distance > 1 || mark.offsetTop !== marks[origin].offsetTop)) return;
       pulses.get(mark)?.cancel();
       const pulse = mark.animate([
-        {offset: .4, transform: 'translateY(-5px) scale(1.08)',
-          filter: 'grayscale(1) contrast(1.35) brightness(1.65) sepia(1) saturate(5) hue-rotate(284deg)'}
-      ], {duration: 760, delay: distance * 115, easing: 'ease-in-out'});
+        {offset: .38, transform: 'translateY(-9px) scale(1.09)',
+          filter: 'grayscale(1) contrast(1.45) brightness(1.8) sepia(1) saturate(5) hue-rotate(-62deg)'},
+        {offset: .76, transform: 'translateY(2px) scale(.99)'}
+      ], {duration: 940, delay: distance * 125, easing: 'ease-in-out'});
       pulses.set(mark, pulse);
     });
   }
@@ -145,6 +146,7 @@ settings.addEventListener('change', updateMix);
     mark.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') lightUp(index);
     });
+    mark.addEventListener('click', () => lightUp(index));
   });
   document.querySelector('.collab-heading a').addEventListener('focus', () => lightUp());
   new IntersectionObserver(([entry]) => {

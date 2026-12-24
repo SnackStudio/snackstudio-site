@@ -54,7 +54,8 @@ def check_device(browser, origin, routes, width, height):
         sky = page.locator(".research-sky")
         sky.locator(".star-field").evaluate("img => img.decode()")
         assert sky.locator(".research-band + #snack-universe").count() == 1
-        assert page.locator(".research-sky + #how-we-work + #collaborators + #lunar-diner").count() == 1
+        assert page.locator(".research-sky + .studio-sky + #lunar-diner").count() == 1
+        assert page.locator(".studio-sky > #how-we-work + #collaborators").count() == 1
         steps = page.locator("#how-we-work li button")
         assert steps.count() == 4 and all(step.is_disabled() for step in steps.all())
         page.locator(".diner-art").scroll_into_view_if_needed()
