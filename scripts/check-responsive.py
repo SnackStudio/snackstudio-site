@@ -72,7 +72,13 @@ def check_device(browser, origin, routes, width, height):
             assert "drifting" not in universe.get_attribute("class").split()
             page.get_by_role("button", name="Resume world motion").click()
             assert "drifting" in universe.get_attribute("class").split()
+            logos = page.locator(".collab-logos")
+            logos.scroll_into_view_if_needed()
+            page.wait_for_function("""() => document.querySelector('.collab-logos')
+                .getAnimations({subtree:true}).length === 8""")
             page.emulate_media(reduced_motion="reduce")
+            page.wait_for_function("""() => !document.querySelector('.collab-logos')
+                .getAnimations({subtree:true}).length""")
         cards = page.locator("#featured-projects .card")
         assert cards.count() == 3
         assert not page.locator('main a[href*="azimuth"]').count()
