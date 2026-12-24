@@ -4,6 +4,8 @@
   "outputDirectory": "public",
   "git": { "deploymentEnabled": false },
   "redirects": [
+    { "source": "/work/bento/", "destination": "/work/smore/", "permanent": true },
+    { "source": "/work/bento/guide/", "destination": "/work/smore/guide/", "permanent": true },
     { "source": "/work/bento/:path*", "destination": "/work/smore/:path*", "permanent": true }
   ]
 }
