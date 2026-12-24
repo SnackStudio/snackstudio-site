@@ -71,9 +71,10 @@
 .world-sky img:first-child {opacity:.82}
 .world-sky img+img {opacity:0;mask-image:linear-gradient(#000 30%,transparent 72%)}
 .world-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0009,transparent 60%)}
-[data-preview="work"] .sky-work,[data-preview="lab"] .sky-lab,[data-preview="approach"] .sky-approach {opacity:.67}
-[data-preview="journal"] .sky-journal,[data-preview="products"] .sky-products {opacity:1}
-.world-sky .sky-products {object-position:center 65%;mix-blend-mode:screen}
+[data-preview="work"] .sky-work,[data-preview="lab"] .sky-lab,[data-preview="approach"] .sky-approach,
+[data-preview="products"] .sky-products {opacity:.9}
+[data-preview="journal"] .sky-journal {opacity:1}
+.world-sky img+img:not(.sky-journal) {object-position:68% top}
 .world-track {
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(24px,2vw,42px) auto 0;
   position:relative;text-align:center;container-type:inline-size
@@ -130,6 +131,7 @@
   .world-track a:nth-of-type(n) img {width:108%}
   .world-track small {letter-spacing:.06em}
   .world-sky img+img {mask-image:linear-gradient(black 50%,transparent 95%)}
+  .world-sky img+img:not(.sky-journal) {height:min(100%,85vw);object-position:66% top;mask-image:linear-gradient(black 22%,#0006 48%,transparent 85%)}
   .lunar-ridge {object-fit:cover;object-position:center top}
 }
 @media(max-width:700px) {
