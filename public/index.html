@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
 <meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
 <link rel="stylesheet" href="/layout.css?v=7621d7ebf1"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
-<link rel="stylesheet" href="/home-sections.css?v=e4dcd8fb8c">
-<script defer src="/home-sections.js?v=416e3af9ac"></script>
+<link rel="stylesheet" href="/home-sections.css?v=265c7f671f">
+<script defer src="/home-sections.js?v=5b697c86eb"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/","name":"Snack Studio · Interactive production for agencies","description":"Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.","inLanguage":"en","image":"https://snackstud.io/social/snack-studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"},"isPartOf":{"@type":"WebSite","@id":"https://snackstud.io/#website","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -122,37 +122,56 @@
   </div>
 </section>
 <nav id="snack-universe" class="world-backdrop home-band" aria-labelledby="universe-title">
+  <div class="world-sky" aria-hidden="true">
+    <img src="/layout/universe/sky.webp" alt="" loading="lazy">
+    <img class="sky-work" src="/layout/scenes/work.webp" alt="" loading="lazy">
+    <img class="sky-journal" src="/layout/universe/bloom.webp" alt="" loading="lazy">
+    <img class="sky-lab" src="/layout/scenes/lab.webp" alt="" loading="lazy">
+    <img class="sky-products" src="/layout/universe/donut.webp" alt="" loading="lazy">
+    <img class="sky-approach" src="/layout/scenes/approach.webp" alt="" loading="lazy">
+  </div>
   <div class="world-intro">
     <p class="eyebrow">The Snack Universe</p>
     <h2 id="universe-title">Where to next<em>?</em></h2>
   </div>
+  <button class="world-pause" aria-label="Pause world motion" type="button" hidden></button>
   <div class="world-track">
     <svg class="flight-path" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-10 160 Q500 -30 1010 160" fill="none" stroke="currentColor" stroke-dasharray="3 6"/>
+      <path d="M0 108 Q230 16 500 93 T1000 78" fill="none" stroke="currentColor" stroke-dasharray="2 4"/>
     </svg>
-    <a href="/work/">
-      <img src="/layout/home-sections/universe-rings.webp" alt="" loading="lazy">
-      <span><small>Potato Chip Rings</small><strong>Work <span aria-hidden="true">↗</span></strong></span>
+    <a href="/work/" data-world="work">
+      <span class="world-art"><img src="/layout/universe/rings.webp" alt="" loading="lazy"></span>
+      <span><small>Saturn’s Chip Rings</small><strong>Work <span aria-hidden="true">↗</span></strong></span>
     </a>
-    <a href="/journal/">
-      <img src="/layout/home-sections/universe-nebula.webp" alt="" loading="lazy">
+    <a href="/journal/" data-world="journal">
+      <span class="world-art"><img src="/layout/universe/nebula.webp" alt="" loading="lazy"></span>
       <span><small>Gummy Nebula</small><strong>Journal <span aria-hidden="true">↗</span></strong></span>
     </a>
-    <a href="/lab/">
-      <img src="/layout/home-sections/universe-cookie.webp" alt="" loading="lazy">
-      <span><small>Cookie Moon</small><strong>Snack Lab <span aria-hidden="true">↗</span></strong></span>
+    <a href="/lab/" data-world="lab">
+      <span class="world-art"><img src="/layout/universe/popcorn.webp" alt="" loading="lazy"></span>
+      <span><small>Popcorn Belt</small><strong>Snack Lab <span aria-hidden="true">↗</span></strong></span>
     </a>
-    <a href="/work/#product-families">
-      <img src="/layout/home-sections/universe-donut.webp" alt="" loading="lazy">
-      <span><small>Donut Black Hole</small><strong>Studio apps <span aria-hidden="true">↗</span></strong></span>
+    <a href="/work/#product-families" data-world="products">
+      <span class="world-art"><img src="/layout/universe/donut.webp" alt="" loading="lazy"></span>
+      <span><small>Donut Black Hole</small><strong>Products <span aria-hidden="true">↗</span></strong></span>
     </a>
-    <a href="/approach/">
-      <img src="/layout/home-sections/universe-cracker.webp" alt="" loading="lazy">
+    <a href="/approach/" data-world="approach">
+      <span class="world-art"><img src="/layout/universe/cracker.webp" alt="" loading="lazy"></span>
       <span><small>Cracker Monolith</small><strong>Approach <span aria-hidden="true">↗</span></strong></span>
     </a>
   </div>
   <div class="lunar-scene" aria-hidden="true">
-    <img class="lunar-ridge" src="/layout/home-sections/universe-ridge.webp" loading="lazy" alt="">
-    <img class="lunar-astronaut" src="/layout/home-sections/lunar-astronaut.webp" loading="lazy" alt="">
+    <img class="lunar-ridge" src="/layout/universe/ridge.webp" loading="lazy" alt="">
+    <img class="lunar-astronaut" src="/layout/universe/astronaut.webp" loading="lazy" alt="">
   </div>
 </nav>
+<section class="orbit-band home-band" aria-label="Collaborators and studio updates"><div class="collab-strip"><h2 class="eyebrow">Select clients &amp; collaborators</h2><div><img src="/layout/home-sections/collab-0.webp" alt="Adobe" loading="lazy"><img src="/layout/home-sections/collab-1.webp" alt="NVIDIA" loading="lazy"><img src="/layout/home-sections/collab-2.webp" alt="NASA" loading="lazy"><img src="/layout/home-sections/collab-3.webp" alt="Stripe" loading="lazy"><img src="/layout/home-sections/collab-4.webp" alt="Vercel" loading="lazy"><img src="/layout/home-sections/collab-5.webp" alt="ElevenLabs" loading="lazy"><img src="/layout/home-sections/collab-6.webp" alt="Blender" loading="lazy"><img src="/layout/home-sections/collab-7.webp" alt="Affinity" loading="lazy"></div><a href="/work/#partners">and more →</a></div><a class="orbit-journal" href="/journal/"><small>Journal</small><strong>Ideas, experiments,<br>and the road ahead.</strong><span aria-hidden="true">→</span></a><div class="orbit-signup"><small>Stay in orbit</small><strong>Get new projects,<br>research, and releases.</strong><form action="mailto:hi@zachshallbetter.com" method="get"><input type="hidden" name="subject" value="Snack Studio updates request"><label><input type="email" required name="body" aria-label="Your email for studio updates" placeholder="Enter your email"></label><button type="submit" aria-label="Request updates by email">→</button></form><small class="mail-note">Opens an email request.</small></div></section>
+<section class="contact-band"><div><h2>Still hungry?</h2><p>Send the brief, the launch date, and the piece you’d like us to own.</p></div><div class="contact-actions"><a class="button pink" href="/contact/#content">Talk about a build <span>↗</span></a><button class="button reel" type="button">Watch reel ▸</button></div></section></main><footer class="site-footer">
+<a href="/">Snack Studio</a>
+<a href="/work/">Work</a>
+<a href="/journal/">Journal</a>
+<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+<p class="footer-owner">Snack Studio is run by <a href="https://zachshallbetter.com/">Zach Shallbetter</a>.</p>
+</footer>
+<dialog><button class="close" aria-label="Close dialog">×</button><div class="dialog-body"></div></dialog>
+</body></html>

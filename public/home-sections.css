@@ -52,51 +52,95 @@
 .process-band img {display:block;width:100%;aspect-ratio:1.58;object-fit:cover;border:1px solid #48464d;border-radius:6px}
 .feature-intro h2,.world-intro h2 {font-size:clamp(36px,4.8vw,78px);line-height:1;margin:.22em 0 0}
 .world-backdrop {
-  position:relative;isolation:isolate;overflow:hidden;text-align:center;
-  background:linear-gradient(#02061280,transparent 55%,#01041488),#05080f url('/layout/home-sections/universe-sky.webp') center/cover;
-  padding:var(--section-space) var(--content-inset) clamp(140px,15vw,300px)
+  --look:0px;--lift:0px;--ground:clamp(172px,18vw,345px);
+  position:relative;isolation:isolate;overflow:hidden;background:#030308;
+  padding:clamp(56px,6vw,110px) var(--content-inset) calc(var(--ground) + 2.5vw)
 }
-.world-intro .eyebrow {color:#ffa4cb}
+.world-intro {padding-inline:2vw 48px}
+.world-intro .eyebrow {color:#ff72ad;font-size:clamp(12px,1.15vw,19px);letter-spacing:.32em}
+.world-intro h2 {font-size:clamp(46px,6.4vw,112px);margin-top:.1em}
+.world-pause {
+  position:absolute;right:var(--content-inset);top:clamp(46px,5.5vw,100px);width:44px;height:44px;
+  background:#05050a85;border:1px solid #fff6;border-radius:50%
+}
+.world-pause::before {content:"";display:block;margin:auto;width:5px;height:14px;border-inline:3px solid white}
+.world-backdrop:not(.drifting) .world-pause::before {width:0;height:0;border:8px solid transparent;border-right:none;border-left:12px solid white}
+.world-sky,.lunar-scene,.flight-path {position:absolute;pointer-events:none;z-index:-1}
+.world-sky {inset:-5%;background:#030308}
+.world-sky img {position:absolute;width:100%;height:100%;object-fit:cover}
+.world-sky img:first-child {opacity:.82}
+.world-sky img+img {opacity:0;mask-image:linear-gradient(#000 30%,transparent 72%)}
+.world-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0009,transparent 60%)}
+[data-preview="work"] .sky-work,[data-preview="lab"] .sky-lab,[data-preview="approach"] .sky-approach {opacity:.67}
+[data-preview="journal"] .sky-journal,[data-preview="products"] .sky-products {opacity:1}
+.world-sky .sky-products {object-position:center 65%;mix-blend-mode:screen}
 .world-track {
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;
-  position:relative;max-width:1600px;margin:clamp(32px,3vw,56px) auto 0;container-type:inline-size
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(24px,2vw,42px) auto 0;
+  position:relative;text-align:center;container-type:inline-size
 }
-.flight-path {position:absolute;inset:0;width:100%;height:17cqw;color:#ffb2d8aa;z-index:-1}
-.world-track a {display:grid;justify-items:center;gap:16px;margin-top:9cqw;border-radius:12px}
-.world-track a:nth-of-type(even) {margin-top:2.5cqw}
-.world-track a:nth-of-type(3) {margin-top:0}
-.world-track img {width:84%;height:14cqw;object-fit:contain;filter:drop-shadow(0 8px 20px #0009)}
-.world-track a:nth-of-type(3) img {width:100%;height:18cqw;filter:drop-shadow(0 0 32px #fa307844)}
-.world-track small {display:block;font-size:clamp(10px,.82vw,14px);letter-spacing:.12em;text-transform:uppercase;color:#c7c6d6}
-.world-track strong {display:block;margin-top:5px;font-size:clamp(18px,1.72vw,30px);letter-spacing:-.035em}
-.world-track strong span {color:#ff74ad;font-weight:400}
-.world-track a:is(:hover,:focus-visible) strong {color:#ffa4cb}
-.lunar-scene {position:absolute;inset:auto 0 0;height:clamp(140px,15vw,300px);pointer-events:none;z-index:-1}
-.lunar-ridge {position:absolute;width:103%;left:-1.5%;bottom:-3%;height:73%}
-.lunar-astronaut {position:absolute;bottom:14%;height:88%;left:50%;translate:-50%;filter:drop-shadow(3px 4px 3px #16000d99)}
+.flight-path {width:116%;left:-8%;top:-3%;height:17cqw;color:#ff669dcc}
+.world-track a {position:relative;display:grid;align-content:start;border-radius:12px;--period:6s;--tilt:3deg;--depth:.35}
+.world-track a:nth-of-type(2) {--period:7.2s;--tilt:-4deg;--depth:.58}
+.world-track a:nth-of-type(3) {--period:5.4s;--tilt:6deg;--depth:.72}
+.world-track a:nth-of-type(4) {--period:8s;--tilt:-6deg;--depth:.42}
+.world-track a:nth-of-type(5) {--period:6.6s;--tilt:4deg;--depth:.64}
+.world-art {position:relative;display:grid;place-items:center;height:17.5cqw;margin-bottom:1.25cqw;pointer-events:none}
+.world-art img {position:absolute;width:116%;height:100%;object-fit:contain}
+.world-track a:first-of-type img {width:132%}
+.world-track small {display:block;font-size:clamp(10px,.82vw,15px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.world-track strong {display:block;margin-top:.28em;font:400 clamp(19px,2.2vw,42px)/1.1 var(--heading-font);letter-spacing:-.045em}
+.world-track strong span {color:var(--pink);font-family:Bricolage, sans-serif;font-weight:800}
+.world-backdrop[data-preview] .world-art {filter:brightness(.48) saturate(.75)}
+.world-track a.current {z-index:1}
+.world-backdrop .world-track a.current .world-art {filter:brightness(1.12) saturate(1.12)}
+.world-track .current strong {color:#ff478e;text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:2px}
+.lunar-scene {inset:auto 0 0;height:var(--ground);--observer:50%}
+.lunar-ridge {position:absolute;width:106%;left:-3%;bottom:-9%;height:100%}
+.lunar-astronaut {position:absolute;bottom:25%;height:65%;left:var(--observer);translate:-50%}
+.lunar-scene::before {content:"";position:absolute;z-index:1;top:72%;right:calc(100% - var(--observer));width:20%;height:40%;background:#10030bcb;clip-path:polygon(94% 0,100% 0,48% 100%,0 100%)}
+.lunar-scene::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at bottom,#ff00655c,transparent 72%);opacity:0;mix-blend-mode:screen}
+[data-preview] .lunar-scene::after {opacity:1}
 @media(prefers-reduced-motion:no-preference) {
-  .world-track img {transition:transform .45s cubic-bezier(.22,.9,.3,1.4)}
-  .world-track a:is(:hover,:focus-visible) img {transform:translateY(-8%) rotate(-7deg) scale(1.09)}
+  .world-art,.world-sky img+img,.lunar-scene::after {transition:filter .34s,opacity .48s,scale .62s cubic-bezier(.2,.75,.25,1)}
+  .world-sky img+img {transform-origin:65% 40%}
+  .world-backdrop.drifting[data-preview] .world-sky img+img {scale:1.08}
+  .world-backdrop.drifting .world-track .current .world-art {scale:1.13}
+  .world-art img {animation:float-world var(--period) ease-in-out infinite alternate paused}
+  .drifting .world-art img {animation-play-state:running}
+  .world-track a:nth-of-type(even) img {animation-direction:alternate-reverse}
+  @keyframes float-world {
+    from {transform:translateY(-3%) rotate(calc(-1 * var(--tilt)))}
+    to {transform:translateY(3%) rotate(var(--tilt))}
+  }
+  .world-sky,.lunar-scene,.lunar-astronaut {transition:transform .38s ease-out}
+  .world-sky {transform:translate(calc(var(--look) * .22),calc(var(--lift) * .25))}
+  .world-art {translate:calc(var(--look) * var(--depth)) calc(var(--lift) * var(--depth));transition-property:filter,scale,translate;transition-duration:.34s,.46s,.36s}
+  .lunar-scene {transform:translate(calc(-.72 * var(--look)),calc(-.38 * var(--lift)))}
+  .lunar-astronaut {transform:translateX(calc(-.12 * var(--look)))}
+}
+@media(max-width:850px), (horizontal-viewport-segments:2) {
+  .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px;--ground:150px}
+  .world-track {display:contents}
+  .world-intro {padding:0}
+  .world-intro h2 {font-size:clamp(32px,7vw,56px);text-wrap:balance}
+  .world-intro .eyebrow {font-size:10px}
+  .world-pause {top:8px}
+  .flight-path {display:none}
+  .world-track a {text-align:center}
+  .world-art {height:clamp(98px,28vw,174px);margin-bottom:12px}
+  .world-track a:nth-of-type(n) img {width:108%}
+  .world-track small {letter-spacing:.06em}
+  .world-sky img+img {mask-image:linear-gradient(black 50%,transparent 95%)}
+  .lunar-ridge {object-fit:cover;object-position:center top}
 }
 @media(max-width:700px) {
   .studio-home .work-band .projects {grid-template-columns:1fr;gap:18px}
   .studio-home .work-band .card {min-height:310px;aspect-ratio:1.25;padding:22px}
   .studio-home .work-band .caption strong {font-size:26px}
 }
-@media(max-width:850px), (horizontal-viewport-segments:2) {
-  .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px}
-  .world-track {display:contents}
-  .flight-path {display:none}
-  .world-track a:nth-of-type(n) {margin:0;gap:10px}
-  .world-track a:nth-of-type(n) img {width:90%;height:clamp(98px,29vw,174px)}
-  .world-track small {letter-spacing:.06em}
-  .world-intro h2 {text-wrap:balance;font-size:clamp(31px,7vw,54px)}
-  .lunar-astronaut {height:70%}
-  .lunar-ridge {object-fit:cover;object-position:center top}
-}
 @media(horizontal-viewport-segments:2) {
   .world-backdrop {column-gap:var(--fold-gap)}
-  .lunar-astronaut {left:72%}
+  .lunar-scene {--observer:72%}
   .studio-home .work-band .projects {display:contents}
   .work-band {row-gap:28px;counter-reset:project}
   .feature-intro {align-self:center;flex-direction:column;align-items:start;padding:0}

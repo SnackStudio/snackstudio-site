@@ -36,6 +36,23 @@ def check_device(browser, origin, routes, width, height):
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
+        universe = page.locator("#snack-universe")
+        assert universe.locator(".world-art img").count() == 5
+        assert universe.locator(".world-pause").is_hidden()
+        assert page.locator("footer").is_visible()
+        assert page.locator("dialog .dialog-body").count() == 1
+        if width == 1440:
+            universe.locator('[data-world="work"]').focus()
+            page.keyboard.press("Tab")
+            assert universe.get_attribute("data-preview") == "journal"
+            page.keyboard.press("Escape")
+            assert universe.get_attribute("data-preview") is None
+            page.emulate_media(reduced_motion="no-preference")
+            universe.locator(".world-pause").click()
+            assert "drifting" not in universe.get_attribute("class").split()
+            page.get_by_role("button", name="Resume world motion").click()
+            assert "drifting" in universe.get_attribute("class").split()
+            page.emulate_media(reduced_motion="reduce")
         cards = page.locator("#featured-projects .card")
         assert cards.count() == 3
         assert not page.locator('main a[href*="azimuth"]').count()
