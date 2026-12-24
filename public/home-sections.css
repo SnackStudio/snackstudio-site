@@ -72,7 +72,7 @@
 .world-sky img+img {opacity:0;mask-image:linear-gradient(#000 30%,transparent 72%)}
 .world-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0009,transparent 60%)}
 [data-preview="work"] .sky-work,[data-preview="lab"] .sky-lab,[data-preview="approach"] .sky-approach,
-[data-preview="products"] .sky-products {opacity:.9}
+[data-preview="studio"] .sky-studio {opacity:.9}
 [data-preview="journal"] .sky-journal {opacity:1}
 .world-sky img+img:not(.sky-journal) {object-position:68% top}
 .world-track {
