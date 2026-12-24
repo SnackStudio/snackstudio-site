@@ -103,6 +103,12 @@
 }
 
 /* Work */
+@media (min-width:901px) {
+  .work-glide .mast:after {
+    background:radial-gradient(ellipse 64% 52% at 17% 77%,#06060ad9 12%,#06060a88 53%,transparent 85%),
+               linear-gradient(0deg,#08080bab,transparent 28%);
+  }
+}
 @media (prefers-reduced-motion:no-preference) {
   .work-glide::after {content:"";display:block;height:clamp(220px,42svh,420px)}
   .inside .work-glide>.mast {position:sticky;top:0;min-height:100svh}
