@@ -50,9 +50,7 @@
 .singularity canvas:active {cursor:grabbing}
 .singularity canvas:focus-visible {outline:2px solid var(--pink);outline-offset:-6px;border-radius:50%}
 .chapter-studio .scene-name {pointer-events:none;z-index:1;text-shadow:0 1px 5px black}
-@media(min-width:701px) {
-  .chapter-studio .singularity {mask-image:linear-gradient(to right,transparent 7%,black 29%)}
-}
+.chapter-studio .scene-entered:not(.scene-visible) .singularity {animation:none}
 @media(max-width:700px) {
   .chapter-studio .mast {flex-direction:column;align-items:stretch;padding-top:70px;gap:20px}
   .studio-actions {flex-wrap:wrap;gap:12px}

@@ -35,6 +35,7 @@ def check_device(browser, origin, routes, width, height):
             assert heading and heading["x"] + heading["width"] <= width + 1, route
             if route == "/studio":
                 donut = page.locator('.mast [data-pass="near"]')
+                assert donut.evaluate("el => getComputedStyle(el).maskImage === 'none' && getComputedStyle(el).opacity === '1'"), "Stars show through donut"
                 donut.locator("img").evaluate("img => img.decode()")
                 assert "/studio/singularity/donut.webp" in donut.locator("img").evaluate("img => img.currentSrc")
                 page.locator('.mast [data-pass="far"]').evaluate("img => img.decode()")
