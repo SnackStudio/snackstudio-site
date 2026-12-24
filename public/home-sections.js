@@ -1,5 +1,4 @@
 const sectionMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = false;
 const board = document.querySelector('.mix-board');
 const preview = board.querySelector('output img');
 const settings = board.querySelector('.mix-settings');
@@ -20,7 +19,7 @@ function updateMix(event) {
   preview.style.setProperty('--gray', settings.querySelector('[data-effect="color"]').checked ? 0 : 1);
   preview.style.setProperty('--contrast', boost ? 1.15 : 1);
   stopMixMotion();
-  if (settings.querySelector('[data-effect="motion"]').checked && !sectionMotion.matches && !paused) {
+  if (settings.querySelector('[data-effect="motion"]').checked && !sectionMotion.matches) {
     if (event?.type === 'change') {
       preview.animate([{scale:.96},{scale:1}], {duration:260, easing:'ease-out'});
       return;
@@ -51,8 +50,6 @@ settings.addEventListener('change', updateMix);
 {
   const sky = document.querySelector('.research-sky');
   const map = sky.querySelector('#snack-universe');
-  const pause = map.querySelector('button');
-
   const worlds = map.querySelectorAll('.world-track a');
   let visible = false;
   let crossing = false;
@@ -90,14 +87,14 @@ settings.addEventListener('change', updateMix);
     sky.style.setProperty('--lift', (y * 14 + Math.max(-1, Math.min(1, scroll)) * 24).toFixed(2) + 'px');
   }
   function scheduleDepth() {
-    if (!frame && visible && !paused && !sectionMotion.matches) frame = requestAnimationFrame(renderDepth);
+    if (!frame && visible && !sectionMotion.matches) frame = requestAnimationFrame(renderDepth);
   }
   const steps = [...document.querySelectorAll('#how-we-work li, .research-layout article, #featured-projects .card')];
   function resetStep(step) {
     step.classList.remove('running');
   }
   function replay(step, delay = 0) {
-    if (paused || sectionMotion.matches) return;
+    if (sectionMotion.matches) return;
     resetStep(step);
     // Resolve the resting style before restarting even a completed CSS animation.
     step.getAnimations({subtree:true});
@@ -129,7 +126,7 @@ settings.addEventListener('change', updateMix);
   const marks = [...clients.querySelectorAll('img')];
   const pulses = new Map();
   function lightUp(origin = null) {
-    if (paused || sectionMotion.matches) return;
+    if (sectionMotion.matches) return;
     marks.forEach((mark, index) => {
       const distance = Math.abs(index - (origin ?? 0));
       if (origin !== null && (distance > 1 || mark.offsetTop !== marks[origin].offsetTop)) return;
@@ -154,28 +151,22 @@ settings.addEventListener('change', updateMix);
   }, {threshold: .45}).observe(clients);
 
   function syncMotion() {
-    if (paused || sectionMotion.matches) {
+    if (sectionMotion.matches) {
       pulses.forEach(pulse => pulse.cancel());
       stopMixMotion();
     }
     for (const step of steps) {
       const button = step.querySelector('button');
-      if (button) button.disabled = paused || sectionMotion.matches;
-      if (paused || sectionMotion.matches) resetStep(step);
+      if (button) button.disabled = sectionMotion.matches;
+      if (sectionMotion.matches) resetStep(step);
     }
-    sky.classList.toggle('crossing', crossing && !paused && !sectionMotion.matches);
-    pause.hidden = sectionMotion.matches;
-    map.classList.toggle('drifting', visible && !paused && !sectionMotion.matches);
-    if (sectionMotion.matches || paused || !visible) {
+    sky.classList.toggle('crossing', crossing && !sectionMotion.matches);
+    map.classList.toggle('drifting', visible && !sectionMotion.matches);
+    if (sectionMotion.matches || !visible) {
       cancelAnimationFrame(frame);
       frame = 0;
     } else scheduleDepth();
   }
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    pause.setAttribute('aria-label', paused ? 'Resume world motion' : 'Pause world motion');
-    syncMotion();
-  });
   map.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || event.clientY === pointerY) return;
     pointerY = event.clientY;

@@ -50,7 +50,10 @@ def check_device(browser, origin, routes, width, height):
             return images.filter((img, i) => results[i].status === "rejected").map(img => img.src);
         }""")
         assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
-        assert universe.locator(".world-pause").is_hidden()
+        assert universe.locator("button").count() == 0
+        assert page.locator("h1, h2, h3, .caption strong, .feature-detail").evaluate_all(
+            "items => items.every(el => el.scrollWidth <= el.clientWidth + 1)"
+        ), "Homepage type overflows its container"
         sky = page.locator(".research-sky")
         sky.locator(".star-field").evaluate("img => img.decode()")
         assert sky.locator(".research-band + #snack-universe").count() == 1
@@ -74,10 +77,8 @@ def check_device(browser, origin, routes, width, height):
             page.keyboard.press("Escape")
             assert universe.get_attribute("data-preview") is None
             page.emulate_media(reduced_motion="no-preference")
-            universe.locator(".world-pause").click()
-            assert "drifting" not in universe.get_attribute("class").split()
-            page.get_by_role("button", name="Resume world motion").click()
-            assert "drifting" in universe.get_attribute("class").split()
+            page.wait_for_function("() => document.querySelector('#snack-universe').classList.contains('drifting')")
+            assert universe.locator("button").count() == 0
             for step in steps.all():
                 step.click()
                 assert step.evaluate("el => el.closest('li').getAnimations({subtree:true}).length > 0")
@@ -86,6 +87,7 @@ def check_device(browser, origin, routes, width, height):
             page.wait_for_function("""() => document.querySelector('.collab-logos')
                 .getAnimations({subtree:true}).length === 8""")
             page.emulate_media(reduced_motion="reduce")
+            page.wait_for_function("() => !document.querySelector('#snack-universe').classList.contains('drifting')")
             page.wait_for_function("""() => !document.querySelector('.collab-logos')
                 .getAnimations({subtree:true}).length""")
         diagrams = page.locator(".research-layout button")
