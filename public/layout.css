@@ -262,13 +262,13 @@ a[href="/work/azimuth/"] {--project-focus:46% 55%}
 .home-capabilities img {object-fit:contain;aspect-ratio:1}
 
 @media (prefers-reduced-motion:no-preference) {
-  .scene-entered :is(.orbit-art,.scene-art,.case-back,.world-track) {
+  .scene-entered :is(.scene-art,.case-back,.world-track) {
     animation:scene-art-in .62s ease-out backwards;
   }
   .scene-entered :is(.band-intro h2,.world-intro h2,.mast h1,.case-heading h1,blockquote) {
     animation:scene-copy-in .48s cubic-bezier(.16,1,.3,1) 80ms backwards;
   }
-  .scene-entered :is(.feature-scenes,.world-controls,.band-intro p,.deck,.case-heading p,dl) {
+  .scene-entered :is(.band-intro p,.deck,.case-heading p,dl) {
     animation:scene-copy-in .44s cubic-bezier(.16,1,.3,1) 160ms backwards;
   }
   @keyframes scene-art-in {from {opacity:.68} to {opacity:1}}

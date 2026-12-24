@@ -1,37 +1,3 @@
-const worlds = document.querySelector('.world-track');
-const controls = document.querySelector('.world-controls');
-controls.hidden = false;
-controls.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  const previous = button === controls.firstElementChild;
-  const wrapped = previous ? worlds.lastElementChild : worlds.firstElementChild;
-  const positions = new Map();
-  for (const world of worlds.children) {
-    positions.set(world, world.getBoundingClientRect().left);
-    for (const animation of world.getAnimations()) animation.cancel();
-  }
-  if (previous) worlds.prepend(wrapped);
-  else worlds.append(wrapped);
-  worlds.scrollLeft = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const world of worlds.children) {
-      const distance = positions.get(world) - world.getBoundingClientRect().left;
-      const from = world === wrapped
-        ? {opacity:0, transform:`translateX(${previous ? -20 : 20}px)`}
-        : {transform:`translateX(${distance}px)`};
-      world.animate([from, {opacity:1, transform:'none'}], {
-        duration:350, easing:'cubic-bezier(.2,.7,.3,1)'
-      });
-    }
-  }
-  announce.textContent = worlds.firstElementChild.innerText;
-});
-const announce = document.createElement('span');
-announce.className = 'world-announcement';
-announce.setAttribute('aria-live','polite');
-controls.after(announce);
-
 const board = document.querySelector('.mix-board');
 const preview = board.querySelector('output img');
 const settings = board.querySelector('.mix-settings');
@@ -62,24 +28,3 @@ result.addEventListener('drop', event => {
   }
 });
 settings.addEventListener('change', updateMix);
-
-const projectTrack = document.getElementById('featured-projects');
-const projectControls = document.querySelector('.feature-controls');
-const [previousProject, nextProject] = projectControls.querySelectorAll('button');
-function syncProjectControls() {
-  projectControls.hidden = projectTrack.scrollWidth <= projectTrack.clientWidth + 1;
-  previousProject.disabled = projectTrack.scrollLeft <= 1;
-  nextProject.disabled = projectTrack.scrollLeft >= projectTrack.scrollWidth - projectTrack.clientWidth - 1;
-}
-function stepProject(direction) {
-  const step = projectTrack.children[1].offsetLeft - projectTrack.children[0].offsetLeft;
-  projectTrack.scrollBy({
-    left: direction * step,
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-  });
-}
-previousProject.addEventListener('click', () => stepProject(-1));
-nextProject.addEventListener('click', () => stepProject(1));
-projectTrack.addEventListener('scroll', syncProjectControls, {passive:true});
-new ResizeObserver(syncProjectControls).observe(projectTrack);
-syncProjectControls();

@@ -37,21 +37,24 @@ def check_device(browser, origin, routes, width, height):
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
         cards = page.locator("#featured-projects .card")
-        assert cards.count() == 4
-        assert page.locator(".feature-controls").is_visible() == (width <= 700)
-        if width > 700:
-            assert page.locator("#featured-projects").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        assert cards.count() == 3
+        assert not page.locator('main a[href*="azimuth"]').count()
+        worlds = page.locator("#snack-universe a")
+        assert set(worlds.evaluate_all("items => items.map(a => a.getAttribute('href'))")) == {
+            "/work/", "/journal/", "/lab/", "/work/#product-families", "/approach/"
+        }
+        for item in cards.all() + worlds.all():
+            rect = item.bounding_box()
+            assert rect and rect["x"] >= 0 and rect["x"] + rect["width"] <= width + 1
         if hinge == "vertical":
             for item in page.locator("#featured-projects .card, .capability-band li, .process-band li, "
-                                     ".mix-board, .research-layout article, .orbit-journal, .orbit-signup").all():
+                                     ".mix-board, .research-layout article, #snack-universe a, "
+                                     ".orbit-journal, .orbit-signup").all():
                 rect = item.bounding_box()
                 assert rect["x"] >= 574 or rect["x"] + rect["width"] <= 540, item.inner_text()
-        first = page.locator(".world-track a").first
-        start = first.get_attribute("href")
-        page.get_by_role("button", name="Next world").tap()
-        assert first.get_attribute("href") != start
-        page.get_by_role("button", name="Previous world").tap()
-        assert first.get_attribute("href") == start
+        page.locator('#snack-universe a[href="/lab/"]').tap()
+        page.wait_for_url(origin + "/lab/")
+        page.go_back()
         page.get_by_role("button", name="Use Portrait").tap()
         preview = page.locator(".mix-board output img")
         assert preview.get_attribute("src").endswith("/mix-portrait.webp")

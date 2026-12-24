@@ -1,44 +1,22 @@
 .home-band {padding:var(--section-space) var(--pad);border-block-end:1px solid #ffffff12;background-color:#090b0e}
 .home-band h2 {margin:.3em 0;font-size:clamp(30px,3.1vw,68px);letter-spacing:-.055em;line-height:.98}
-.home-band h2 span {color:#aaa8af}
 .home-band em {color:var(--pink);font-style:normal}
 .home-band .eyebrow,.orbit-band small,.capability-band .eyebrow,.mix-kicker,.research-layout .eyebrow {margin:0;font-size:clamp(11px,.85vw,14px);line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:#c5c4cb}
 .band-intro>p:not(.eyebrow) {color:#c1c1c6;line-height:1.48;max-width:43ch}
 .band-intro .button {margin-top:1.25em}
 .process-band {display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);gap:clamp(32px,3vw,56px);align-items:center}
 .work-band {padding:var(--section-space) var(--content-inset);background:#080a0c}
-.feature-intro {display:grid;grid-template-columns:1fr minmax(240px,32%);align-items:center;gap:3vw;padding:0 0 var(--strip-space)}
-.feature-intro h2 {font-size:clamp(34px,4.4vw,150px);line-height:.92;margin:.18em 0 0}
-.feature-summary p {color:#c8c6cb;font-size:clamp(14px,1.1vw,30px);line-height:1.45}
-.feature-summary .button {margin-top:.8em}
-.feature-controls {display:flex;gap:4px}
-.feature-controls[hidden] {display:none}
-.feature-controls button {width:clamp(44px,3.7vw,96px);aspect-ratio:1;border:1px solid #888;border-radius:50%;background:transparent;color:white;font-size:clamp(20px,1.6vw,40px);cursor:pointer}
-.feature-controls button:disabled {opacity:.34;cursor:default}
-.studio-home .work-band .projects {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.25vw,24px);counter-reset:project}
-.studio-home .work-band .card {position:relative;isolation:isolate;display:flex;justify-content:space-between;aspect-ratio:.69;min-height:350px;gap:24px;padding:clamp(16px,1.9vw,60px);scroll-snap-align:start;counter-increment:project}
+.feature-intro {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:var(--strip-space)}
+.studio-home .work-band .projects {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.25vw,24px);counter-reset:project}
+.studio-home .work-band .card {position:relative;isolation:isolate;display:flex;justify-content:space-between;aspect-ratio:.95;min-height:350px;gap:24px;padding:clamp(16px,1.9vw,60px);counter-increment:project}
 .studio-home .work-band .card img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--project-focus,center);z-index:-2}
 .work-band .card::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(170deg,#000d,transparent 53%),linear-gradient(0deg,#030407ed,transparent 49%)}
 .studio-home .work-band .caption {position:static;flex:none;display:grid;justify-items:start;gap:.45em;padding:0;background:none}
-.work-band .caption::before {content:counter(project,decimal-leading-zero);font-size:clamp(12px,1vw,26px)}
+.work-band .caption::before {content:counter(project,decimal-leading-zero);font-size:clamp(12px,1vw,16px)}
 .studio-home .work-band .caption strong {font-size:clamp(22px,1.95vw,34px);line-height:1.05}
-.studio-home .work-band .caption small,.feature-detail {font-size:clamp(14px,1.19vw,34px);line-height:1.36;margin:0;color:#eee}
-.feature-action {display:inline-block;margin-top:1em;padding:.42em .95em;border:1px solid #fffb;border-radius:2em;font-size:clamp(12px,1vw,26px)}
+.studio-home .work-band .caption small,.feature-detail {font-size:clamp(14px,1.19vw,20px);line-height:1.36;margin:0;color:#eee}
+.feature-action {display:inline-block;margin-top:1em;padding:.42em .95em;border:1px solid #fffb;border-radius:2em;font-size:clamp(12px,1vw,16px)}
 .feature-detail {max-width:30ch}
-@media(max-width:1100px), (horizontal-viewport-segments:2) {
- .studio-home .work-band .projects {grid-template-columns:repeat(2,minmax(0,1fr))}
- .studio-home .work-band .card {aspect-ratio:1.08;min-height:320px;padding:24px}
- .studio-home .work-band .caption strong {font-size:28px}
-}
-@media(max-width:700px) {
- .work-band {padding-inline:var(--content-inset)}
- .feature-intro {grid-template-columns:1fr auto;padding:0 0 var(--strip-space);gap:16px}
- .feature-intro>div:first-child {grid-column:1/-1}
- .feature-intro {align-items:end;gap:12px}
- .feature-summary .button {padding-inline:12px;gap:6px}
- .studio-home .work-band .projects {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
- .studio-home .work-band .card {flex:0 0 min(85%,360px);aspect-ratio:.76;padding:20px}
-}
 .capability-band {padding:var(--strip-space) var(--content-inset);background:#111216;border-block:1px solid #ffffff19}
 .capability-band .home-capabilities {padding:0;margin-top:24px;border:0;gap:24px}
 .capability-band li {padding:0;gap:12px}
@@ -72,56 +50,59 @@
 .process-band li div:after {content:"";position:absolute;top:-3px;left:-3px;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 0 2px #353038}
 .process-band li:is(:first-child,:last-child) div:after {background:var(--pink)}
 .process-band img {display:block;width:100%;aspect-ratio:1.58;object-fit:cover;border:1px solid #48464d;border-radius:6px}
-.studio-orbit {background:#05080f url('/layout/home-sections/universe-sky.webp') center/cover}
-.world-backdrop {padding-block:var(--scene-space);position:relative;isolation:isolate}
-.world-backdrop::before {content:"";position:absolute;inset:0;z-index:-1;background:url('/layout/home-sections/universe-ridge.webp') left bottom/100% auto no-repeat;width:min(35%,580px);opacity:.6;mask-image:linear-gradient(90deg,#000 68%,transparent),linear-gradient(#000 70%,transparent);mask-composite:intersect}
-.world-band {display:flex;align-items:stretch;margin-inline:var(--content-inset);padding:0;border:0;background:transparent;min-height:clamp(190px,14.1vw,235px)}
-.world-intro {position:relative;flex:0 0 18.5%;align-self:center;padding:16px 8px 16px 0}
-.world-intro h2 {font-size:clamp(18px,1.85vw,32px);line-height:.99;margin:.45em 0}
-.world-controls {display:flex;gap:6px}
-.world-controls[hidden] {display:none}
-.world-controls button {min-width:44px;min-height:44px;color:white;background:#05070aa8;border:1px solid #ffffff69;border-radius:50%;cursor:pointer;font:inherit;font-size:23px}
-.world-controls button:focus-visible,.world-track a:focus-visible {outline:2px solid white;outline-offset:-3px}
-.world-track {display:flex;gap:clamp(12px,1.5vw,28px);flex:1;min-width:0;overflow:hidden}
-.world-track a {position:relative;display:flex;flex-direction:column;flex:1 1 0;min-width:0;gap:16px;padding:6px 0 12px}
-.world-track img {display:block;width:100%;height:clamp(128px,11vw,176px);object-fit:contain;pointer-events:none}
-.world-track a>span {position:relative;text-shadow:0 1px 5px black;padding:4px;line-height:1.3}
-.world-track strong,.world-track small {display:block}
-.world-track strong {font-size:clamp(11px,.85vw,15px);letter-spacing:.1em;text-transform:uppercase}
-.world-track small {font-size:clamp(12px,.85vw,15px);color:#dad7dd}
-.world-track a:first-child span::after {content:"";position:absolute;top:100%;left:4px;width:28px;border-bottom:2px solid var(--pink)}
+.feature-intro h2,.world-intro h2 {font-size:clamp(36px,4.8vw,78px);line-height:1;margin:.22em 0 0}
+.world-backdrop {
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  background:linear-gradient(#02061280,transparent 55%,#01041488),#05080f url('/layout/home-sections/universe-sky.webp') center/cover;
+  padding:var(--section-space) var(--content-inset) clamp(140px,15vw,300px)
+}
+.world-intro .eyebrow {color:#ffa4cb}
+.world-track {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;
+  position:relative;max-width:1600px;margin:clamp(32px,3vw,56px) auto 0;container-type:inline-size
+}
+.flight-path {position:absolute;inset:0;width:100%;height:17cqw;color:#ffb2d8aa;z-index:-1}
+.world-track a {display:grid;justify-items:center;gap:16px;margin-top:9cqw;border-radius:12px}
+.world-track a:nth-of-type(even) {margin-top:2.5cqw}
+.world-track a:nth-of-type(3) {margin-top:0}
+.world-track img {width:84%;height:14cqw;object-fit:contain;filter:drop-shadow(0 8px 20px #0009)}
+.world-track a:nth-of-type(3) img {width:100%;height:18cqw;filter:drop-shadow(0 0 32px #fa307844)}
+.world-track small {display:block;font-size:clamp(10px,.82vw,14px);letter-spacing:.12em;text-transform:uppercase;color:#c7c6d6}
+.world-track strong {display:block;margin-top:5px;font-size:clamp(18px,1.72vw,30px);letter-spacing:-.035em}
+.world-track strong span {color:#ff74ad;font-weight:400}
+.world-track a:is(:hover,:focus-visible) strong {color:#ffa4cb}
+.lunar-scene {position:absolute;inset:auto 0 0;height:clamp(140px,15vw,300px);pointer-events:none;z-index:-1}
+.lunar-ridge {position:absolute;width:103%;left:-1.5%;bottom:-3%;height:73%}
+.lunar-astronaut {position:absolute;bottom:14%;height:88%;left:50%;translate:-50%;filter:drop-shadow(3px 4px 3px #16000d99)}
 @media(prefers-reduced-motion:no-preference) {
- .world-track img {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
- .world-track a:is(:hover,:focus-visible) img {transform:translateY(-3px) scale(1.035)}
+  .world-track img {transition:transform .45s cubic-bezier(.22,.9,.3,1.4)}
+  .world-track a:is(:hover,:focus-visible) img {transform:translateY(-8%) rotate(-7deg) scale(1.09)}
 }
+@media(max-width:700px) {
+  .studio-home .work-band .projects {grid-template-columns:1fr;gap:18px}
+  .studio-home .work-band .card {min-height:310px;aspect-ratio:1.25;padding:22px}
+  .studio-home .work-band .caption strong {font-size:26px}
+}
+@media(max-width:850px), (horizontal-viewport-segments:2) {
+  .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px}
+  .world-track {display:contents}
+  .flight-path {display:none}
+  .world-track a:nth-of-type(n) {margin:0;gap:10px}
+  .world-track a:nth-of-type(n) img {width:90%;height:clamp(98px,29vw,174px)}
+  .world-track small {letter-spacing:.06em}
+  .world-intro h2 {text-wrap:balance;font-size:clamp(31px,7vw,54px)}
+  .lunar-astronaut {height:70%}
+  .lunar-ridge {object-fit:cover;object-position:center top}
+}
+@media(horizontal-viewport-segments:2) {
+  .world-backdrop {column-gap:var(--fold-gap)}
+  .lunar-astronaut {left:72%}
+  .studio-home .work-band .projects {display:contents}
+  .work-band {row-gap:28px;counter-reset:project}
+  .feature-intro {align-self:center;flex-direction:column;align-items:start;padding:0}
+}
+
 .orbit-journal>span,.orbit-signup button {width:36px;height:36px;border:1px solid #fff5;border-radius:50%;background:#080a0ede;color:white}
-.world-announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.project-band,.quote-band {
-  position:relative;isolation:isolate;overflow:hidden;
-  background:transparent;
-}
-.orbit-art {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orbit-art img {position:absolute;display:block;height:auto}
-.project-band {padding-block:var(--scene-space);display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:clamp(380px,34vw,560px)}
-.observatory-scene .orbital-earth {width:clamp(480px,53%,1020px);left:29%;top:30%;transform:rotate(-18deg)}
-.observatory-scene .orbital-satellite {height:55%;width:22%;object-fit:contain;left:54%;top:18%}
-.observatory-scene::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05080f95,transparent 42%,transparent 72%,#05080fc9 86%)}
-.project-band .band-intro {max-width:34%}
-.project-band h2 {font-size:clamp(36px,3.8vw,74px)}
-.project-band .feature-detail {margin-top:8px;font-size:.88em}
-.feature-scenes {display:grid;gap:14px;width:15%;min-width:156px}
-.feature-scenes a {display:flex;align-items:center;gap:10px;color:#dedce2;font-size:clamp(11px,.85vw,16px)}
-.feature-scenes img {width:36%;aspect-ratio:1.65;object-fit:cover;border-radius:4px;border:1px solid #56555c}
-.quote-band {display:flex;align-items:center;gap:4vw;padding-block:var(--strip-space);min-height:190px;padding-bottom:72px}
-.lunar-scene .orbital-earth {height:78%;right:5%;bottom:-20%}
-.lunar-scene .lunar-ridge {width:104%;left:-2%;height:43%;bottom:-5%;object-fit:fill}
-.lunar-scene .lunar-astronaut {height:48%;right:12%;bottom:7%;filter:drop-shadow(1px 3px 2px #29102475)}
-.quote-band blockquote {margin:0;position:relative;padding-left:2em;max-width:34%;font-size:clamp(14px,1.05vw,22px)}
-.quote-band blockquote b {position:absolute;left:0;top:-.3em;color:var(--pink);font-size:2.8em}
-.quote-band dl {display:flex;margin:0;background:#0d0e1566}
-.quote-band dl div {display:flex;flex-direction:column-reverse;padding:0 1.4vw;border-left:1px solid #fff4}
-.quote-band dt {color:#c7c5c8;font-size:clamp(10px,.85vw,16px)}
-.quote-band dd {margin:0;font-size:clamp(18px,1.65vw,30px);font-weight:700}
 .orbit-band {display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,24px);align-items:stretch;padding-block:var(--section-space)}
 .collab-strip {align-self:center}
 .collab-strip>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:14px;margin-block:20px}
@@ -156,20 +137,6 @@
 @media(max-width:650px){
   .process-band ol {grid-template-columns:repeat(2,minmax(0,1fr))}
   .process-band li:nth-child(2) div:before {display:none}
-  .project-band {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(140px,37vw,210px) auto;gap:18px}
-  .project-band .observatory-scene {grid-area:2/1/3/2;inset:0;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 85%,transparent)}
-  .observatory-scene .orbital-earth {width:90%;left:4%;top:14%}
-  .observatory-scene .orbital-satellite {width:42%;height:95%;left:54%;top:0}
-  .project-band .feature-scenes {grid-row:3;padding:10px;border-radius:6px;background:#060911d9}
-  .project-band .band-intro {grid-row:1;max-width:100%}
-  .feature-scenes {width:100%;grid-template-columns:repeat(2,1fr)}
-  .quote-band {display:grid;gap:24px;padding-bottom:80px}
-  .lunar-scene .orbital-earth {height:48%;right:2%;top:auto;bottom:-12%}
-  .lunar-scene .lunar-astronaut {height:28%;right:12%;bottom:3%}
-  .lunar-scene .lunar-ridge {height:24%}
-  .quote-band blockquote {max-width:88%}
-  .quote-band dl {width:fit-content;background:#0a0a10db}
-  .quote-band dl div {padding:0 8px}
   .orbit-band {grid-template-columns:1fr}
   .collab-strip>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .collab-strip img {width:100%}
@@ -238,25 +205,12 @@
  .research-layout article img {grid-column:2;grid-row:1/3;align-self:center;height:auto;padding:0;margin:0}
 }
 
-@media(max-width:1000px) {
- .world-band {min-height:190px}
- .world-intro {flex-basis:min(45%,235px)}
- .world-track {overflow-x:auto;scroll-snap-type:x mandatory}
- .world-track a {flex:0 0 100%;scroll-snap-align:start}
-}
-@media(min-width:601px) and (max-width:1000px) {
- .world-track a {flex-basis:calc((100% - 12px) / 2)}
- .world-track {gap:12px}
-}
 /* Once the reading area reaches its maximum, the section backgrounds keep bleeding. */
 @media (min-width:1600px) {
-  .studio-home :is(.work-band,.process-band,.project-band,.quote-band,.orbit-band,.contact-band,.site-footer) {
+  .studio-home :is(.work-band,.process-band,.orbit-band,.contact-band,.site-footer) {
     padding-inline:var(--content-inset);
   }
-  .feature-intro {padding-inline:0}
   .feature-intro h2 {font-size:76px}
-  .feature-summary p,.feature-detail {font-size:20px}
-  .feature-controls button {width:64px;font-size:28px}
   .studio-home .work-band .card {padding:32px}
   .studio-home .work-band .caption strong {font-size:32px}
   .studio-home .work-band .caption small {font-size:20px}
@@ -284,26 +238,19 @@
  .mix-settings input:checked::before {transform:translateX(14px)}
 }
 
-.world-track img {padding:5px 4%}
-.world-track a[href="/journal/"] img {padding:0}
 .research-layout article {background:linear-gradient(145deg,#141318,#0a0b0e)}
 
 .studio-home .site-footer{flex-wrap:wrap}
 .studio-home .footer-owner{flex-basis:100%;margin:0;opacity:.72}
 .studio-home .footer-owner a{display:inline;min-height:0;text-decoration:underline}
 @media(horizontal-viewport-segments:2) {
- .studio-home .work-band .projects,.feature-intro,.capability-band,.process-band,
- .mix-lab,.research-layout,.orbit-band,.studio-home .contact-band,.quote-band {
+ .studio-home .work-band,.capability-band,.process-band,
+ .mix-lab,.research-layout,.orbit-band,.studio-home .contact-band {
    display:grid;grid-template-columns:var(--panel-width) minmax(0,1fr);column-gap:var(--fold-gap)
  }
- .process-band ol,.feature-scenes {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .process-band ol {grid-template-columns:repeat(2,minmax(0,1fr))}
  .process-band li:nth-child(2) div:before {display:none}
- .mix-intro>p:last-of-type,.project-band .band-intro,.quote-band blockquote {max-width:var(--panel-width)}
+ .mix-intro>p:last-of-type {max-width:var(--panel-width)}
  .research-intro,.collab-strip {grid-column:1/-1;max-width:var(--panel-width)}
- .world-intro {flex-basis:var(--panel-width);margin-right:var(--fold-gap)}
- .world-track {overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}
- .world-track a {flex:0 0 calc(50% - 8px);scroll-snap-align:start}
- .feature-scenes {width:var(--panel-width);background:#060911dd;padding:12px}
- .quote-band dl div {padding-inline:10px}
  .orbit-band .collab-strip {grid-column:1;grid-row:1/3}
 }
