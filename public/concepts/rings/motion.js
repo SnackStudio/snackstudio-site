@@ -8,7 +8,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
   const scene = new THREE.Scene();
-  const response = await fetch(base+'layers.json');
+  const response = await fetch(base+'layers.json?v=2');
   if (!response.ok) throw new Error('Layer registration unavailable');
   const {width, height, layers, bandTop, bandHeight, sprites} = await response.json();
   const camera = new THREE.PerspectiveCamera(45,width/height,1,height*30);
@@ -55,7 +55,7 @@
     const chip = new THREE.Mesh(new THREE.PlaneGeometry(w,h,64,36),material);
     return chip;
   }
-  const mesh = await ridgedChip('curl.webp','curl-normal.webp','curl-depth.webp',layer.w,layer.h,12);
+  const mesh = await ridgedChip('curl.webp?v=2','curl-normal.webp','curl-depth.webp',layer.w,layer.h,12);
   depthPlane(eyeDistance).add(mesh);
   mesh.renderOrder = 6;
   const companions = [];
@@ -111,17 +111,23 @@
     const geometry = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1,1));
     const rectangles = pieces.flatMap(piece => [piece.x,piece.y,piece.w,piece.h]);
     geometry.setAttribute('rect',new THREE.InstancedBufferAttribute(new Float32Array(rectangles),4));
+    // The new chip sheet uses full-width rows independent of the orbital bounds.
+    const cuts = [0, 321, 609, 916, 1254];
+    const samples = pieces.flatMap(({x,y,w,h,row}) => row === undefined
+      ? [x/width,y/bandHeight,w/width,h/bandHeight]
+      : [0,cuts[row]/1254,1,(cuts[row+1]-cuts[row])/1254]);
+    geometry.setAttribute('sampleRect',new THREE.InstancedBufferAttribute(new Float32Array(samples),4));
     geometry.instanceCount = pieces.length;
     const material = new THREE.ShaderMaterial({
       uniforms:{
-        artwork:{value:await loader.loadAsync(passName+'.webp')},
+        artwork:{value:await loader.loadAsync(passName+'.webp?v=2')},
         clock,scrub, band:{value:new THREE.Vector2(width,bandHeight)},
         frameCenter:{value:new THREE.Vector2(width/2,height/2)}, eyeDistance:{value:eyeDistance},
         top:{value:height-bandTop}, groupDepth:{value:passIndex}
       },
       transparent:true, depthWrite:false,
       vertexShader:`
-        attribute vec4 rect;
+        attribute vec4 rect, sampleRect;
         uniform vec2 band, frameCenter;
         uniform float eyeDistance;
         uniform float clock, scrub, top, groupDepth;
@@ -138,7 +144,7 @@
           float tilt = sin(clock * .18 + phase) * (.014 + .055 * depth);
           vec2 local = position.xy * rect.zw;
           vec2 pixel = vec2(x,y) + mat2(cos(tilt),sin(tilt),-sin(tilt),cos(tilt)) * local;
-          sampleUV = (rect.xy + vec2(uv.x,1.-uv.y) * rect.zw) / band;
+          sampleUV = sampleRect.xy + vec2(uv.x,1.-uv.y) * sampleRect.zw;
           sampleUV.y = 1.-sampleUV.y;
           // Keep each sprite on its opening-frame camera ray as its distance changes.
           // Their perspective distance sets both magnification and lateral travel.
@@ -156,7 +162,7 @@
         uniform sampler2D artwork;
         uniform float scrub, groupDepth;
         varying vec2 sampleUV;
-        void main() { gl_FragColor = texture2D(artwork,sampleUV,scrub * mix(1.2,.45,groupDepth)); }`
+        void main() { gl_FragColor = texture2D(artwork,sampleUV,scrub * mix(1.2,0.,groupDepth)); }`
     });
     const mesh = new THREE.Mesh(geometry,material);
     mesh.frustumCulled = false;
