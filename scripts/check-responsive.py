@@ -67,10 +67,8 @@ def check_device(browser, origin, routes, width, height):
         assert set(worlds.evaluate_all("items => items.map(a => a.getAttribute('href'))")) == {
             "/work/", "/journal/", "/lab/", "/studio/", "/approach/"
         }
-        studio = universe.locator('[data-world="studio"][href="/studio/"]')
-        studio_name = studio.locator("small").text_content()
-        assert studio_name == "Donut Black Hole"
-        assert studio.locator("strong").text_content().startswith("Studio")
+        for name in ("Work", "Journal", "Snack Lab", "Studio", "Approach"):
+            assert universe.get_by_role("link", name=name, exact=True).count() == 1
         for item in cards.all() + worlds.all():
             rect = item.bounding_box()
             assert rect and rect["x"] >= 0 and rect["x"] + rect["width"] <= width + 1
@@ -81,9 +79,9 @@ def check_device(browser, origin, routes, width, height):
                 rect = item.bounding_box()
                 assert rect["x"] >= 574 or rect["x"] + rect["width"] <= 540, item.inner_text()
         if width in (390, 1440):
-            studio.tap()
+            universe.get_by_role("link", name="Studio", exact=True).tap()
             page.wait_for_url(origin + "/studio/")
-            assert page.locator(".scene-name").text_content() == studio_name
+            assert page.locator(".scene-name").text_content() == "Donut Black Hole"
             page.go_back()
         page.locator('#snack-universe a[href="/lab/"]').tap()
         page.wait_for_url(origin + "/lab/")
