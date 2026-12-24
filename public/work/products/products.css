@@ -41,11 +41,9 @@
 .food-jellybean {--angle:48deg;--delay:-1.5s}
 .food-jellybean .snack {width:90%;transform:rotate(calc(15deg * var(--opened,0))) scale(calc(1 + .08 * var(--opened,0)),calc(1 - .08 * var(--opened,0)))}
 .food-peel {--angle:205deg;--delay:-5s}
-.food-peel {--curl:0 45%,18% 45%,28% 39%,39% 34%,52% 31%,66% 30%,77% 33%,100% 33%}
-.orange {clip-path:polygon(var(--curl),100% 100%,0 100%)}
-.rind {
-  clip-path:polygon(100% 0,0 0,var(--curl));transform-origin:18% 44%;
-  transform:rotate(calc(-16deg * var(--opened,0))) scaleY(calc(1 + .13 * var(--opened,0)))
+.food-peel .snack {
+  width:94%;
+  transform:perspective(540px) rotateY(calc(-22deg * var(--opened,0))) rotate(calc(16deg * var(--opened,0)))
 }
 .spacewalker {position:absolute;width:39%;top:-4%;right:-20%;transform-origin:30% 88%}
 .spacewalker svg {overflow:visible;display:block;width:100%}
