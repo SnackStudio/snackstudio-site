@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 128">
-  <g fill="none" stroke="#b6a6b6" stroke-width="2">
-    <path d="M38 64h32V34h33m-33 30v30h33m29-60h25v30h25m-50 30h25V64"/>
-    <rect x="15" y="54" width="24" height="20" rx="4"/><rect x="102" y="24" width="30" height="20" rx="4"/>
-    <rect x="102" y="84" width="30" height="20" rx="4"/>
-  </g><circle cx="70" cy="64" r="4" fill="#ffa2c6"/><rect x="182" y="53" width="24" height="22" rx="4" fill="#fa347d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4">
+  <defs>
+    <g id="block" stroke="currentColor">
+      <path d="M0-28 32-11V13L0 30-32 13V-11Z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M0-28 32-11 0 6-32-11Z" fill="currentColor" fill-opacity=".32"/>
+      <path d="M0 6V30M-32 13 0-4 32 13M0-4V-28" stroke-dasharray="3 3"/>
+    </g>
+  </defs>
+  <path d="M6 79H274M140 2V156" stroke-opacity=".45" stroke-dasharray="3 5"/>
+  <path d="M66 79H78V38H108M172 38H202V79H214" stroke="#ff6099" stroke-width="2"/>
+  <path d="M78 79V120H108M172 120H202V79" stroke-dasharray="4 4"/>
+  <g color="#a7dbea"><use href="#block" x="36" y="79"/><use href="#block" x="140" y="38"/><use href="#block" x="140" y="120"/></g>
+  <use href="#block" x="244" y="79" color="#ff6099"/>
+  <path d="M232 78l9 9 15-18" stroke="#ffd2e2" stroke-width="3"/>
+  <circle cx="78" cy="79" r="4" fill="#ff317b"/><circle cx="202" cy="79" r="4" fill="#ff317b"/>
 </svg>

@@ -1,19 +1,25 @@
 const board = document.querySelector('.mix-board');
 const preview = board.querySelector('output img');
 const settings = board.querySelector('.mix-settings');
+const sources = Array.from(board.querySelectorAll('.mix-source'));
+const signal = board.querySelector('.mix-signal');
 let source = 'shoe';
 function updateMix() {
-  const edges = settings.querySelector('[data-effect="edges"]').checked;
-  const image = source === 'shoe' && !edges ? 'model' : source;
-  preview.src = '/layout/home-sections/mix-' + image + '.webp';
-  preview.alt = image + ' preview';
+  const boost = settings.querySelector('[data-effect="contrast"]').checked;
+  const selected = sources.find(button => button.dataset.source === source);
+  for (const button of sources) button.setAttribute('aria-pressed', String(button === selected));
+  const y = sources.indexOf(selected) < 3 ? 75 : 225;
+  signal.setAttribute('d', 'M0 ' + y + 'H24L58 150H100');
+  preview.src = selected.querySelector('img').src;
+  preview.alt = selected.textContent.trim() + ' preview';
   preview.style.setProperty('--gray', settings.querySelector('[data-effect="color"]').checked ? 0 : 1);
-  preview.style.setProperty('--contrast', edges ? 1 : .8);
+  preview.style.setProperty('--contrast', boost ? 1.15 : 1);
   if (settings.querySelector('[data-effect="motion"]').checked && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    signal.animate([{strokeDashoffset:180},{strokeDashoffset:0}], {duration:420});
     preview.animate([{transform:'scale(.92)'},{transform:'scale(1)'}], {duration:380,easing:'ease-out'});
   }
 }
-for (const button of board.querySelectorAll('.mix-source')) {
+for (const button of sources) {
   button.addEventListener('click', () => { source = button.dataset.source; updateMix(); });
   button.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain',button.dataset.source));
 }
@@ -22,7 +28,7 @@ result.addEventListener('dragover', event => event.preventDefault());
 result.addEventListener('drop', event => {
   event.preventDefault();
   const tool = event.dataTransfer.getData('text/plain');
-  if (Array.from(board.querySelectorAll('.mix-source')).some(button => button.dataset.source === tool)) {
+  if (sources.some(button => button.dataset.source === tool)) {
     source = tool;
     updateMix();
   }

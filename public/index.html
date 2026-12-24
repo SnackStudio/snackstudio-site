@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
 <meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
 <link rel="stylesheet" href="/layout.css?v=5768c032e6"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
-<link rel="stylesheet" href="/home-sections.css?v=61e1c94463">
-<script defer src="/home-sections.js?v=60ebfca484"></script>
+<link rel="stylesheet" href="/home-sections.css?v=5a0db71ed3">
+<script defer src="/home-sections.js?v=91f26b8efa"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/","name":"Snack Studio · Interactive production for agencies","description":"Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.","inLanguage":"en","image":"https://snackstud.io/social/snack-studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"},"isPartOf":{"@type":"WebSite","@id":"https://snackstud.io/#website","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -73,16 +73,16 @@
   </div>
   <div class="projects" id="featured-projects">
 <a class="card" data-category="Products" href="/work/infinite-suite/">
-  <img src="/layout/infinite-suite.webp" alt="" loading="lazy">
-  <span class="caption"><strong>Infinite Suite</strong><small>Manga platform</small><span class="feature-action">Explore →</span></span>
+  <img src="/layout/home-sections/featured-infinite.webp" alt="" loading="lazy">
+  <span class="caption"><strong>Infinite Suite</strong><small>Manga platform</small><b aria-hidden="true">↗</b></span>
   <span class="feature-detail">Follow a manga page from panel to panel, in the order the artist intended.</span>
 </a>
 <a class="card" data-category="Products" href="/work/cando/">
-  <img src="/layout/cando.webp" alt="" loading="lazy">
-  <span class="caption"><strong>CanDo Workout</strong><small>AI fitness companion</small><span class="feature-action">Explore →</span></span>
+  <img src="/layout/home-sections/featured-cando.webp" alt="" loading="lazy">
+  <span class="caption"><strong>CanDo Workout</strong><small>AI fitness companion</small><b aria-hidden="true">↗</b></span>
   <span class="feature-detail">Photograph your gym equipment to build a workout around what you have.</span>
 </a>
-<a class="card" href="/journal/the-file-inside-the-archive/"><img src="/journal/the-file-inside-the-archive/cover.webp" alt="" loading="lazy"><span class="caption"><strong>Peel</strong><small>Archive browser for Mac</small><span class="feature-action">Read story →</span></span><span class="feature-detail">Find a single file inside a ZIP and pull it straight into Finder.</span></a></div></section>
+<a class="card" href="/journal/the-file-inside-the-archive/"><img src="/layout/home-sections/featured-peel.webp" alt="" loading="lazy"><span class="caption"><strong>Peel</strong><small>Archive browser for Mac</small><b aria-hidden="true">↗</b></span><span class="feature-detail">Find a single file inside a ZIP and pull it straight into Finder.</span></a></div></section>
 <section class="capability-band" aria-labelledby="capability-heading">
 <h2 class="eyebrow" id="capability-heading">Studio capabilities</h2>
 <ul class="home-capabilities" id="capabilities">
@@ -97,27 +97,47 @@
   <div class="mix-intro">
     <p class="mix-kicker">The Snack Lab</p>
     <h2 id="home-lab-title">Play.<br>Combine.<br><em>Make something.</em></h2>
-    <p>A collection of interactive experiments, tools, and open-source projects. Drag, mix, and see what happens.</p>
+    <p>Pick an image or drag it into the preview. Toggle the color and contrast to see what changes.</p>
     <a class="button pink" href="/lab/">Open the lab <span aria-hidden="true">→</span></a>
   </div>
   <div class="mix-board" role="group" aria-label="Mixing board. Select a tool or drag it onto Live Result.">
-    <img class="mix-diagram" src="/layout/home-sections/mix-board.webp" width="1412" height="682" loading="lazy" alt="Audio, portrait and 3D model tools connected to a live result.">
-    <button type="button" class="mix-source" draggable="true" data-source="audio" aria-label="Use Audio" style="--tool-x:3%;--tool-y:7%;--tool-width:14%;--tool-height:31%"><span>Audio</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="portrait" aria-label="Use Portrait" style="--tool-x:3%;--tool-y:57%;--tool-width:17%;--tool-height:36%"><span>Portrait</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="spectrum" aria-label="Use Spectrum" style="--tool-x:22%;--tool-y:23%;--tool-width:17%;--tool-height:34%"><span>Spectrum</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="model" aria-label="Use 3D model" style="--tool-x:44%;--tool-y:7%;--tool-width:17%;--tool-height:34%"><span>3D model</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="wireframe" aria-label="Use Wireframe" style="--tool-x:44%;--tool-y:57%;--tool-width:17%;--tool-height:27%"><span>Wireframe</span></button>
-    <output aria-label="Live result"><img src="/layout/home-sections/mix-shoe.webp" alt="Neon shoe preview" loading="lazy"></output>
-    <div class="mix-settings"><label>Edge detection<input type="checkbox" data-effect="edges" checked></label><label>Motion response<input type="checkbox" data-effect="motion" checked></label><label>Color mapping<input type="checkbox" data-effect="color" checked></label></div>
+    <div class="mix-inputs">
+      <button type="button" class="mix-source" draggable="true" data-source="audio" aria-label="Use Waveform" aria-pressed="false">
+        <img src="/layout/home-sections/mix-audio.webp" alt="" draggable="false" loading="lazy"><span>Waveform</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="portrait" aria-label="Use Portrait" aria-pressed="false">
+        <img src="/layout/home-sections/mix-portrait.webp" alt="" draggable="false" loading="lazy"><span>Portrait</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="spectrum" aria-label="Use Spectrum" aria-pressed="false">
+        <img src="/layout/home-sections/mix-spectrum.webp" alt="" draggable="false" loading="lazy"><span>Spectrum</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="model" aria-label="Use 3D model" aria-pressed="false">
+        <img src="/layout/home-sections/mix-model.webp" alt="" draggable="false" loading="lazy"><span>3D model</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="wireframe" aria-label="Use Wireframe" aria-pressed="false">
+        <img src="/layout/home-sections/mix-wireframe.webp" alt="" draggable="false" loading="lazy"><span>Wireframe</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="shoe" aria-label="Use Neon" aria-pressed="true">
+        <img src="/layout/home-sections/mix-shoe.webp" alt="" draggable="false" loading="lazy"><span>Neon</span>
+      </button>
+    </div>
+    <svg class="mix-traces" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 75H24L58 150H100 M0 225H24L58 150"/>
+      <path class="mix-signal" d="M0 225H24L58 150H100"/>
+    </svg>
+    <div class="mix-result">
+      <output aria-label="Live result"><img src="/layout/home-sections/mix-shoe.webp" alt="Neon shoe preview" loading="lazy"></output>
+      <div class="mix-settings"><label>Boost contrast<input type="checkbox" data-effect="contrast" checked></label><label>Motion<input type="checkbox" data-effect="motion" checked></label><label>Color mapping<input type="checkbox" data-effect="color" checked></label></div>
+    </div>
   </div>
 </section>
 <section class="research-band" aria-labelledby="research-title">
   <div class="research-layout">
-    <div class="research-intro"><p class="eyebrow">Research &amp; protocols</p><h2 id="research-title">Ideas that<br>compound<em>.</em></h2><p>Research, standards, and the next generation.</p></div>
-    <article><h3>Computational Interaction</h3><p>A formal approach to human–computer interaction.</p><img src="/layout/home-sections/research-interaction.svg" loading="lazy" alt=""></article>
-    <article><h3>Project Bootstrap</h3><p>From intent to bounded execution.</p><img src="/layout/home-sections/research-bootstrap.svg" loading="lazy" alt=""></article>
-    <article><h3>EQP / IEPE</h3><p>Evidence, qualification, and execution protocols.</p><img src="/layout/home-sections/research-eqp.svg" loading="lazy" alt=""></article>
-    <article><h3>Semantic Surface System</h3><p>Canonical content for adaptive experiences.</p><img src="/layout/home-sections/research-semantic.svg" loading="lazy" alt=""></article>
+    <div class="research-intro"><p class="eyebrow">Research &amp; protocols</p><h2 id="research-title">Ideas that compound<em>.</em></h2></div>
+    <article><h3>Computational Interaction</h3><p>How a gesture becomes a response on screen.</p><img src="/layout/home-sections/research-interaction.svg" loading="lazy" alt=""></article>
+    <article><h3>Project Bootstrap</h3><p>Define what a project should do and where it stops.</p><img src="/layout/home-sections/research-bootstrap.svg" loading="lazy" alt=""></article>
+    <article><h3>EQP / IEPE</h3><p>Check the evidence before a task goes ahead.</p><img src="/layout/home-sections/research-eqp.svg" loading="lazy" alt=""></article>
+    <article><h3>Semantic Surface System</h3><p>Adapt one source of content to different interfaces.</p><img src="/layout/home-sections/research-semantic.svg" loading="lazy" alt=""></article>
   </div>
 </section>
 <nav id="snack-universe" class="world-backdrop home-band" aria-labelledby="universe-title">

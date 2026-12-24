@@ -86,6 +86,13 @@ def check_device(browser, origin, routes, width, height):
                 .getAnimations({subtree:true}).length""")
         cards = page.locator("#featured-projects .card")
         assert cards.count() == 3
+        for images, count in (("#featured-projects img", 3), (".mix-source img", 6), (".research-layout img", 4)):
+            art = page.locator(images)
+            assert art.count() == count
+            assert art.evaluate_all("""async images => {
+                await Promise.all(images.map(img => { img.loading = 'eager'; return img.decode(); }));
+                return images.every(img => img.naturalWidth > 0);
+            }""")
         assert not page.locator('main a[href*="azimuth"]').count()
         worlds = page.locator("#snack-universe a")
         assert set(worlds.evaluate_all("items => items.map(a => a.getAttribute('href'))")) == {
@@ -113,6 +120,9 @@ def check_device(browser, origin, routes, width, height):
         page.get_by_role("button", name="Use Portrait").tap()
         preview = page.locator(".mix-board output img")
         assert preview.get_attribute("src").endswith("/mix-portrait.webp")
+        assert page.locator('.mix-source[aria-pressed="true"]').get_attribute("data-source") == "portrait"
+        page.get_by_role("button", name="Use Neon").press("Enter")
+        assert preview.get_attribute("src").endswith("/mix-shoe.webp")
         page.get_by_label("Color mapping").uncheck()
         assert preview.evaluate("img => img.style.getPropertyValue('--gray')") == "1"
         if width <= 700:
