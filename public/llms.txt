@@ -10,7 +10,7 @@
 - [Journal](https://snackstud.io/journal/): Notes on the images, materials, and interactions behind the studio’s work.
 - [Snack Lab](https://snackstud.io/lab/): Working studies in interaction, camera movement, and spatial storytelling.
 - [Studio](https://snackstud.io/studio/): We design and build interactive experiences for agencies, from worlds you can explore to tools you can hold in your hands.
-- [Selected work](https://snackstud.io/work/): Explore a manga reader, a fitness companion and a Mac archive browser, then try experiments from the Snack Lab.
+- [Selected work](https://snackstud.io/work/): Explore a floating garden, a Western poker game, a study app and more projects from Snack Studio.
 
 ## Projects and guides
 

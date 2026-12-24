@@ -172,9 +172,12 @@ def check_device(browser, origin, routes, width, height):
             return ["#work-title", ".project-feature"].every(selector =>
                 Math.abs(sky.querySelector(selector).getBoundingClientRect().left - left) < 1);
         }""")
-        for label, count in (("Worlds", 1), ("Products", 2), ("All", 3)):
+        worlds = ["Habitat", "Dead Hand", "Infinite Suite"]
+        products = ["Ascent", "CanDo Workout", "Peel"]
+        for label, titles in (("Worlds", worlds), ("Products", products), ("All", worlds + products)):
             page.locator(".filters").get_by_role("button", name=label, exact=True).click()
-            assert page.locator(".project-feature:visible").count() == count
+            visible = page.locator(".project-feature:visible h3").all_inner_texts()
+            assert sorted(text.removesuffix("↗").strip() for text in visible) == sorted(titles)
         page.locator('.work-links a[href="#product-families"]').click()
         page.wait_for_url(origin + "/work/#product-families")
         products = page.locator(".product-card")
