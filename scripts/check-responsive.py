@@ -164,12 +164,14 @@ def check_device(browser, origin, routes, width, height):
                 assert control.bounding_box()["height"] >= 44
         page.goto(origin + "/work/")
         page.evaluate("document.fonts.ready")
+        assert page.locator("[data-ring-hero] canvas.scene-art").count() == 1
+        page.locator("[data-ring-hero] img").evaluate("img => img.decode()")
         for image in page.locator(".work-sky img").all():
             image.scroll_into_view_if_needed()
             image.evaluate("img => img.decode()")
         assert page.locator(".work-sky").evaluate("""sky => {
-            const left = sky.querySelector("h1").getBoundingClientRect().left;
-            return ["#work-title", ".project-feature"].every(selector =>
+            const left = document.querySelector("[data-ring-hero] h1").getBoundingClientRect().left;
+            return ["#work-title", ".project-feature", "#products-title", ".product-card"].every(selector =>
                 Math.abs(sky.querySelector(selector).getBoundingClientRect().left - left) < 1);
         }""")
         worlds = ["Habitat", "Dead Hand", "Infinite Suite"]
@@ -178,10 +180,16 @@ def check_device(browser, origin, routes, width, height):
             page.locator(".filters").get_by_role("button", name=label, exact=True).click()
             visible = page.locator(".project-feature:visible h3").all_inner_texts()
             assert sorted(text.removesuffix("↗").strip() for text in visible) == sorted(titles)
-        page.locator('.work-links a[href="#product-families"]').click()
+        page.locator('.work-glide a[href="#product-families"]').click()
         page.wait_for_url(origin + "/work/#product-families")
         products = page.locator(".product-card")
         assert products.count() == 5, "Work collection is missing a product"
+        assert products.nth(1).get_attribute("href") == "/work/smore/"
+        assert products.nth(1).locator("h3").inner_text().startswith("S’more")
+        assert products.locator(".spacewalker img").count() == 1
+        if width >= 941 and not hinge:
+            tops = products.locator("h3").evaluate_all("els => els.map(el => el.getBoundingClientRect().top)")
+            assert max(tops) - min(tops) < 1, tops
         for card in products.all():
             href = card.get_attribute("href")
             if hinge == "vertical":

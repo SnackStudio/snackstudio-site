@@ -73,9 +73,6 @@
     <loc>https://snackstud.io/work/azimuth/</loc>
   </url>
   <url>
-    <loc>https://snackstud.io/work/bento/</loc>
-  </url>
-  <url>
     <loc>https://snackstud.io/work/cando/</loc>
   </url>
   <url>
@@ -94,9 +91,12 @@
     <loc>https://snackstud.io/work/pretzel/</loc>
   </url>
   <url>
-    <loc>https://snackstud.io/work/bento/guide/</loc>
+    <loc>https://snackstud.io/work/smore/</loc>
   </url>
   <url>
     <loc>https://snackstud.io/work/jellybean/guide/</loc>
+  </url>
+  <url>
+    <loc>https://snackstud.io/work/smore/guide/</loc>
   </url>
 </urlset>

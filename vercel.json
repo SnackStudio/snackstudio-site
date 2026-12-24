@@ -2,5 +2,8 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
-  "git": { "deploymentEnabled": false }
+  "git": { "deploymentEnabled": false },
+  "redirects": [
+    { "source": "/work/bento/:path*", "destination": "/work/smore/:path*", "permanent": true }
+  ]
 }

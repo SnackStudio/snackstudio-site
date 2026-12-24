@@ -24,13 +24,15 @@
 <meta name="twitter:image" content="https://snackstud.io/social/work.jpg">
 <meta name="twitter:image:alt" content="Selected work · Snack Studio">
 <link rel="stylesheet" href="/layout.css">
-<link rel="stylesheet" href="/chapter.css?v=7b45188bac">
+<link rel="stylesheet" href="/chapter.css?v=5273d7ebdc">
 <link rel="stylesheet" href="/home-sections.css">
+<script defer src="/vendor/three/three.min.js"></script>
+<script defer src="/concepts/rings/motion.js?v=work-vertical-pointer"></script>
 <script defer src="/chapter.js?v=13c87d94f5"></script>
 <script defer src="/lab-previews.js"></script>
 <script defer src="/lab-instrument.js"></script>
 <script defer src="/scene-entry.js"></script>
-<link rel="stylesheet" href="/work/products/products.css">
+<link rel="stylesheet" href="/work/products/products.css?v=081b1d3377">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/","name":"Selected work · Snack Studio","description":"Explore a floating garden, a Western poker game, a study app and more projects from Snack Studio.","inLanguage":"en","image":"https://snackstud.io/social/work.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
 </head>
@@ -61,18 +63,21 @@
 <script defer src="/mobile-menu.js"></script>
 </header>
 <main id="main-content" tabindex="-1">
-<div class="work-sky">
-<section class="work-orbit">
-  <img src="/work/chip-surf.webp" alt="" width="1922" height="818" fetchpriority="high">
-  <div>
-    <p class="eyebrow">Work</p>
-    <h1>Different worlds<em>.</em><br>Same appetite<em>.</em></h1>
-    <div class="work-links">
-      <a href="#content">Selected work <span aria-hidden="true">↓</span></a>
-      <a href="#product-families">Products &amp; tools <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
+<div class="work-glide">
+<section class="mast" data-ring-hero>
+<div>
+<p class="eyebrow">Work</p>
+<h1>Different worlds<em>.</em><br>Same appetite<em>.</em></h1>
+<p class="deck">From equipment scans to interactive globes, see what we built and which part of your next production we could take on.</p>
+<a class="work-jump" href="#content">See selected work <span aria-hidden="true">↓</span>
+</a> <a class="work-jump product-jump" href="#product-families">Browse products &amp; tools ↓</a>
+</div>
+<img class="scene-art" src="/concepts/rings/ring-still.webp" alt="" fetchpriority="high">
+<canvas class="scene-art" hidden aria-hidden="true"></canvas>
+<small class="scene-name">Saturn’s Chip Rings</small>
 </section>
+</div>
+<div class="work-sky">
 <section id="content" class="work-featured" aria-labelledby="work-title">
 <h2 id="work-title">Selected work<em>.</em></h2>
 <div class="filters" role="group" aria-label="Filter projects" hidden>
@@ -112,48 +117,62 @@
 </a>
 </div>
 </section>
-</div>
 <section id="product-families" class="product-collection" aria-labelledby="products-title"><h2 id="products-title">Studio products<em>.</em></h2>
 <div class="product-grid">
+<canvas class="crumb-trail" aria-hidden="true"></canvas>
+<script defer src="/work/products/trail.js"></script>
 <a class="product-card" href="/work/pistachio/">
-  <span class="product-art food-art food-pistachio" aria-hidden="true" style="--art-ratio:0.90179">
-    <img class="kernel" src="/work/pistachio/artwork/work-object.webp" alt="" width="404" height="448">
-    <img class="shell-left" src="/work/pistachio/artwork/work-object.webp" alt="" width="404" height="448">
-    <img class="shell-right" src="/work/pistachio/artwork/work-object.webp" alt="" width="404" height="448">
+  <span class="product-art food-pistachio" aria-hidden="true">
+    <img class="snack kernel" src="/work/products/nut.webp" alt="" loading="lazy">
+    <img class="snack shell-left" src="/work/products/nut.webp" alt="" loading="lazy">
+    <img class="snack shell-right" src="/work/products/nut.webp" alt="" loading="lazy">
   </span>
   <h3>Pistachio <span aria-hidden="true">↗</span></h3>
   <p>Decide which commands can use your secrets.</p>
 </a>
-<a class="product-card" href="/work/bento/">
-  <span class="product-art art-bento" aria-hidden="true">
-    <img class="pose-rest" src="/work/bento/rest.webp" alt="" width="294" height="299">
-    <img class="pose-hover" src="/work/bento/hover.webp" alt="" width="294" height="329">
+<a class="product-card" href="/work/smore/">
+  <span class="product-art food-smore" aria-hidden="true">
+    <span class="smore-stack" aria-hidden="true">
+      <img class="smore-base" src="/work/products/base.webp" alt="">
+      <svg viewBox="0 0 100 130">
+        <defs><linearGradient id="mallow"><stop stop-color="#ca8357"/><stop offset=".38" stop-color="#fff7e4"/><stop offset=".7" stop-color="#ffe1b4"/><stop offset="1" stop-color="#b46431"/></linearGradient></defs>
+        <path fill="url(#mallow)" d="M24 36 Q39 64 26 73 Q32 77 41 75 Q31 71 43 36Z"/>
+        <path fill="url(#mallow)" d="M60 32 Q72 62 53 72 Q64 77 76 68 Q65 64 76 32Z"/>
+      </svg>
+      <img class="smore-cracker" src="/work/products/cracker.webp" alt="">
+    </span>
   </span>
-  <h3>Bento <span aria-hidden="true">↗</span></h3>
+  <h3>S’more <span aria-hidden="true">↗</span></h3>
   <p>Keep one coding setup across your apps.</p>
 </a>
 <a class="product-card" href="/work/pretzel/">
-  <span class="product-art food-art food-pretzel" aria-hidden="true" style="--art-ratio:0.97768">
-    <img class="food-object" src="/work/pretzel/artwork/work-object.webp" alt="" width="438" height="448">
+  <span class="product-art food-pretzel" aria-hidden="true">
+    <img class="snack" src="/work/products/pretzel.webp" alt="" loading="lazy">
+    <span class="spacewalker">
+      <svg viewBox="0 0 100 100"><path d="M4 123C48 106 -14 52 30 48S56 73 71 25" fill="none" stroke="#f9dec8" stroke-width="1.3"/></svg>
+      <img src="/work/products/astronaut.webp" alt="">
+    </span>
   </span>
   <h3>Pretzel <span aria-hidden="true">↗</span></h3>
   <p>Finish writing the command before you run it.</p>
 </a>
 <a class="product-card" href="/work/jellybean/">
-  <span class="product-art food-art food-jellybean" aria-hidden="true" style="--art-ratio:0.98661">
-    <img class="food-object" src="/work/jellybean/artwork/work-object.webp" alt="" width="442" height="448">
+  <span class="product-art food-jellybean" aria-hidden="true">
+    <img class="snack" src="/work/products/bean.webp" alt="" loading="lazy">
   </span>
   <h3>Jellybean <span aria-hidden="true">↗</span></h3>
   <p>Ask your household a question from your Mac.</p>
 </a>
 <a class="product-card" href="/work/peel/">
-  <span class="product-art food-art food-peel" aria-hidden="true" style="--art-ratio:0.97768">
-    <img class="food-object" src="/work/peel/artwork/work-object.webp" alt="" width="438" height="448">
+  <span class="product-art food-peel" aria-hidden="true">
+    <img class="snack orange" src="/work/products/peel.webp" alt="" loading="lazy">
+    <img class="snack rind" src="/work/products/peel.webp" alt="" loading="lazy">
   </span>
   <h3>Peel <span aria-hidden="true">↗</span></h3>
   <p>Open an archive like a folder. Take the file you need.</p>
 </a>
 </div></section>
+</div>
 <section id="related-work" class="catalog-row catalog-section portfolio-shelf"><div><p class="eyebrow">Related work</p><h2>Tools &amp; collaborations<em>.</em></h2></div>
 <div class="portfolio-list">
 <dl class="portfolio-index">

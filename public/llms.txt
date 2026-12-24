@@ -15,15 +15,15 @@
 ## Projects and guides
 
 - [AZIMUTH](https://snackstud.io/work/azimuth/): A real-time world renderer for Earth and near space.
-- [Bento](https://snackstud.io/work/bento/): Keep one coding setup across your apps.
 - [CanDo Workout](https://snackstud.io/work/cando/): A workout built around the equipment in front of you.
 - [Infinite Suite](https://snackstud.io/work/infinite-suite/): A manga reader that follows the direction of the chapter.
 - [Jellybean](https://snackstud.io/work/jellybean/): Ask your household a question from your Mac.
 - [Peel](https://snackstud.io/work/peel/): How Snack Studio designed Peel to browse a ZIP in Finder, preview its contents, and retrieve one 25-byte text file.
 - [Pistachio](https://snackstud.io/work/pistachio/): Decide which commands can use your secrets.
 - [Pretzel](https://snackstud.io/work/pretzel/): Finish writing the command before you run it.
-- [Apply a skill to two apps](https://snackstud.io/work/bento/guide/): This example uses a sample skill named review-copy in a clean store and a separate test home.
+- [S’more](https://snackstud.io/work/smore/): Keep one coding setup across your apps.
 - [Where a household answer comes from](https://snackstud.io/work/jellybean/guide/): Jellybean is the interface on your device. The household server, titan, manages memory, connected services, and the conversation.
+- [Apply a skill to two apps](https://snackstud.io/work/smore/guide/): This example uses a sample skill named review-copy in a clean store and a separate test home.
 
 ## Journal articles
 

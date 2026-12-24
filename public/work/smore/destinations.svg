@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
+  <title>Sample skill destinations in S’more</title>
+  <rect width="900" height="290" rx="18" fill="#1b1c20"/>
+  <g fill="#fafafa" font-family="system-ui,sans-serif">
+    <text x="42" y="65" font-size="28" font-weight="700">review-copy</text>
+    <text x="42" y="108" font-size="23" fill="#dcdce0">Read the label aloud.</text>
+    <path d="M42 149H858" stroke="#484850"/>
+    <text x="42" y="231" font-size="24">Destinations</text>
+    <rect x="394" y="188" width="248" height="68" rx="14" fill="#f69b4b"/>
+    <rect x="664" y="188" width="194" height="68" rx="14" fill="#6261ec"/>
+    <text x="518" y="231" font-size="24" text-anchor="middle" fill="#1b1c20">✳  Claude Code</text>
+    <text x="761" y="231" font-size="24" text-anchor="middle">&lt;/&gt;  Codex</text>
+  </g>
+</svg>

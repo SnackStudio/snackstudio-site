@@ -3,6 +3,7 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -12,6 +13,16 @@ class PreviewServer(ThreadingHTTPServer):
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+
+    def send_head(self):
+        url = urlsplit(self.path)
+        if url.path == "/work/bento" or url.path.startswith("/work/bento/"):
+            self.send_response(308)
+            self.send_header("Location", self.path.replace("/work/bento", "/work/smore", 1))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
 
 
 if __name__ == "__main__":
