@@ -22,9 +22,9 @@
 <meta name="twitter:description" content="Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.">
 <meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
 <meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
-<link rel="stylesheet" href="/layout.css?v=e344b7d932"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
-<link rel="stylesheet" href="/home-sections.css?v=4fdd09335b">
-<script defer src="/home-sections.js"></script>
+<link rel="stylesheet" href="/layout.css?v=5768c032e6"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
+<link rel="stylesheet" href="/home-sections.css?v=1de8f2f696">
+<script defer src="/home-sections.js?v=dbc5ff985e"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/","name":"Snack Studio · Interactive production for agencies","description":"Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.","inLanguage":"en","image":"https://snackstud.io/social/snack-studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"},"isPartOf":{"@type":"WebSite","@id":"https://snackstud.io/#website","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -66,74 +66,326 @@
 </div>
   </div>
 </section>
-<section class="work-band home-band" id="featured" aria-label="Featured work"><div class="feature-intro"><div><p class="eyebrow">Featured work</p><h2>Real projects.<br><span>Different worlds.</span></h2></div><div class="feature-summary"><p>From planetary renderers to manga platforms, from embodied apps to research tools, we build things that move people.</p><a class="button pink" href="/work/">View all projects <span aria-hidden="true">→</span></a></div><div class="feature-controls" hidden><button type="button" aria-controls="featured-projects" aria-label="Previous project">←</button><button type="button" aria-controls="featured-projects" aria-label="Next project">→</button></div></div><div class="projects" id="featured-projects"><!-- project cards -->
-<a class="card" data-category="Worlds" href="/work/azimuth/">
-  <img src="/layout/azimuth.webp" alt="" loading="lazy">
-  <span class="caption"><strong>AZIMUTH</strong><small>Planetary renderer</small><span class="feature-action">Explore →</span></span>
-  <span class="feature-detail">An Earth renderer brings terrain, clouds, and time of day into one view.</span>
-</a>
+<section class="work-band home-band" id="featured" aria-labelledby="work-heading">
+  <div class="feature-intro">
+    <div><p class="eyebrow">Featured work</p><h2 id="work-heading">What we’ve built<em>.</em></h2></div>
+    <a class="button pink" href="/work/">View all projects <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="projects" id="featured-projects">
 <a class="card" data-category="Products" href="/work/infinite-suite/">
-  <img src="/layout/infinite-suite.webp" alt="" loading="lazy">
-  <span class="caption"><strong>Infinite Suite</strong><small>Manga platform</small><span class="feature-action">Explore →</span></span>
-  <span class="feature-detail">A manga reader turns each spread and follows its panels in reading order.</span>
+  <span class="cover-art"><img src="/layout/home-sections/featured-infinite.webp" alt="" loading="lazy">
+    <svg class="cover-infinite" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#ff80ab" stroke-width=".55"><path d="M-40 31 110 -3-40 34ZM-30 36 60 15-30 38ZM-50 87 140 47-50 91ZM-30 96 78 70-30 98Z" fill="white"/></svg>
+  </span>
+  <span class="caption"><strong>Infinite Suite</strong><small>Manga platform</small><b aria-hidden="true">↗</b></span>
+  <span class="feature-detail">Follow a manga page from panel to panel, in the order the artist intended.</span>
 </a>
 <a class="card" data-category="Products" href="/work/cando/">
-  <img src="/layout/cando.webp" alt="" loading="lazy">
-  <span class="caption"><strong>CanDo Workout</strong><small>AI fitness companion</small><span class="feature-action">Explore →</span></span>
-  <span class="feature-detail">An equipment photo becomes an inventory you can check and a workout you can follow.</span>
+  <span class="cover-art"><img src="/layout/home-sections/featured-cando.webp" alt="" loading="lazy">
+    <svg class="cover-cando" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#ff80ab" stroke-width=".55"><path d="M9 44V37H16M30 37H37V44M9 54V61H16M30 61H37V54" stroke="white"/><path d="M10 39H36" stroke="#ff408b"/></svg>
+  </span>
+  <span class="caption"><strong>CanDo Workout</strong><small>AI fitness companion</small><b aria-hidden="true">↗</b></span>
+  <span class="feature-detail">Photograph your gym equipment to build a workout around what you have.</span>
 </a>
-<!-- end project cards -->
-<a class="card" href="/journal/the-file-inside-the-archive/"><img src="/journal/the-file-inside-the-archive/cover.webp" alt="" loading="lazy"><span class="caption"><strong>Peel</strong><small>Archive browser for Mac</small><span class="feature-action">Read story →</span></span><span class="feature-detail">Browse the files inside an archive.</span></a></div></section>
-<!-- capabilities -->
-<ul class="home-capabilities" aria-label="Studio capabilities" id="capabilities">
+<a class="card" href="/journal/the-file-inside-the-archive/"><span class="cover-art"><img src="/layout/home-sections/featured-peel.webp" alt="" loading="lazy">
+    <svg class="cover-peel" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#ff80ab" stroke-width=".55"><g transform="translate(61 69)"><circle r="13"/><circle r="9" stroke-dasharray="1 2"/><path d="M-17 0H-11M11 0H17M0-17V-11M0 11V17"/></g></svg>
+  </span><span class="caption"><strong>Peel</strong><small>Archive browser for Mac</small><b aria-hidden="true">↗</b></span><span class="feature-detail">Find a single file inside a ZIP and pull it straight into Finder.</span></a></div></section>
+<section class="capability-band" aria-labelledby="capability-heading">
+<h2 class="eyebrow" id="capability-heading">Studio capabilities</h2>
+<ul class="home-capabilities" id="capabilities">
   <li><img src="/layout/home-sections/capability-cube.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Interactive <br>Experiences</strong><p>Products, platforms, <br>and playful systems.</p></div></li>
   <li><img src="/layout/home-sections/capability-globe.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Real-World <br>Intelligence</strong><p>Spatial, physical, <br>and sensor-driven.</p></div></li>
   <li><img src="/layout/home-sections/capability-atom.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Simulation <br>&amp; Visualization</strong><p>Engines, worlds, <br>and scientific systems.</p></div></li>
   <li><img src="/layout/home-sections/capability-sliders.webp" width="96" height="96" loading="lazy" alt=""><div><strong>AI-Enabled <br>Products</strong><p>Useful, grounded, <br>and human-centered.</p></div></li>
   <li><img src="/layout/home-sections/capability-layers.webp" width="96" height="96" loading="lazy" alt=""><div><strong>End-to-End <br>Delivery</strong><p>From concept to <br>shipped experience.</p></div></li>
 </ul>
-<!-- end capabilities -->
-<section class="process-band home-band" aria-label="Our approach"><div class="band-intro"><p class="eyebrow">Our approach</p><h2>From idea<br>to <em>shipped</em> worlds.</h2><p>You bring the concept and the launch date. We combine design, engineering, and storytelling to take the build through handoff.</p><a class="button pink" href="/approach/">How we work <span aria-hidden="true">→</span></a></div><ol><li><small>01</small><h3>Explore</h3><p>Find the right problem in its bigger context.</p><div><img src="/layout/home-sections/explore.webp" alt="" loading="lazy"></div></li><li><small>02</small><h3>Prototype</h3><p>Test a working interaction in its real environment.</p><div><img src="/layout/home-sections/prototype.webp" alt="" loading="lazy"></div></li><li><small>03</small><h3>Build</h3><p>Connect the parts and test the whole system.</p><div><img src="/layout/home-sections/build.webp" alt="" loading="lazy"></div></li><li><small>04</small><h3>Launch</h3><p>Ship it, document it, and hand it over.</p><div><img src="/layout/home-sections/launch.webp" alt="" loading="lazy"></div></li></ol></section>
+</section>
 <section class="mix-lab" aria-labelledby="home-lab-title">
   <div class="mix-intro">
-    <p class="mix-kicker">02 <span aria-hidden="true">—</span> The Snack Lab</p>
+    <p class="mix-kicker">The Snack Lab</p>
     <h2 id="home-lab-title">Play.<br>Combine.<br><em>Make something.</em></h2>
-    <p>A collection of interactive experiments, tools, and open-source projects. Drag, mix, and see what happens.</p>
+    <p>Pick an image or drag it into the preview. Toggle the color and contrast to see what changes.</p>
     <a class="button pink" href="/lab/">Open the lab <span aria-hidden="true">→</span></a>
   </div>
   <div class="mix-board" role="group" aria-label="Mixing board. Select a tool or drag it onto Live Result.">
-    <img class="mix-diagram" src="/layout/home-sections/mix-board.webp" width="1412" height="682" loading="lazy" alt="Audio, portrait and 3D model tools connected to a live result.">
-    <button type="button" class="mix-source" draggable="true" data-source="audio" aria-label="Use Audio" style="--tool-x:3%;--tool-y:7%;--tool-width:14%;--tool-height:31%"><span>Audio</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="portrait" aria-label="Use Portrait" style="--tool-x:3%;--tool-y:57%;--tool-width:17%;--tool-height:36%"><span>Portrait</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="spectrum" aria-label="Use Spectrum" style="--tool-x:22%;--tool-y:23%;--tool-width:17%;--tool-height:34%"><span>Spectrum</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="model" aria-label="Use 3D model" style="--tool-x:44%;--tool-y:7%;--tool-width:17%;--tool-height:34%"><span>3D model</span></button>
-    <button type="button" class="mix-source" draggable="true" data-source="wireframe" aria-label="Use Wireframe" style="--tool-x:44%;--tool-y:57%;--tool-width:17%;--tool-height:27%"><span>Wireframe</span></button>
-    <output aria-label="Live result"><img src="/layout/home-sections/mix-shoe.webp" alt="Neon shoe preview" loading="lazy"></output>
-    <div class="mix-settings"><label>Edge detection<input type="checkbox" data-effect="edges" checked></label><label>Motion response<input type="checkbox" data-effect="motion" checked></label><label>Color mapping<input type="checkbox" data-effect="color" checked></label></div>
+    <div class="mix-inputs">
+      <button type="button" class="mix-source" draggable="true" data-source="audio" aria-label="Use Waveform" aria-pressed="false">
+        <img src="/layout/home-sections/mix-audio.webp" alt="" draggable="false" loading="lazy"><span>Waveform</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="portrait" aria-label="Use Portrait" aria-pressed="false">
+        <img src="/layout/home-sections/mix-portrait.webp" alt="" draggable="false" loading="lazy"><span>Portrait</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="spectrum" aria-label="Use Spectrum" aria-pressed="false">
+        <img src="/layout/home-sections/mix-spectrum.webp" alt="" draggable="false" loading="lazy"><span>Spectrum</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="model" aria-label="Use 3D model" aria-pressed="false">
+        <img src="/layout/home-sections/mix-model.webp" alt="" draggable="false" loading="lazy"><span>3D model</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="wireframe" aria-label="Use Wireframe" aria-pressed="false">
+        <img src="/layout/home-sections/mix-wireframe.webp" alt="" draggable="false" loading="lazy"><span>Wireframe</span>
+      </button>
+      <button type="button" class="mix-source" draggable="true" data-source="shoe" aria-label="Use Neon" aria-pressed="true">
+        <img src="/layout/home-sections/mix-shoe.webp" alt="" draggable="false" loading="lazy"><span>Neon</span>
+      </button>
+    </div>
+    <svg class="mix-traces" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 75H24L58 150H100 M0 225H24L58 150"/>
+      <path class="mix-signal" pathLength="100" d="M0 225H24L58 150H100"/>
+    </svg>
+    <div class="mix-result">
+      <output aria-label="Live result"><img src="/layout/home-sections/mix-shoe.webp" alt="Neon shoe preview" loading="lazy"></output>
+      <div class="mix-settings"><label>Boost contrast<input type="checkbox" data-effect="contrast" checked></label><label>Motion<input type="checkbox" data-effect="motion" checked></label><label>Color mapping<input type="checkbox" data-effect="color" checked></label></div>
+    </div>
   </div>
 </section>
 <section class="research-band" aria-labelledby="research-title">
-  <div class="band-separator"><a href="/work/">View all projects <span aria-hidden="true">→</span></a></div>
   <div class="research-layout">
-    <div class="research-intro"><p>Research &amp; protocols</p><h2 id="research-title">Ideas that<br>compound<em>.</em></h2><p>Research, standards, and the next generation.</p></div>
-    <article><h3>Computational Interaction</h3><p>A formal approach to human–computer interaction.</p><img src="/layout/home-sections/research-interaction.svg" loading="lazy" alt=""></article>
-    <article><h3>Project Bootstrap</h3><p>From intent to bounded execution.</p><img src="/layout/home-sections/research-bootstrap.svg" loading="lazy" alt=""></article>
-    <article><h3>EQP / IEPE</h3><p>Evidence, qualification, and execution protocols.</p><img src="/layout/home-sections/research-eqp.svg" loading="lazy" alt=""></article>
-    <article><h3>Semantic Surface System</h3><p>Canonical content for adaptive experiences.</p><img src="/layout/home-sections/research-semantic.svg" loading="lazy" alt=""></article>
+    <div class="research-intro"><p class="eyebrow">Research &amp; protocols</p><h2 id="research-title">Ideas that compound<em>.</em></h2></div>
+    <article><h3>Computational Interaction</h3><p>How a gesture becomes a response on screen.</p>
+      <button type="button" disabled aria-label="Replay Computational Interaction animation">
+        <svg viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4" aria-hidden="true">
+          <use class="diagram-orbit" href="/layout/home-sections/research-interaction.svg#orbit"/>
+          <use class="diagram-target" href="/layout/home-sections/research-interaction.svg#target"/>
+          <use class="diagram-pointer" href="/layout/home-sections/research-interaction.svg#pointer"/>
+        </svg>
+      </button>
+    </article>
+    <article><h3>Project Bootstrap</h3><p>Define what a project should do and where it stops.</p>
+      <button type="button" disabled aria-label="Replay Project Bootstrap animation">
+        <svg viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4" aria-hidden="true">
+          <use class="diagram-branches" href="/layout/home-sections/research-bootstrap.svg#branches"/>
+          <use class="diagram-destination" href="/layout/home-sections/research-bootstrap.svg#destination"/>
+          <use class="diagram-check" href="/layout/home-sections/research-bootstrap.svg#check"/>
+          <use class="diagram-junctions" href="/layout/home-sections/research-bootstrap.svg#junctions"/>
+          <path class="branch-pulse" d="M66 79H78V38H202V79H214" pathLength="100"/>
+        </svg>
+      </button>
+    </article>
+    <article><h3>EQP / IEPE</h3><p>Check the evidence before a task goes ahead.</p>
+      <button type="button" disabled aria-label="Replay EQP / IEPE animation">
+        <svg viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4" aria-hidden="true">
+          <use class="diagram-scope" href="/layout/home-sections/research-eqp.svg#scope"/>
+          <use class="diagram-wave" href="/layout/home-sections/research-eqp.svg#wave"/>
+          <use class="diagram-markers" href="/layout/home-sections/research-eqp.svg#markers"/>
+          <path class="scope-sweep" d="M0 20V138"/>
+        </svg>
+      </button>
+    </article>
+    <article><h3>Semantic Surface System</h3><p>Adapt one source of content to different interfaces.</p>
+      <button type="button" disabled aria-label="Replay Semantic Surface System animation">
+        <svg viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4" aria-hidden="true">
+          <use class="diagram-guides" href="/layout/home-sections/research-semantic.svg#guides"/>
+          <use class="diagram-layers" href="/layout/home-sections/research-semantic.svg#layers"/>
+          <use class="diagram-surface" href="/layout/home-sections/research-semantic.svg#surface"/>
+          <use class="diagram-pins" href="/layout/home-sections/research-semantic.svg#pins"/>
+        </svg>
+      </button>
+    </article>
   </div>
 </section>
-<div class="world-backdrop">
-<nav id="snack-universe" class="world-band home-band" aria-label="Explore the Snack universe"><div class="world-intro"><p class="eyebrow">Explore the Snack universe</p><h2>Different worlds.<br>Same philosophy.</h2><div class="world-controls" hidden><button type="button" aria-label="Previous world">←</button><button type="button" aria-label="Next world">→</button></div></div><div class="world-track"><a href="/#home"><img src="/layout/home-sections/universe-cookie.webp" alt="" loading="lazy"><span><strong>Cookie Moon</strong><small>Creative exploration</small></span></a><a href="/work/"><img src="/layout/home-sections/universe-rings.webp" alt="" loading="lazy"><span><strong>Potato Chip Rings</strong><small>Systems and platforms</small></span></a><a href="/work/#product-families"><img src="/layout/home-sections/universe-donut.webp" alt="" loading="lazy"><span><strong>Donut Black Hole</strong><small>Tools and infrastructure</small></span></a><a href="/journal/"><img src="/layout/home-sections/universe-nebula.webp" alt="" loading="lazy"><span><strong>Gummy Nebula</strong><small>Research and ideas</small></span></a><a href="/approach/"><img src="/layout/home-sections/universe-cracker.webp" alt="" loading="lazy"><span><strong>Cracker Monolith</strong><small>Process and methodology</small></span></a></div></nav>
-</div>
-<section class="project-band home-band" aria-label="Featured project" id="featured-project"><div class="orbit-art observatory-scene" aria-hidden="true"><img class="orbital-earth" src="/hero/earth.webp" loading="lazy" alt=""><img class="orbital-satellite" src="/layout/home-sections/observatory.webp" loading="lazy" alt=""></div><div class="band-intro"><p class="eyebrow">Featured project</p><h2>Azimuth</h2><p>A real-time, planet-scale world renderer.</p><p class="feature-detail">Explore terrain, clouds, and the light that moves across Earth.</p><a class="button pink" href="/work/azimuth/">View case study <span aria-hidden="true">→</span></a></div><div class="feature-scenes"><a href="/work/azimuth/#section-1"><img src="/work/azimuth/full.webp" alt="" loading="lazy"><span>Earth at planetary scale</span></a><a href="/work/azimuth/#experience"><img src="/work/azimuth/cloud-light-b.webp" alt="" loading="lazy"><span>Atmosphere and cloud light</span></a><a href="/work/azimuth/#section-2"><img src="/work/azimuth/surface.webp" alt="" loading="lazy"><span>Terrain and surface imagery</span></a><a href="/work/azimuth/#use"><img src="/work/azimuth/lights.webp" alt="" loading="lazy"><span>City lights after dark</span></a></div></section>
-<section class="quote-band home-band" aria-label="Studio at a glance"><div class="orbit-art lunar-scene" aria-hidden="true"><img class="orbital-earth" src="/hero/earth.webp" loading="lazy" alt=""><img class="lunar-ridge" src="/layout/home-sections/universe-ridge.webp" loading="lazy" alt=""><img class="lunar-astronaut" src="/layout/home-sections/lunar-astronaut.webp" loading="lazy" alt=""></div><blockquote><b aria-hidden="true">“</b>We build the kinds of tools and worlds we wish existed.<br>Serious work, with a more delicious universe.</blockquote><dl><div><dt>Lead case studies</dt><dd>3</dd></div><div><dt><a href="/work/#product-families">Studio products →</a></dt><dd>5</dd></div><div><dt>Journal articles</dt><dd>17</dd></div><div><dt>More to explore</dt><dd>∞</dd></div></dl></section>
-<section class="orbit-band home-band" aria-label="Collaborators and studio updates"><div class="collab-strip"><p class="eyebrow">Select clients &amp; collaborators</p><div><img src="/layout/home-sections/collab-0.webp" alt="Adobe" loading="lazy"><img src="/layout/home-sections/collab-1.webp" alt="NVIDIA" loading="lazy"><img src="/layout/home-sections/collab-2.webp" alt="NASA" loading="lazy"><img src="/layout/home-sections/collab-3.webp" alt="Stripe" loading="lazy"><img src="/layout/home-sections/collab-4.webp" alt="Vercel" loading="lazy"><img src="/layout/home-sections/collab-5.webp" alt="ElevenLabs" loading="lazy"><img src="/layout/home-sections/collab-6.webp" alt="Blender" loading="lazy"><img src="/layout/home-sections/collab-7.webp" alt="Affinity" loading="lazy"><a href="/work/#partners">and more →</a></div></div><a class="orbit-journal" href="/journal/"><small>Journal</small><strong>Ideas, experiments,<br>and the road ahead.</strong><span aria-hidden="true">→</span></a><div class="orbit-signup"><small>Stay in orbit</small><strong>Get new projects,<br>research, and releases.</strong><form action="mailto:hi@zachshallbetter.com" method="get"><input type="hidden" name="subject" value="Snack Studio updates request"><label><input type="email" required name="body" aria-label="Your email for studio updates" placeholder="Enter your email"></label><button type="submit" aria-label="Request updates by email">→</button></form><small class="mail-note">Opens an email request.</small></div></section>
-<section class="contact-band"><div><h2>Still hungry?</h2><p>Send the brief, the launch date, and the piece you’d like us to own.</p></div><a class="button pink" href="/contact/#content">Talk about a build <span>↗</span></a><button class="button reel" type="button">Watch reel ▸</button></section></main><footer class="site-footer">
-<a href="/">Snack Studio</a>
-<a href="/work/">Work</a>
-<a href="/journal/">Journal</a>
-<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
-<p class="footer-owner">Snack Studio is run by <a href="https://zachshallbetter.com/">Zach Shallbetter</a>.</p>
+<nav id="snack-universe" class="world-backdrop home-band" aria-labelledby="universe-title">
+  <div class="world-sky" aria-hidden="true">
+    <img src="/layout/universe/sky.webp" alt="" loading="lazy">
+    <img class="sky-work" src="/layout/universe/chips.webp" alt="" loading="lazy">
+    <img class="sky-journal" src="/layout/universe/bloom.webp" alt="" loading="lazy">
+    <img class="sky-lab" src="/layout/universe/kernels.webp" alt="" loading="lazy">
+    <img class="sky-studio" src="/layout/universe/chocolate.webp" alt="" loading="lazy">
+    <img class="sky-approach" src="/layout/universe/crumbs.webp" alt="" loading="lazy">
+  </div>
+  <div class="world-intro">
+    <p class="eyebrow">The Snack Universe</p>
+    <h2 id="universe-title">Where to next<em>?</em></h2>
+  </div>
+  <button class="world-pause" aria-label="Pause world motion" type="button" hidden></button>
+  <div class="world-track">
+    <svg class="flight-path" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 108 Q230 16 500 93 T1000 78" fill="none" stroke="currentColor" stroke-dasharray="2 4"/>
+    </svg>
+    <a href="/work/" data-world="work">
+      <span class="world-art"><img src="/layout/universe/rings.webp" alt="" loading="lazy"></span>
+      <strong>Work <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a href="/journal/" data-world="journal">
+      <span class="world-art"><img src="/layout/universe/nebula.webp" alt="" loading="lazy"></span>
+      <strong>Journal <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a href="/lab/" data-world="lab">
+      <span class="world-art"><img src="/layout/universe/popcorn.webp" alt="" loading="lazy"></span>
+      <strong>Snack Lab <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a href="/studio/" data-world="studio">
+      <span class="world-art"><img src="/layout/universe/donut.webp" alt="" loading="lazy"></span>
+      <strong>Studio <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a href="/approach/" data-world="approach">
+      <span class="world-art"><img src="/layout/universe/cracker.webp" alt="" loading="lazy"></span>
+      <strong>Approach <span aria-hidden="true">↗</span></strong>
+    </a>
+  </div>
+  <div class="lunar-scene" aria-hidden="true">
+    <img class="lunar-ridge" src="/layout/universe/ridge.webp" loading="lazy" alt="">
+    <img class="lunar-astronaut" src="/layout/universe/astronaut.webp" loading="lazy" alt="">
+  </div>
+</nav>
+<section class="process-band home-band" id="how-we-work" aria-labelledby="process-title">
+  <div class="band-intro">
+    <div>
+      <p class="eyebrow">Our approach</p>
+      <h2 id="process-title">How we build<em>.</em></h2>
+    </div>
+    <p>We start with the interaction that matters most. You get to try it before we build everything around it.</p>
+    <a class="button pink" href="/approach/">Our process <span aria-hidden="true">→</span></a>
+  </div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="hull">
+        <stop stop-color="#a494b8"/><stop offset=".18" stop-color="#ffede9"/><stop offset=".38" stop-color="#fff"/>
+        <stop offset=".8" stop-color="#a28ba8"/><stop offset=".94" stop-color="#775572"/><stop offset="1" stop-color="#ffc0d9"/>
+      </linearGradient>
+      <linearGradient id="enamel">
+        <stop stop-color="#bd084b"/><stop offset=".23" stop-color="#ff7595"/><stop offset=".48" stop-color="#fc2869"/>
+        <stop offset=".88" stop-color="#920838"/><stop offset="1" stop-color="#ff5787"/>
+      </linearGradient>
+      <linearGradient id="exhaust" x2="0" y2="1">
+        <stop stop-color="#fffbe2"/><stop offset=".25" stop-color="#ffaf65"/><stop offset=".65" stop-color="#ff2b7d"/><stop offset="1" stop-color="#ff2072" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lens" cx=".32" cy=".22" r=".8">
+        <stop stop-color="#abfaff"/><stop offset=".3" stop-color="#3789be"/><stop offset=".78" stop-color="#0b1537"/><stop offset="1" stop-color="#334068"/>
+      </radialGradient>
+      <linearGradient id="scan">
+        <stop stop-color="#ff78ac" stop-opacity="0"/><stop offset="1" stop-color="#ff447c" stop-opacity=".6"/>
+      </linearGradient>
+      <g id="fairing">
+        <path d="M-17-21Q-14-40 0-54Q14-40 17-21Q0-16-17-21" fill="url(#enamel)"/>
+        <path d="M-11-27Q-9-37-3-44" stroke="#ffcfce" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="cabin">
+        <path d="M-17-21Q0-16 17-21Q23 4 13 25Q0 29-13 25Q-23 4-17-21" fill="url(#hull)"/>
+        <circle cy="-3" r="12" fill="#412643" stroke="#fff0e7"/>
+        <circle cy="-3" r="9" fill="url(#lens)" stroke="#b399ae"/>
+        <path d="M-6-5Q-5-9 0-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-16 16Q0 20 16 16L14 22Q0 26-14 22Z" fill="url(#enamel)"/>
+      </g>
+      <g id="engine">
+        <path d="M-12 25H12L14 36Q0 39-14 36Z" fill="#513b57" stroke="#c391aa"/>
+        <path d="M-12 29Q0 32 12 29M-13 33Q0 36 13 33" fill="none" stroke="#e2c3bf"/>
+        <path d="M-18 4Q-36 17-31 43Q-26 28-11 26ZM18 4Q36 17 31 43Q26 28 11 26Z" fill="url(#enamel)"/>
+        <path d="M0 10Q-7 23 0 43Q7 23 0 10" fill="url(#enamel)"/>
+      </g>
+    </defs>
+  </svg>
+  <ol>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 90)">
+          <g fill="none" stroke="#ff89b4" stroke-opacity=".45">
+            <circle r="70" stroke-dasharray="1 4" stroke-width="4"/><circle r="63"/><circle r="42"/><circle r="21"/>
+            <path d="M-78 0H78M0-78V78M-46-46L46 46M-46 46L46-46" stroke-dasharray="2 4"/>
+          </g>
+          <g class="scanner">
+            <path d="M0 0L-61-16A63 63 0 0 1 0-63Z" fill="url(#scan)"/>
+            <path d="M0 0V-63" stroke="#ffafcf" stroke-width="2"/>
+          </g>
+          <g fill="#ff5596"><circle r="4"/><circle cx="-31" cy="30" r="3"/><circle cx="-23" cy="-13" r="2"/></g>
+          <g transform="translate(33 -32)" stroke="#ffb3c9">
+            <circle class="echo" r="15" fill="none"/><circle r="6" fill="#ff346c"/>
+          </g>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Explore"><small>01</small> Explore</button></h3>
+      <p>Pick the one thing a visitor should be able to do.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 93) rotate(29)" fill="none" stroke="#a8e5ff">
+          <path stroke-opacity=".5" stroke-dasharray="3 4" d="M0-90V85M-70-66H65M-70 54H65M-47-79V73M47-79V73M-66-24H65M-66 31H65"/>
+          <g class="draft" stroke-width="1.5">
+            <path pathLength="1" d="M0-66Q-40-24-16 31L-18 45H18L16 31Q40-24 0-66ZM-21-25Q0-19 21-25M-16 31Q0 36 16 31M-23 6Q-43 23-39 54Q-34 36-16 31M23 6Q43 23 39 54Q34 36 16 31"/>
+            <circle pathLength="1" cy="-4" r="14"/><circle pathLength="1" cy="-4" r="10"/>
+            <path pathLength="1" d="M-20 20Q0 25 20 20M-18 26Q0 31 18 26M0 13Q-8 30 0 54Q8 30 0 13" stroke="#ff74ac"/>
+          </g>
+          <path d="M-57-66V54M-60-62L-57-66L-54-62M-60 50L-57 54L-54 50" stroke="#ff74ac"/>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Prototype"><small>02</small> Prototype</button></h3>
+      <p>Try it on the device your audience will use.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 95) rotate(22)">
+          <path d="M-26-69V68M26-69V68M0-81V74" stroke="#ff8eb5" stroke-dasharray="2 4" opacity=".55"/>
+          <path d="M-40-44H-50V44H-40M40-44H50V44H40" stroke="#ff8eb5" opacity=".55" fill="none"/>
+          <use class="nose" href="#fairing" y="-20"/>
+          <use href="#cabin"/>
+          <use class="motor" href="#engine" y="20"/>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Build"><small>03</small> Build</button></h3>
+      <p>Connect the design, motion and code. Test them together.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(148 72) rotate(41)">
+          <path class="streaks" d="M-53-34V-5M-44 15V72M-29 73V90M49-20V33M36 53V95M62 45V53" stroke="#ff93bd" opacity=".6"/>
+          <g class="liftoff">
+            <g class="flame">
+              <path d="M-13 36Q-15 51 0 138Q15 51 13 36Z" fill="url(#exhaust)"/>
+              <path d="M-7 36L0 84L7 36" fill="#fff8d9"/>
+            </g>
+            <use href="#fairing"/><use href="#cabin"/><use href="#engine"/>
+          </g>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Launch"><small>04</small> Launch</button></h3>
+      <p>Go live and show your team how to run it.</p>
+    </li>
+  </ol>
+</section>
+<section class="collab-strip home-band" id="collaborators" aria-labelledby="clients-title">
+  <div class="collab-heading">
+    <h2 class="eyebrow" id="clients-title">Clients &amp; collaborators</h2>
+    <a href="/work/#partners">See more →</a>
+  </div>
+  <div class="collab-logos">
+    <img src="/layout/home-sections/collab-0.webp" alt="Adobe">
+    <img src="/layout/home-sections/collab-1.webp" alt="NVIDIA">
+    <img src="/layout/home-sections/collab-2.webp" alt="NASA">
+    <img src="/layout/home-sections/collab-3.webp" alt="Stripe">
+    <img src="/layout/home-sections/collab-4.webp" alt="Vercel">
+    <img src="/layout/home-sections/collab-5.webp" alt="ElevenLabs">
+    <img src="/layout/home-sections/collab-6.webp" alt="Blender">
+    <img src="/layout/home-sections/collab-7.webp" alt="Affinity">
+  </div>
+</section>
+<section class="diner home-band" id="lunar-diner" aria-labelledby="diner-title">
+  <img class="diner-art" src="/layout/home-sections/lunar-diner.webp" alt="A chrome flying saucer diner on the moon, lit by a neon pink burger." loading="lazy">
+  <div class="diner-copy">
+    <p class="eyebrow">The Lunar Diner</p>
+    <h2 id="diner-title">Still hungry<em>?</em></h2>
+    <p>Grab a booth. Tell us what you’re making and when it needs to launch.</p>
+    <div class="contact-actions">
+      <a class="button pink" href="/contact/#content">Talk about a build <span aria-hidden="true">↗</span></a>
+      <button class="button reel" type="button">Watch reel</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a href="#home" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="/work/">Work</a>
+    <a href="/journal/">Journal</a>
+    <a href="/contact/">Contact ↗</a>
+    <a href="#home">Back to top ↑</a>
+  </nav>
+  <form class="orbit-signup" action="mailto:hi@zachshallbetter.com" method="get">
+    <input type="hidden" name="subject" value="Snack Studio updates request">
+    <label for="updates-email">Get studio updates</label>
+    <input id="updates-email" type="email" required name="body" autocomplete="email" placeholder="Your email" aria-describedby="updates-note">
+    <button type="submit" aria-label="Request updates by email">→</button>
+    <small id="updates-note">Opens a draft in your email app.</small>
+  </form>
 </footer>
 <dialog><button class="close" aria-label="Close dialog">×</button><div class="dialog-body"></div></dialog>
 </body></html>

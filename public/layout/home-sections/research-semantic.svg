@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 128">
-  <path d="m110 57 77 30-77 31-77-31z" fill="#951443"/>
-  <path d="m110 35 77 30-77 31-77-31z" fill="#dd2066" stroke="#f8659c"/>
-  <path d="m110 13 77 30-77 31-77-31z" fill="#ff488d" stroke="#ff99c0"/>
-  <path d="m110 30 31 13-31 13-31-13z" fill="#ff97bf"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 158" fill="none" stroke="#a7dbea" stroke-width="1.4">
+  <defs>
+    <g id="plane" stroke="currentColor">
+      <path d="M140 5 238 44 140 83 42 44Z" fill="#10212b"/>
+      <path d="M140 5 238 44 140 83 42 44Z" fill="currentColor" fill-opacity=".18"/>
+      <path d="M91 25 189 64M91 64 189 25M42 44H238" stroke-dasharray="3 4" opacity=".7"/>
+    </g>
+  </defs>
+  <g id="guides">
+    <path d="M42 44V114M238 44V114M140 5V153M19 79H261" stroke-dasharray="4 4"/>
+  </g>
+  <g id="layers">
+    <g color="#a7dbea"><use href="#plane" y="70"/><use href="#plane" y="35"/></g>
+  </g>
+  <g id="surface">
+    <use href="#plane" color="#ff6099"/>
+    <path d="M140 24 189 44 140 64 91 44Z" fill="#ff317b" stroke="#ffb0c9"/>
+  </g>
+  <g id="pins">
+    <path d="M140 83V153" stroke-dasharray="3 4"/>
+    <g fill="#ff317b"><circle cx="140" cy="83" r="4"/><circle cx="140" cy="118" r="4"/><circle cx="140" cy="153" r="4"/></g>
+  </g>
 </svg>
