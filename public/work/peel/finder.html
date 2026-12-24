@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Peel — One file out of a ZIP</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    @font-face {
+      font-family: Archivo;
+      src: url(/layout/archivo-black-latin.woff2);
+      size-adjust: 93%;
+    }
+    @font-face {
+      font-family: Bricolage;
+      src: url(/layout/bricolage-latin.woff2);
+      font-weight: 200 800;
+    }
+    @scope (.peel-stage) {
+      :scope {
+        --ink: #f7ead9;
+        --muted: #b9a28a;
+        --line: #3a2a1d;
+        --accent: #f26622;
+        --window: #2a2019;
+        --window-bar: #33271e;
+        --row-alt: #2e231b;
+        --select: #c2410c;
+        --shadow: 0 20px 34px #0007;
+        --system: system-ui, sans-serif;
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .scene {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 560 / 360;
+      }
+      .canvas {
+        box-sizing: border-box;
+      }
+      .canvas img {
+        display: block;
+        max-height: none;
+        object-fit: contain;
+        background: none;
+        border-radius: 0;
+      }
+      .canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 560px;
+        height: 360px;
+        transform-origin: 0 0;
+        font: 13px/1.3 var(--system);
+        color: var(--ink);
+      }
+      .win {
+        position: absolute;
+        inset: 0;
+        background: var(--window);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .wbar {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        background: var(--window-bar);
+        border-bottom: 1px solid var(--line);
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+      .dots i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .dots i:nth-child(2) {
+        background: #febc2e;
+      }
+      .dots i:nth-child(3) {
+        background: #28c840;
+      }
+      .wtitle {
+        position: relative;
+        margin-left: 10px;
+        font-weight: 700;
+        height: 18px;
+        flex: 1;
+      }
+      .wtitle span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition:
+          transform 0.45s var(--spring),
+          opacity 0.3s;
+      }
+      .wtitle img {
+        width: 16px;
+        height: 16px;
+      }
+      .wtitle .tb {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      .scene.opened .wtitle .ta {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      .scene.opened .wtitle .tb {
+        opacity: 1;
+        transform: none;
+      }
+
+      .item {
+        position: absolute;
+        width: 104px;
+        text-align: center;
+        transition:
+          opacity 0.3s,
+          transform 0.4s var(--spring);
+      }
+      /* Icon positions on the scenes' grid view: four columns, two rows. */
+      .item.c1 {
+        left: 28px;
+      }
+      .item.c2 {
+        left: 152px;
+      }
+      .item.c3 {
+        left: 276px;
+      }
+      .item.c4 {
+        left: 400px;
+      }
+      .item.r1 {
+        top: 30px;
+      }
+      .item.r2 {
+        top: 150px;
+      }
+      .item .ic {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 6px;
+        position: relative;
+      }
+      .item .ic img {
+        width: 64px;
+        height: 64px;
+      }
+      .item .lb {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 12px;
+        line-height: 1.35;
+        max-width: 104px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .item.sel .ic {
+        background: rgba(127, 127, 127, 0.14);
+        border-radius: 8px;
+      }
+      .item.sel .lb {
+        background: var(--select);
+        color: #fff;
+      }
+      .item.pop .ic {
+        animation: peelpop 0.55s var(--smooth) forwards;
+      }
+      @keyframes peelpop {
+        0% {
+          transform: scale(1);
+        }
+        30% {
+          transform: scale(1.25, 0.85) rotate(-6deg);
+        }
+        55% {
+          transform: scale(0.9, 1.15) rotate(4deg);
+        }
+        100% {
+          transform: scale(3) rotate(0);
+          opacity: 0;
+        }
+      }
+      .item.new {
+        animation: newpop 0.7s var(--spring) both;
+      }
+      @keyframes newpop {
+        from {
+          transform: scale(0) rotate(-25deg);
+          opacity: 0;
+        }
+      }
+      .item.hidden {
+        opacity: 0;
+        transform: scale(0.4);
+      }
+
+      /* generic file icons */
+      .fi {
+        position: absolute;
+        inset: 6px 10px;
+        border-radius: 4px 12px 4px 4px;
+        background: #fff;
+        border: 1px solid #ddd2c4;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      }
+      .fi::after {
+        content: attr(data-t);
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        text-align: center;
+        font: 800 10px var(--system);
+        color: #fff;
+      }
+      .fi.pdf {
+        background: linear-gradient(#ff6b5a, #e23b2e);
+        border: 0;
+      }
+      .fi.img {
+        background: linear-gradient(160deg, #ffd27a, #ff8a3d 55%, #2f7a3a 56%, #4aa257);
+        border: 0;
+      }
+      .fi.jpg {
+        background: linear-gradient(#5bc0ff, #2b7fe0);
+        border: 0;
+      }
+      .fi.txt {
+        background: repeating-linear-gradient(#fff 0 6px, #e9e1d6 6px 7px);
+      }
+      .fi.txt::after {
+        color: #8a7a68;
+      }
+      .fol {
+        position: absolute;
+        left: 4px;
+        right: 4px;
+        top: 14px;
+        bottom: 6px;
+        border-radius: 6px;
+        background: linear-gradient(#8fd0ff, #3d9bf0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      }
+      .fol::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -7px;
+        width: 24px;
+        height: 10px;
+        border-radius: 5px 5px 0 0;
+        background: #8fd0ff;
+      }
+
+      /* list view inside the opened archive */
+      .list {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 38px;
+        bottom: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .scene.opened .list {
+        opacity: 1;
+      }
+      .list .hd,
+      .list .rw {
+        display: grid;
+        grid-template-columns: 1fr 76px 100px;
+        gap: 10px;
+        padding: 7px 18px;
+        align-items: center;
+      }
+      .list .hd {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+      .list .rw:nth-child(even) {
+        background: var(--row-alt);
+      }
+      .list .rw span:first-child {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .list .rw span:not(:first-child) {
+        color: var(--muted);
+      }
+      .list .rw {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      .scene.opened .list .rw {
+        animation: rowin 0.55s var(--spring) forwards;
+      }
+      .scene.opened .list .rw:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .scene.opened .list .rw:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      .scene.opened .list .rw:nth-child(4) {
+        animation-delay: 0.19s;
+      }
+      .scene.opened .list .rw:nth-child(5) {
+        animation-delay: 0.26s;
+      }
+      .scene.opened .list .rw:nth-child(6) {
+        animation-delay: 0.33s;
+      }
+      .scene.opened .list .rw:nth-child(7) {
+        animation-delay: 0.4s;
+      }
+      .scene.opened .list .rw:nth-child(8) {
+        animation-delay: 0.47s;
+      }
+      @keyframes rowin {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .mi {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        flex: none;
+      }
+      .mi.f {
+        background: linear-gradient(#8fd0ff, #3d9bf0);
+        height: 13px;
+      }
+      .mi.i {
+        background: linear-gradient(135deg, #ffd27a, #ff8a3d 55%, #2f7a3a 56%);
+      }
+      .mi.p {
+        background: linear-gradient(#ff6b5a, #e23b2e);
+      }
+      .mi.t {
+        background: #fff;
+        border: 1px solid #d9cfc2;
+      }
+      .grid-view {
+        position: absolute;
+        inset: 38px 0 0;
+        transition: opacity 0.35s;
+      }
+      .scene.opened .grid-view {
+        opacity: 0;
+      }
+
+      /* cursor, clicks and sparkles */
+      .cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 22px;
+        height: 30px;
+        z-index: 20;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+      }
+      .cursor svg {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.12s;
+        transform-origin: 2px 2px;
+      }
+      .cursor.press svg {
+        animation: press 0.25s;
+      }
+      @keyframes press {
+        40% {
+          transform: scale(0.8);
+        }
+      }
+      .ripple {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        margin: -18px 0 0 -18px;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        z-index: 19;
+        pointer-events: none;
+        animation: ripple 0.55s var(--smooth) forwards;
+      }
+      .ripple.alt {
+        border-color: #3d9bf0;
+      }
+      @keyframes ripple {
+        from {
+          transform: scale(0.2);
+          opacity: 1;
+        }
+        to {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      .spark {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        margin: -4px 0 0 -4px;
+        border-radius: 50%;
+        z-index: 18;
+        pointer-events: none;
+        animation: spark 0.7s var(--smooth) forwards;
+      }
+      @keyframes spark {
+        from {
+          transform: translate(0, 0) scale(1.2);
+          opacity: 1;
+        }
+        to {
+          transform: translate(var(--dx), var(--dy)) scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* keycap */
+      .key {
+        position: absolute;
+        right: 26px;
+        bottom: 26px;
+        width: 118px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--window);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 6px 0 var(--line),
+          0 10px 20px rgba(0, 0, 0, 0.15);
+        display: grid;
+        place-items: center;
+        font: 600 13px var(--system);
+        color: var(--muted);
+        z-index: 15;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+      .key.down {
+        transform: translateY(5px);
+        box-shadow:
+          0 1px 0 var(--line),
+          0 4px 10px rgba(0, 0, 0, 0.15);
+        color: var(--accent);
+      }
+
+      /* Quick Look panel */
+      .ql {
+        position: absolute;
+        left: 150px;
+        top: 54px;
+        width: 300px;
+        background: var(--window);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        z-index: 10;
+        transform-origin: -70px 46px;
+        transform: scale(0.15);
+        opacity: 0;
+        transition:
+          transform 0.5s var(--spring),
+          opacity 0.25s;
+      }
+      .scene.ql-open .ql {
+        transform: none;
+        opacity: 1;
+      }
+      .ql-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ql-heading img {
+        width: 34px;
+        height: 34px;
+      }
+      .ql-heading b {
+        display: block;
+        font-size: 13.5px;
+      }
+      .ql-heading small {
+        color: var(--muted);
+      }
+      .ql ul {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+      }
+      .ql li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 14px;
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      .ql li span:last-child {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .ql li.in {
+        padding-left: 30px;
+      }
+      .scene.ql-open .ql li {
+        animation: rowin 0.45s var(--spring) forwards;
+      }
+      .scene.ql-open .ql li:nth-child(2) {
+        animation-delay: 0.07s;
+      }
+      .scene.ql-open .ql li:nth-child(3) {
+        animation-delay: 0.14s;
+      }
+      .scene.ql-open .ql li:nth-child(4) {
+        animation-delay: 0.21s;
+      }
+      .scene.ql-open .ql li:nth-child(5) {
+        animation-delay: 0.28s;
+      }
+      .scene.ql-open .ql li:nth-child(6) {
+        animation-delay: 0.35s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .canvas *,
+        .canvas *::after {
+          transition: none !important;
+          animation-duration: 0s !important;
+          animation-delay: 0s !important;
+        }
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #fffaf4;
+      background: transparent;
+      font:
+        500 18px Bricolage,
+        sans-serif;
+    }
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 9vw 5.7vw;
+      overflow: hidden;
+    }
+
+    section {
+      max-width: 1560px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 36% 58%;
+      gap: 6%;
+      align-items: center;
+    }
+    h1 {
+      margin: 21px 0 32px;
+      font:
+        clamp(60px, 5.45vw, 100px)/0.99 Archivo,
+        sans-serif;
+      letter-spacing: -0.065em;
+    }
+    em {
+      font-style: normal;
+      color: #ff336c;
+    }
+    .k {
+      font: 800 13px Bricolage;
+      letter-spacing: 0.2em;
+      color: #ffb477;
+      text-transform: uppercase;
+    }
+    button {
+      cursor: pointer;
+      color: inherit;
+      border: 0;
+      background: transparent;
+      font: inherit;
+    }
+    nav {
+      border-bottom: 1px solid #bbd4f446;
+    }
+    nav button {
+      display: grid;
+      grid-template-columns: 46px 1fr 22px;
+      gap: 0;
+      text-align: left;
+      align-items: center;
+      width: 100%;
+      border-top: 1px solid #bbd4f446;
+      padding: 19px 0;
+      color: #c2cfdd;
+      font-weight: 650;
+      font-size: clamp(18px, 1.5vw, 27px);
+    }
+    nav button:hover,
+    nav [aria-pressed="true"] {
+      color: #fff;
+    }
+    nav b {
+      font:
+        600 14px ui-monospace,
+        monospace;
+      color: #ffb577;
+    }
+    nav button:after {
+      grid-area: 1/3;
+      content: "+";
+      text-align: center;
+      color: #aabed1;
+    }
+    nav [aria-pressed="true"]:after {
+      content: "−";
+      color: #ffb577;
+    }
+    nav p {
+      grid-column: 2/4;
+      font: 500 clamp(16px, 1.24vw, 22px)/1.45 Bricolage;
+      margin: 11px 0 3px;
+      color: #cdddec;
+    }
+    nav button[aria-pressed="false"] p {
+      display: none;
+    }
+    figure {
+      margin: 0;
+    }
+    .peel-stage,
+    .mac {
+      --window: #212329;
+      --window-bar: #303239;
+      --line: #45484e;
+      --row-alt: #292c32;
+      --select: #1869ce;
+      --ink: #f6f6fa;
+      --muted: #c3c6ce;
+    }
+    article {
+      position: relative;
+    }
+    .peel-replay {
+      position: absolute;
+      top: calc(100% + 18px);
+      right: 0;
+      font-size: 15px;
+      color: #d5e4fa;
+      padding: 10px;
+    }
+    .mac {
+      container-type: inline-size;
+      position: relative;
+      aspect-ratio: 560/360;
+      font: 500 16px system-ui;
+    }
+    .window {
+      position: absolute;
+      width: 92%;
+      top: 3%;
+      left: 0;
+      color: #f4f5f9;
+      background: linear-gradient(160deg, #26272c, #181a20);
+      border-radius: 2cqw;
+      box-shadow:
+        0 3cqw 7cqw #0009,
+        0 0 0 1px #ffffff42;
+      overflow: hidden;
+      font: 400 2.32cqw system-ui;
+    }
+    .bar,
+    .line,
+    .path {
+      display: flex;
+      align-items: center;
+      gap: 1.4cqw;
+    }
+    .bar {
+      background: linear-gradient(#3d3e43, #303136);
+      padding: 2.6cqw 2.8cqw;
+      border-bottom: 1px solid #111318;
+      font-weight: 650;
+    }
+    .dot {
+      background: #ff5d56;
+      border-radius: 50%;
+      height: 1.72cqw;
+      width: 1.72cqw;
+      box-shadow:
+        2.95cqw 0 #ffbe38,
+        5.9cqw 0 #2bca43;
+      margin-right: 9cqw;
+    }
+    .chev {
+      font: 3.9cqw/1 system-ui;
+      margin-right: 1.3cqw;
+      color: #ddd;
+    }
+    .chev span {
+      color: #777;
+    }
+    .bar svg {
+      width: 3cqw;
+      height: 3cqw;
+      fill: none;
+      stroke: #ccc;
+      stroke-width: 1.5;
+    }
+    .line {
+      margin: 0 1.1cqw;
+      padding: 0 2.2cqw;
+      height: 5.15cqw;
+      border-radius: 0.8cqw;
+    }
+    .line:nth-child(odd) {
+      background: #ffffff0b;
+    }
+    .line small {
+      margin-left: auto;
+      font-size: 2.07cqw;
+    }
+    .line.head {
+      color: #bcbec7;
+      font-size: 2cqw;
+    }
+    .line.head,
+    .path {
+      background: #ffffff03;
+    }
+    .line.pick {
+      background: #1668d5;
+    }
+    .path {
+      font-size: 1.92cqw;
+      color: #ced1db;
+      padding: 1.65cqw 3.1cqw;
+      border-top: 1px solid #ffffff1f;
+    }
+    .doc {
+      display: inline-block;
+      width: 2.2cqw;
+      height: 2.8cqw;
+      clip-path: polygon(0 0, 65% 0, 100% 26%, 100% 100%, 0 100%);
+      background: repeating-linear-gradient(#fff 0 0.38cqw, #ccc 0.38cqw 0.48cqw);
+      flex: none;
+    }
+    .folder {
+      display: block;
+      background: linear-gradient(#86d7ff, #2497e5);
+      border-radius: 8%;
+      width: 11cqw;
+      height: 8cqw;
+      box-shadow:
+        inset 0 1px #cdecff,
+        0 0.4cqw 1.4cqw #0004;
+      position: relative;
+      margin: auto auto 1cqw;
+    }
+    .folder:before {
+      content: "";
+      position: absolute;
+      top: -13%;
+      left: 0;
+      background: #57baf5;
+      width: 45%;
+      height: 14%;
+      border-radius: 0.5cqw 0.9cqw 0 0;
+    }
+    .drop {
+      position: absolute;
+      right: 0;
+      bottom: 1%;
+      font: 600 2.2cqw system-ui;
+      text-shadow: 0 2px 4px black;
+      padding: 1.5cqw 2cqw;
+      border-radius: 1cqw;
+    }
+    .drag {
+      position: absolute;
+      left: 56%;
+      top: 76%;
+      display: flex;
+      align-items: center;
+      gap: 1cqw;
+      transform: translate(-20%, -10%);
+      padding: 1cqw;
+      font: 500 2.12cqw system-ui;
+      white-space: nowrap;
+    }
+    .drag strong {
+      background: #155fbfde;
+      border-radius: 0.6cqw;
+      font-weight: 500;
+      padding: 0.4cqw 0.8cqw;
+    }
+    .drag svg {
+      width: 5cqw;
+      position: absolute;
+      top: -2.2cqw;
+      left: -3.4cqw;
+      filter: drop-shadow(0 2px 1px #0008);
+    }
+    .done .drag {
+      display: none;
+    }
+    .done .drop {
+      background: #011733b5;
+    }
+    .drop:hover {
+      background: #ffffff20;
+    }
+    @keyframes copyfile {
+      from {
+        left: 56%;
+        top: 76%;
+      }
+      to {
+        left: 88%;
+        top: 83%;
+        opacity: 0;
+      }
+    }
+    @media (max-width: 840px) {
+      section {
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+      }
+      section > div {
+        width: 100%;
+      }
+      main {
+        padding: 68px 6% 100px;
+      }
+      h1 {
+        font-size: clamp(46px, 11vw, 80px);
+        margin: 16px 0 26px;
+      }
+      nav button {
+        padding: 15px 0;
+        grid-template-columns: 36px 1fr 22px;
+      }
+      nav p {
+        font-size: 16px;
+      }
+      .mac {
+        aspect-ratio: 1.25;
+      }
+      .window {
+        font-size: clamp(11px, 2.5cqw, 16px);
+        width: 100%;
+      }
+      .line {
+        height: 6.1cqw;
+      }
+      .line small,
+      .line.head,
+      .path,
+      .drag {
+        font-size: clamp(10px, 2.25cqw, 15px);
+      }
+      .drag {
+        left: 31%;
+        top: 77%;
+      }
+      .drop {
+        bottom: -1%;
+      }
+      .k {
+        font-size: 11px;
+      }
+      .drop {
+        font-size: clamp(12px, 2.2cqw, 16px);
+      }
+      .peel-replay {
+        top: 100%;
+      }
+    }
+    .peel-stage {
+      --window: #111e2b;
+      --window-bar: #1a2634;
+      --row-alt: #192431;
+      --ink: #f5f8ff;
+      --muted: #bac9d6;
+      --line: #304359;
+      --select: #075acd;
+    }
+    nav button[aria-pressed="true"] {
+      box-shadow: inset 0 -2px #ffab56;
+    }
+    .drag strong {
+      display: none;
+    }
+    .drag .doc {
+      display: block;
+      width: 6cqw;
+      height: 8cqw;
+      clip-path: polygon(0 0, 70% 0, 100% 24%, 100% 100%, 0 100%);
+      background: linear-gradient(45deg, #ff8200, #ffc441);
+      border: 2px solid #ffe0a2;
+      transform: rotate(10deg);
+    }
+    .drag {
+      filter: drop-shadow(0 0 1.4cqw #ff9217);
+    }
+    .drag svg {
+      left: 5cqw;
+      top: 6cqw;
+      z-index: 2;
+    }
+    body {
+      background: transparent;
+    }
+    main {
+      padding-block: 12vw;
+      min-height: 0;
+    }
+    main:before {
+      mask-image: linear-gradient(transparent, #000 25%, #000 72%, transparent);
+    }
+    @media (max-width: 840px) {
+      main {
+        padding-block: 70px 96px;
+      }
+    }
+  </style>
+  <main>
+    <section>
+      <div>
+        <div class="k">02 &nbsp; / &nbsp; The craft</div>
+        <h1>
+          One file
+          <br />
+          out of a ZIP<em>.</em>
+        </h1>
+        <nav aria-label="Finder demonstrations">
+          <button>
+            <b>01</b>
+            Preview with Space
+            <p>Press Space to see the contents of Launch kit.zip before opening it.</p>
+          </button>
+          <button>
+            <b>02</b>
+            Browse in Finder
+            <p>In Browse mode, double-click the ZIP and move through its folders in Finder.</p>
+          </button>
+          <button aria-pressed="true">
+            <b>03</b>
+            Copy just the notes
+            <p>Drag Launch notes.txt to Desktop. Credits.txt and the artwork stay in the ZIP.</p>
+          </button>
+        </nav>
+      </div>
+      <div>
+        <article id="quick-look">
+          <figure class="peel-stage" aria-hidden="true">
+            <div class="scene" data-scene="look">
+              <div class="canvas">
+                <div class="win">
+                  <div class="wbar">
+                    <span class="dots">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </span>
+                    <span class="wtitle"><span class="ta">Downloads</span></span>
+                  </div>
+                  <div class="grid-view">
+                    <div class="item c1 r1 sel">
+                      <div class="ic"><img src="finder-assets/zip.png" alt="" /></div>
+                      <span class="lb">Launch kit.zip</span>
+                    </div>
+                    <div class="item c1 r2">
+                      <div class="ic"><img src="finder-assets/zip.png" alt="" /></div>
+                      <span class="lb">Artwork.zip</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ql">
+                  <div class="ql-heading">
+                    <img src="finder-assets/zip.png" alt="" />
+                    <div>
+                      <b>Launch kit.zip</b>
+                      <small>ZIP archive</small>
+                    </div>
+                  </div>
+                  <ul>
+                    <li>
+                      <span>Floor plan.pdf</span>
+                      <span>88 KB</span>
+                    </li>
+                    <li>
+                      <span>Cover.jpg</span>
+                      <span>2.4 MB</span>
+                    </li>
+                    <li>
+                      <span>Hero shot.jpg</span>
+                      <span>2.8 MB</span>
+                    </li>
+                    <li>
+                      <span>Print</span>
+                      <span>Folder</span>
+                    </li>
+                    <li class="in">
+                      <span>Credits.txt</span>
+                      <span>14 bytes</span>
+                    </li>
+                    <li class="in">
+                      <span>Launch notes.txt</span>
+                      <span>25 bytes</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="key">space</div>
+              </div>
+            </div>
+          </figure>
+          <button class="peel-replay">↻ Replay Quick Look</button>
+        </article>
+        <article id="browse">
+          <figure class="peel-stage" aria-hidden="true">
+            <div class="scene" data-scene="open">
+              <div class="canvas">
+                <div class="win">
+                  <div class="wbar">
+                    <span class="dots">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </span>
+                    <span class="wtitle">
+                      <span class="ta">Downloads</span>
+                      <span class="tb">
+                        <svg viewBox="0 0 16 13" width="16" height="13" aria-hidden="true" style="flex: none">
+                          <path
+                            d="M1.5 2.5A1.5 1.5 0 0 1 3 1h3l1.3 1.3H13A1.5 1.5 0 0 1 14.5 3.8v6.7A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z"
+                            fill="#54b2f6"
+                          />
+                          <path
+                            d="M1.5 4.5h13v6A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z"
+                            fill="#3b9ae8"
+                          />
+                        </svg>
+                        Launch kit
+                      </span>
+                    </span>
+                  </div>
+                  <div class="grid-view">
+                    <div class="item c1 r1" data-i="zip">
+                      <div class="ic"><img src="finder-assets/zip.png" alt="" /></div>
+                      <span class="lb">Launch kit.zip</span>
+                    </div>
+                    <div class="item c2 r1">
+                      <div class="ic"><i class="fi pdf" data-t="PDF"></i></div>
+                      <span class="lb">Floor plan.pdf</span>
+                    </div>
+                    <div class="item c3 r1">
+                      <div class="ic"><i class="fi img"></i></div>
+                      <span class="lb">IMG_2041.heic</span>
+                    </div>
+                    <div class="item c4 r1">
+                      <div class="ic"><i class="fi txt" data-t="TXT"></i></div>
+                      <span class="lb">notes.txt</span>
+                    </div>
+                    <div class="item c1 r2">
+                      <div class="ic"><div class="fol"></div></div>
+                      <span class="lb">Receipts</span>
+                    </div>
+                  </div>
+                  <div class="list">
+                    <div class="hd">
+                      <span>Name</span>
+                      <span>Size</span>
+                      <span>Kind</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi f"></i>
+                        Print
+                      </span>
+                      <span>--</span>
+                      <span>Folder</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi f"></i>
+                        Artwork
+                      </span>
+                      <span>--</span>
+                      <span>Folder</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi i"></i>
+                        Orbit.heic
+                      </span>
+                      <span>3.1 MB</span>
+                      <span>HEIC image</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi i"></i>
+                        Cover.jpg
+                      </span>
+                      <span>2.4 MB</span>
+                      <span>JPEG image</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi i"></i>
+                        Hero shot.jpg
+                      </span>
+                      <span>2.8 MB</span>
+                      <span>JPEG image</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi p"></i>
+                        Floor plan.pdf
+                      </span>
+                      <span>88 KB</span>
+                      <span>PDF</span>
+                    </div>
+                    <div class="rw">
+                      <span>
+                        <i class="mi t"></i>
+                        Read me.txt
+                      </span>
+                      <span>4 KB</span>
+                      <span>Plain text</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="cursor">
+                  <svg viewBox="0 0 22 30">
+                    <path
+                      d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z"
+                      fill="#111"
+                      stroke="#fff"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <button class="peel-replay">↻ Replay Browse</button>
+        </article>
+        <article id="copy">
+          <div class="mac">
+            <div class="window">
+              <div class="bar">
+                <i class="dot"></i>
+                <div class="chev">
+                  ‹ &nbsp;
+                  <span>›</span>
+                </div>
+                Print
+                <svg style="margin-left: auto" viewBox="0 0 20 20">
+                  <path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11" /></svg
+                ><svg viewBox="0 0 20 20">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M12 12l6 6" />
+                </svg>
+              </div>
+              <div class="line head">
+                Name
+                <small>Size</small>
+              </div>
+              <div class="line">
+                <i class="doc"></i>
+                Credits.txt
+                <small>14 bytes</small>
+              </div>
+              <div class="line pick" draggable="true">
+                <i class="doc"></i>
+                Launch notes.txt
+                <small>25 bytes</small>
+              </div>
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="path">Downloads &nbsp; › &nbsp; Launch kit.zip &nbsp; › &nbsp; Print</div>
+            </div>
+            <div class="drag" aria-hidden="true">
+              <svg viewBox="0 0 34 35">
+                <path d="M2 2v24l6-6 5 11 5-2-5-11h9z" fill="#111" stroke="white" stroke-width="1.8" />
+                <circle cx="23" cy="24" r="9" fill="#36b848" />
+                <path d="M18 24h10m-5-5v10" stroke="white" stroke-width="2" />
+              </svg>
+              <i class="doc"></i>
+              <strong>Launch notes.txt</strong>
+            </div>
+            <button class="drop" aria-label="Copy notes to Desktop">
+              <i class="folder"></i>
+              <span aria-live="polite">Desktop</span>
+            </button>
+          </div>
+          <button class="peel-replay">↻ &nbsp; Replay copy</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="finder-demos.js"></script>
+</html>

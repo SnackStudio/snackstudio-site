@@ -1,297 +1,216 @@
 <!doctype html>
 <html lang="en">
-<head>
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peel · Snack Studio</title>
-<meta name="description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
-<link rel="canonical" href="https://snackstud.io/work/peel/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Snack Studio">
-<meta property="og:title" content="Peel · Snack Studio">
-<meta property="og:description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
-<meta property="og:url" content="https://snackstud.io/work/peel/">
-<meta property="og:image" content="https://snackstud.io/social/work-peel.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Peel · Snack Studio">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Peel · Snack Studio">
-<meta name="twitter:description" content="A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.">
-<meta name="twitter:image" content="https://snackstud.io/social/work-peel.jpg">
-<meta name="twitter:image:alt" content="Peel · Snack Studio">
-<link rel="stylesheet" href="/layout.css">
-<link rel="stylesheet" href="/chapter.css">
-<link rel="stylesheet" href="/work/products/products.css">
-<link rel="stylesheet" href="scenes.css">
-<script defer src="finder-demos.js"></script>
-<script defer src="/work/products/pose.js"></script>
-<script defer src="/work/products/viewer.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/work/peel/","name":"Peel · Snack Studio","description":"A Snack Studio case study on bringing archive browsing, previews, and search into macOS Finder.","inLanguage":"en","image":"https://snackstud.io/social/work-peel.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
-<script defer src="/analytics.js"></script>
-</head>
-<body class="inside chapter-work case-study">
-<a class="skip-nav" href="#main-content">Skip to content</a>
-<header class="site-header">
-<a href="/" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
-<nav aria-label="Main navigation">
-<a href="/work/" aria-current="location">Work</a>
-<a href="/studio/">Studio</a>
-<a href="/approach/">Approach</a>
-<a href="/journal/">Journal</a>
-<a href="/lab/">Lab</a>
-<a href="/contact/">Contact</a>
-</nav>
-<details class="mobile-menu">
-<summary>Menu</summary>
-<nav aria-label="Mobile navigation">
-<a href="/work/" aria-current="location">Work</a>
-<a href="/studio/">Studio</a>
-<a href="/approach/">Approach</a>
-<a href="/journal/">Journal</a>
-<a href="/lab/">Lab</a>
-<a href="/contact/">Contact</a>
-</nav>
-</details>
-<a class="button pink inquiry" href="/contact/">Talk about a build <span aria-hidden="true">↗</span></a>
-<script defer src="/mobile-menu.js"></script>
-</header>
-<main id="main-content" tabindex="-1" class="product-page peel-page">
-<section class="product-intro peel-hero" aria-labelledby="peel-title">
-  <div class="peel-hero-copy">
-    <a class="product-back" href="/work/">← All work</a>
-    <div class="peel-identity">
-      <img src="artwork/icon-dark.webp" alt="" width="368" height="374">
-      <span>Case study · macOS</span>
-    </div>
-    <h1 class="peel-headline" id="peel-title">Peel<em>.</em></h1>
-    <p class="peel-description">Making archives feel like part of Finder.</p>
-    <div class="peel-links">
-      <a class="button pink" href="#walkthrough">Explore the Finder demos <span aria-hidden="true">↓</span></a>
-      <a class="button peel-secondary" href="#design">Read the design approach</a>
-    </div>
-  </div>
-  <button type="button" class="product-pose peel-object food-peel" aria-label="Show Peel in motion" aria-pressed="false">
-    <img src="artwork/work-object.webp" alt="" width="438" height="448" fetchpriority="high">
-  </button>
-</section>
-<section id="design" class="peel-design" aria-labelledby="design-title">
-  <div class="peel-guide-intro">
-    <div><p class="peel-kicker">Design approach</p><h2 id="design-title">One file out of a ZIP<em>.</em></h2></div>
-    <p class="peel-design-summary">In this exhibit handoff, the job is to pull out one print label. The Finder captures trace the path from the original archive to the copied file.</p>
-  </div>
-  <div class="peel-capture-grid">
-    <article class="product-frame">
-      <h2>Open the handoff</h2>
-      <figure><a href="archive.webp" aria-label="Enlarge the archive capture"><img src="archive-detail.webp" loading="lazy" width="812" height="235" alt="Launch kit.zip sits beside its browse folder and the Selected folder in Finder."></a></figure>
-    </article>
-    <article class="product-frame">
-      <h2>Find the label</h2>
-      <figure><a href="browse.webp" aria-label="Enlarge the Print folder capture"><img src="browse-detail.webp" loading="lazy" width="812" height="235" alt="The Print folder contains Credits.txt and Exhibit label.txt."></a></figure>
-    </article>
-    <article class="product-frame">
-      <h2>Copy just that file</h2>
-      <figure><a href="selected.webp" aria-label="Enlarge the Selected folder capture"><img src="selected-detail.webp" loading="lazy" width="812" height="235" alt="Only Exhibit label.txt appears in the Selected folder."></a></figure>
-    </article>
-  </div>
-</section>
-<section id="walkthrough" class="peel-guide" aria-labelledby="walkthrough-title">
-  <div class="peel-guide-intro">
-    <div><p class="peel-kicker">Interaction &amp; engineering</p><h2 id="walkthrough-title">Finder, extended<em>.</em></h2></div>
-    <a class="peel-source" href="https://filesunwrapped.com/#how">Original demos on Peel’s site ↗</a>
-  </div>
-  <nav class="peel-demos-nav" aria-label="Finder demonstrations">
-    <a href="#quick-look">Quick Look</a><a href="#browse">Browse</a><a href="#extract">Extract</a><a href="#unlock">Unlock</a><a href="#spotlight">Spotlight</a>
-  </nav>
-<article id="quick-look" class="product-frame peel-example">
-  <div>
-    <h3>Preview a multipart archive</h3>
-    <p>Press Space on the first part of a multipart RAR to see the full track list and file sizes before unpacking it.</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Preview a multipart archive">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="look">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
-                    <div class="grid-view">
-                      <div class="item c1 r1 sel"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
-                      <div class="item c1 r2"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part2.rar</span></div>
-                    </div>
-                  </div>
-                  <div class="ql">
-                    <div class="ql-heading"><img src="finder-assets/rar.png" alt=""><div><b>album.part1.rar</b><small>Multipart RAR, 2 parts</small></div></div>
-                    <ul>
-                      <li><span>01 Opening.flac</span><span>48 MB</span></li>
-                      <li><span>02 Long Way Round.flac</span><span>61 MB</span></li>
-                      <li><span>03 Interlude.flac</span><span>12 MB</span></li>
-                      <li><span>04 Last Light.flac</span><span>55 MB</span></li>
-                      <li><span>artwork</span><span>Folder</span></li>
-                      <li class="in"><span>front.png</span><span>8.2 MB</span></li>
-                    </ul>
-                  </div>
-                  <div class="key">space</div>
-                </div>
-              </div>
-  </figure>
-</article>
-<article id="browse" class="product-frame peel-example">
-  <div>
-    <h3>Open a ZIP in Finder</h3>
-    <p>Double-click a ZIP in Browse mode to open it as a folder. With Automation permission, Peel can keep you in the same Finder window.</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Open a ZIP in Finder">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="open">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>
-                      <span class="wtitle"><span class="ta">Downloads</span><span class="tb"><svg viewBox="0 0 16 13" width="16" height="13" aria-hidden="true" style="flex:none"><path d="M1.5 2.5A1.5 1.5 0 0 1 3 1h3l1.3 1.3H13A1.5 1.5 0 0 1 14.5 3.8v6.7A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#54b2f6"/><path d="M1.5 4.5h13v6A1.5 1.5 0 0 1 13 12H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#3b9ae8"/></svg>trip-photos</span></span>
-                    </div>
-                    <div class="grid-view">
-                      <div class="item c1 r1" data-i="zip"><div class="ic"><img src="finder-assets/zip.png" alt=""></div><span class="lb">trip-photos.zip</span></div>
-                      <div class="item c2 r1"><div class="ic"><i class="fi pdf" data-t="PDF"></i></div><span class="lb">boarding-pass.pdf</span></div>
-                      <div class="item c3 r1"><div class="ic"><i class="fi img"></i></div><span class="lb">IMG_2041.heic</span></div>
-                      <div class="item c4 r1"><div class="ic"><i class="fi txt" data-t="TXT"></i></div><span class="lb">notes.txt</span></div>
-                      <div class="item c1 r2"><div class="ic"><div class="fol"></div></div><span class="lb">Receipts</span></div>
-                    </div>
-                    <div class="list">
-                      <div class="hd"><span>Name</span><span>Size</span><span>Kind</span></div>
-                      <div class="rw"><span><i class="mi f"></i>Lisbon</span><span>--</span><span>Folder</span></div>
-                      <div class="rw"><span><i class="mi f"></i>Porto</span><span>--</span><span>Folder</span></div>
-                      <div class="rw"><span><i class="mi i"></i>sunset-tram.heic</span><span>3.1 MB</span><span>HEIC image</span></div>
-                      <div class="rw"><span><i class="mi i"></i>pasteis.jpg</span><span>2.4 MB</span><span>JPEG image</span></div>
-                      <div class="rw"><span><i class="mi i"></i>miradouro.jpg</span><span>2.8 MB</span><span>JPEG image</span></div>
-                      <div class="rw"><span><i class="mi p"></i>boarding-pass.pdf</span><span>88 KB</span><span>PDF</span></div>
-                      <div class="rw"><span><i class="mi t"></i>itinerary.txt</span><span>4 KB</span><span>Plain text</span></div>
-                    </div>
-                  </div>
-                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-                </div>
-              </div>
-  </figure>
-</article>
-<article id="extract" class="product-frame peel-example">
-  <div>
-    <h3>Extract from the context menu</h3>
-    <p>We put three outcomes in Finder’s context menu: extract beside the archive, choose a destination, or reveal the extracted files. The demo shows the in-place path and its progress indicator.</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Extract from the context menu">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="menu">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Downloads</span></span></div>
-                    <div class="grid-view">
-                      <div class="item c1 r1" data-i="arc"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">project-assets.7z</span></div>
-                      <div class="item c2 r1 hidden" data-i="out"><div class="ic"><div class="fol"></div></div><span class="lb">project-assets</span></div>
-                      <div class="item c3 r1"><div class="ic"><img src="finder-assets/tar.png" alt=""></div><span class="lb">backup.tar.gz</span></div>
-                      <div class="item c4 r1"><div class="ic"><i class="fi pdf" data-t="PDF"></i></div><span class="lb">invoice.pdf</span></div>
-                    </div>
-                  </div>
-                  <div class="menu menu-peel">
-                    <div>Open</div>
-                    <div class="dim">Open With <span>›</span></div>
-                    <hr>
-                    <div>Get Info</div>
-                    <div>Rename</div>
-                    <hr>
-                    <div class="pl" data-i="peel"><img src="finder-assets/favicon.png" alt="">Peel</div>
-                    <div class="pl"><img src="finder-assets/favicon.png" alt="">Peel to…</div>
-                    <div class="pl"><img src="finder-assets/favicon.png" alt="">Peel &amp; Reveal</div>
-                  </div>
-                  <div class="hud"><img src="finder-assets/favicon.png" alt=""><span class="tx">Peeling project-assets.7z</span><span class="pc">0%</span><span class="bar"><i></i></span></div>
-                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-                </div>
-              </div>
-  </figure>
-</article>
-<article id="unlock" class="product-frame peel-example">
-  <div>
-    <h3>Open a password-protected archive</h3>
-    <p>The unlock prompt appears when the archive needs a password. The demo shows the retry after an incorrect entry. Saving the password in macOS Keychain is optional.</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Open a password-protected archive">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="lock">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Documents</span></span></div>
-                    <div class="grid-view">
-                      <div class="item c1 r1" data-i="arc"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">tax-2025.7z</span></div>
-                      <div class="item c2 r1 hidden" data-i="out"><div class="ic"><div class="fol"></div></div><span class="lb">tax-2025</span></div>
-                      <div class="item c1 r2"><div class="ic"><i class="fi txt" data-t="TXT"></i></div><span class="lb">to-do.txt</span></div>
-                    </div>
-                  </div>
-                  <div class="pw">
-                    <svg class="lock" viewBox="0 0 60 60" aria-hidden="true">
-                      <path class="shackle" d="M19 27V19a11 11 0 0 1 22 0v8" fill="none" stroke="#8a7a68" stroke-width="5" stroke-linecap="round"/>
-                      <rect x="12" y="26" width="36" height="28" rx="7" fill="#f26b1d"/>
-                      <circle cx="30" cy="38" r="4" fill="#fff"/><rect x="28" y="40" width="4" height="7" rx="2" fill="#fff"/>
-                    </svg>
-                    <b>"tax-2025.7z" is encrypted</b>
-                    <span class="hint2">Enter the password to open it.</span>
-                    <div class="field"></div>
-                    <div class="err">That password didn't work. Try again.</div>
-                    <div class="btns"><span>Cancel</span><span class="ok">Open</span></div>
-                  </div>
-                  <div class="cursor"><svg viewBox="0 0 22 30"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-                </div>
-              </div>
-  </figure>
-</article>
-<article id="spotlight" class="product-frame peel-example">
-  <div>
-    <h3>Find the archive with Spotlight</h3>
-    <p>Spotlight can match filenames inside tar, 7z, and RAR archives. The result names the enclosing archive and shows the matching file inside it.</p>
-    <button class="peel-replay" type="button" hidden aria-label="Replay: Find the archive with Spotlight">Replay demo ↻</button>
-  </div>
-  <figure class="peel-stage" aria-hidden="true">
-              <div class="scene" data-scene="spot">
-                <div class="canvas">
-                  <div class="win">
-                    <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="wtitle"><span class="ta">Music</span></span></div>
-                    <div class="grid-view">
-                      <div class="item c1 r1"><div class="ic"><img src="finder-assets/rar.png" alt=""></div><span class="lb">album.part1.rar</span></div>
-                      <div class="item c2 r1"><div class="ic"><img src="finder-assets/tar.png" alt=""></div><span class="lb">stems.tar.xz</span></div>
-                      <div class="item c3 r1"><div class="ic"><img src="finder-assets/7z.png" alt=""></div><span class="lb">demos.7z</span></div>
-                    </div>
-                  </div>
-                  <div class="spot">
-                    <div class="spot-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><span class="spot-t"></span><i class="spot-caret"></i></div>
-                    <ul class="spot-r">
-                      <li class="hit"><img src="finder-assets/rar.png" alt=""><span><b>album.part1.rar</b><small>contains front.png</small></span></li>
-                      <li><img src="finder-assets/7z.png" alt=""><span><b>demos.7z</b><small>contains front-cover.psd</small></span></li>
-                      <li><img src="finder-assets/tar.png" alt=""><span><b>stems.tar.xz</b><small>contains front-vocal.wav</small></span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-  </figure>
-</article>
-</section>
-<section class="peel-outro" aria-label="Peel releases and studio projects">
-  <div class="peel-release">
-    <img src="artwork/icon-dark.webp" alt="" width="368" height="374" loading="lazy">
-    <div><h2>Peel for macOS</h2><a class="peel-source" href="https://github.com/SnackStudio/peel-releases/releases">Installer and release notes ↗</a></div>
-  </div>
-  <div class="peel-next">
-    <a class="peel-next-project" href="/work/pretzel/">
-      <img src="/work/pretzel/artwork/work-object.webp" alt="" loading="lazy">
-      <span><small>Next project</small><strong>Pretzel <span aria-hidden="true">↗</span></strong></span>
-    </a>
-    <a class="product-return" href="/work/#product-families">All studio products →</a>
-  </div>
-</section>
-</main>
-<footer class="site-footer">
-<a href="/">Snack Studio</a>
-<a href="/work/">Work</a>
-<a href="/journal/">Journal</a>
-<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
-</footer>
-</body>
+  <head>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peel · Snack Studio</title>
+    <meta
+      name="description"
+      content="How Snack Studio designed Peel to browse a ZIP in Finder, preview its contents, and retrieve one 25-byte text file."
+    />
+    <link rel="canonical" href="https://snackstud.io/work/peel/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Snack Studio" />
+    <meta property="og:title" content="Peel · Snack Studio" />
+    <meta
+      property="og:description"
+      content="How Snack Studio designed Peel to browse a ZIP in Finder, preview its contents, and retrieve one 25-byte text file."
+    />
+    <meta property="og:url" content="https://snackstud.io/work/peel/" />
+    <meta property="og:image" content="https://snackstud.io/social/work-peel.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Peel · Snack Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Peel · Snack Studio" />
+    <meta
+      name="twitter:description"
+      content="How Snack Studio designed Peel to browse a ZIP in Finder, preview its contents, and retrieve one 25-byte text file."
+    />
+    <meta name="twitter:image" content="https://snackstud.io/social/work-peel.jpg" />
+    <meta name="twitter:image:alt" content="Peel · Snack Studio" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/chapter.css" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="/vendor/three/three.min.js"></script>
+    <script defer src="descent.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://snackstud.io/work/peel/",
+        "name": "Peel · Snack Studio",
+        "description": "How Snack Studio designed Peel to browse a ZIP in Finder, preview its contents, and retrieve one 25-byte text file.",
+        "inLanguage": "en",
+        "image": "https://snackstud.io/social/work-peel.jpg",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://snackstud.io/#studio",
+          "name": "Snack Studio",
+          "url": "https://snackstud.io/"
+        }
+      }
+    </script>
+    <script defer src="/analytics.js"></script>
+  </head>
+  <body class="inside chapter-work peel">
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a href="/" aria-label="Snack Studio home">
+        <img class="logo" src="/layout/wordmark.svg" alt="Snack Studio" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/work/" aria-current="location">Work</a>
+        <a href="/studio/">Studio</a>
+        <a href="/approach/">Approach</a>
+        <a href="/journal/">Journal</a>
+        <a href="/lab/">Lab</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="/work/" aria-current="location">Work</a>
+          <a href="/studio/">Studio</a>
+          <a href="/approach/">Approach</a>
+          <a href="/journal/">Journal</a>
+          <a href="/lab/">Lab</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </details>
+      <a class="button pink inquiry" href="/contact/">
+        Talk about a build
+        <span aria-hidden="true">↗</span>
+      </a>
+      <script defer src="/mobile-menu.js"></script>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="descent">
+        <section aria-labelledby="peel-title" id="return" class="board">
+          <div class="art">
+            <div class="sky" hidden><img hidden decoding="async" alt="" src="artwork/horizon.webp" /></div>
+            <div class="air">
+              <img
+                hidden
+                decoding="async"
+                alt="A return capsule descending under a parachute made from orange rind."
+                src="artwork/capsule.webp"
+              />
+            </div>
+            <div class="copy">
+              <p class="eyebrow">Peel &nbsp; / &nbsp; Client case study</p>
+              <h1 id="peel-title">
+                We built an entire
+                <br />
+                space program
+                <br />
+                to retrieve a
+                <br />
+                <span>25-byte text file.</span>
+              </h1>
+              <p class="deck">
+                We designed Peel so you can browse a ZIP in Finder and copy just the file you need.
+              </p>
+              <a class="dock" href="https://filesunwrapped.com/">
+                <img alt="" src="artwork/icon-dark.webp" />
+                <span>
+                  <strong>Peel for macOS</strong>
+                  <small>Visit the client site</small>
+                </span>
+                <i>↗</i>
+              </a>
+            </div>
+            <div class="playback" hidden><button id="descent-preview">Preview zoom</button></div>
+          </div>
+        </section>
+      </div>
+      <div class="content">
+        <div class="cloudbank" aria-hidden="true"></div>
+        <section class="brief" id="design">
+          <svg aria-hidden="true" class="hold" viewBox="0 0 2022 778">
+            <defs>
+              <linearGradient id="wall" x2="0" y2="1">
+                <stop stop-color="#061323" />
+                <stop offset=".68" stop-color="#0a2036" />
+                <stop offset="1" stop-color="#030b18" />
+              </linearGradient>
+              <radialGradient id="warm">
+                <stop stop-color="#ffaf32" stop-opacity=".82" />
+                <stop offset=".54" stop-color="#ff8316" stop-opacity=".38" />
+                <stop offset="1" stop-color="#ff7500" stop-opacity="0" />
+              </radialGradient>
+              <path
+                id="port"
+                d="M1292 241 H1514 Q1548 241 1556 279 L1594 455 Q1600 484 1569 484 H1241 Q1211 484 1218 450 L1256 279 Q1264 241 1292 241Z"
+              />
+              <clipPath id="inside"><use href="#port" /></clipPath>
+            </defs>
+            <use href="#port" stroke="#07101c" stroke-width="9" fill="url(#wall)" />
+            <g clip-path="url(#inside)" stroke="#86c9ec" stroke-opacity=".44" fill="none">
+              <path
+                d="M1309 271H1498L1539 442H1272Z M1309 271L1254 238 M1498 271L1554 238 M1272 442L1207 491 M1539 442L1602 490 M1210 392H1257L1282 264 M1600 392H1555L1530 264"
+              />
+              <path
+                d="M1298 331H1511M1292 358H1517M1286 385H1524M1280 413H1532M1347 271L1324 442M1460 271L1482 442M1404 271V442"
+                opacity=".38"
+              />
+              <path
+                d="M1250 373L1274 263H1291L1268 373Z M1540 373L1516 263H1533L1557 373Z"
+                stroke-width="3"
+              />
+              <ellipse cx="1404" cy="458" rx="117" ry="16" fill="#122d40" />
+              <ellipse cx="1404" cy="453" rx="103" ry="12" stroke="#a1d7f8" stroke-width="2" />
+              <ellipse cx="1404" cy="453" rx="82" ry="8" />
+              <path d="M1270 471H1540" stroke-dasharray="5 6" stroke-width="3" />
+              <g class="lamp" stroke="none">
+                <ellipse cx="1404" cy="368" rx="215" ry="202" fill="url(#warm)" />
+                <ellipse cx="1404" cy="453" rx="101" ry="12" fill="url(#warm)" />
+              </g>
+            </g>
+            <use href="#port" fill="none" stroke="#bbd9dc" stroke-width="2" />
+            <use class="lamp" href="#port" fill="none" stroke="#ffbd61" stroke-width="3" />
+          </svg>
+          <div class="parcel" aria-hidden="true"><div class="sheet"></div></div>
+          <div class="wrap">
+            <p class="tag">01 &nbsp; / &nbsp; The idea</p>
+            <h2>
+              Inside the
+              <br />
+              archive</h2>
+            <p class="summary">We wanted to see what was inside a ZIP before unpacking it.</p>
+          </div>
+        </section>
+        <iframe title="Peel in Finder" id="walkthrough" src="finder.html" loading="lazy"></iframe>
+        <section class="end">
+          <div class="sea"></div>
+          <div class="wrap">
+            <div class="landed">
+              <p class="tag">03 &nbsp; / &nbsp; Splashdown</p>
+              <h2>
+                Just the file
+                <br />
+                you wanted</h2>
+            </div>
+            <a class="visit" href="https://filesunwrapped.com/">Visit Peel for Mac ↗</a>
+          </div>
+        </section>
+        <nav class="more-work wrap" aria-label="Explore more work">
+          <a class="product-return" href="/work/#product-families">← All work</a>
+          <a class="next-project" href="/work/pistachio/">
+            <img loading="lazy" src="/work/pistachio/artwork/work-object.webp" alt="" />
+            <span>
+              <small>Next project</small>
+              <strong>
+                Pistachio
+                <span aria-hidden="true">→</span>
+              </strong>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </main>
+  </body>
 </html>

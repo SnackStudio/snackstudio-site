@@ -60,13 +60,27 @@ def check_device(browser, origin, routes, width, height):
                 assert bounds["x"] >= 574 or bounds["x"] + bounds["width"] <= 540, href
             card.click()
             assert page.url == origin + href
-            pose = page.locator(".product-pose")
-            pose.tap()
-            assert pose.get_attribute("aria-pressed") == "true", href
-            pose.tap()
-            assert pose.get_attribute("aria-pressed") == "false", href
-            assert page.locator(".product-frame img").count() >= 2, href
-            assert page.locator(".product-note .button, .peel-secondary").first.is_visible(), href
+            if href == "/work/peel/":
+                header = page.locator(".site-header")
+                assert header.evaluate("el => getComputedStyle(el).backgroundImage") == "none"
+                assert not page.get_by_role("button", name="Pause").count()
+                assert page.locator(".dock").is_visible()
+                demo = page.locator("#walkthrough")
+                demo.scroll_into_view_if_needed()
+                finder = page.frame_locator("#walkthrough")
+                finder.get_by_role("button", name="Copy just the notes").tap()
+                finder.locator("#copy .drop").tap()
+                finder.get_by_text("Copied · 25 bytes").wait_for()
+                assert page.locator(".next-project").get_attribute("href") == "/work/pistachio/"
+                assert page.locator(".visit").is_visible()
+            else:
+                pose = page.locator(".product-pose")
+                pose.tap()
+                assert pose.get_attribute("aria-pressed") == "true", href
+                pose.tap()
+                assert pose.get_attribute("aria-pressed") == "false", href
+                assert page.locator(".product-frame img").count() >= 2, href
+                assert page.locator(".product-note .button").first.is_visible(), href
             assert not page.locator("video[autoplay]").count(), href
             page.locator(".product-return").click()
             assert page.url == origin + "/work/#product-families"
