@@ -247,11 +247,11 @@
 }
 
 .band-intro {display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.band-intro>p {color:#d4c9d4;line-height:1.48;max-width:38ch;flex:1 1 28ch}
+.band-intro>p {color:#cbd1d4;line-height:1.48;max-width:38ch;flex:1 1 28ch}
 .band-intro .button {color:white}
-.process-band ol {margin:clamp(30px,4vw,64px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3vw}
+.process-band ol {position:relative;isolation:isolate;margin:clamp(30px,4vw,64px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3vw}
 .process-band li {position:relative}
-.process-band li svg {overflow:hidden;display:block;width:100%;margin-bottom:18px;background:radial-gradient(ellipse closest-side,#ff42851a,transparent)}
+.process-band li svg {overflow:hidden;display:block;width:100%;margin-bottom:18px;background:radial-gradient(ellipse closest-side,#ff428510,transparent)}
 .process-band li:nth-child(2) svg {background:radial-gradient(ellipse closest-side,#50beef20,transparent)}
 .process-band li:not(:last-child)::after {
   content:"";position:absolute;top:0;right:-1.5vw;width:36%;height:1px;margin-top:min(34.615%,105px);transform:translateX(50%);
@@ -264,7 +264,7 @@
 .process-band button:enabled {cursor:pointer}
 .process-band button:enabled::after {content:"";position:absolute;inset:0}
 .process-band button:enabled:is(:hover,:focus-visible) {color:#ff92be}
-.process-band li p {max-width:30ch;line-height:1.45;font-size:clamp(14px,1.2vw,19px);color:#d4c9d4}
+.process-band li p {max-width:30ch;line-height:1.45;font-size:clamp(14px,1.2vw,19px);color:#cbd1d4}
 @media(max-width:900px),(horizontal-viewport-segments:2) {
   .process-band ol {grid-template-columns:repeat(2,minmax(0,1fr))}
   .process-band li:nth-child(even)::after {display:none}
@@ -311,12 +311,24 @@
 @keyframes stars {from {transform:translateY(-60px);opacity:0} 40% {opacity:1} to {transform:translateY(60px);opacity:0}}
 
 /* Keep the backdrop continuous across the process and client rows. */
-.process-band,.collab-strip {background:linear-gradient(90deg,#170f1a,#29152a 55%,#180f20);color:#fff7fb;border:0}
-.process-band {padding-block:clamp(64px,7vw,132px);scroll-margin-top:8vw}
+.process-band,.collab-strip {color:#faf9f6;border:0}
+.process-band {
+  padding-block:clamp(64px,7vw,132px);scroll-margin-top:8vw;overflow:clip;
+  background:linear-gradient(#050607,#12191d 50%,#0c1013)
+}
+.process-band ol::before {content:"";grid-row:1/2}
+.process-band ol::before,.process-band ol::after {
+  position:absolute;inset:-24px auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M0 .5H112M0 28.5H112M0 56.5H112M0 84.5H112M.5 0V112M28.5 0V112M56.5 0V112M84.5 0V112' stroke='%23aedcea' stroke-opacity='.075'/%3E%3Cpath d='M52 56.5h9M56.5 52v9' stroke='%23aedcea' stroke-opacity='.27'/%3E%3C/svg%3E") center top;
+  mask-image:linear-gradient(transparent,#000 23%,#000 53%,transparent 80%)
+}
+@media(max-width:900px),(horizontal-viewport-segments:2) {
+  .process-band ol::after {content:"";grid-row:2/3}
+}
 .process-band .eyebrow,.collab-strip .eyebrow,.process-band li small,.process-band em {color:#ff81b2}
 .process-band h2 {font-size:clamp(46px,5vw,88px);margin:.22em 0}
-.collab-strip {padding:0 var(--content-inset) clamp(48px,5vw,100px)}
-.collab-heading {border-top:1px solid #ffc5dc36;padding-top:clamp(18px,2vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.collab-strip {background:linear-gradient(#0c1013,#000);padding:0 var(--content-inset) clamp(48px,5vw,100px)}
+.collab-heading {border-top:1px solid #cadae336;padding-top:clamp(18px,2vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .collab-strip a {font-size:14px;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .collab-logos {display:grid;grid-template-columns:repeat(8,1fr);align-items:center;gap:16px;margin-top:clamp(18px,2vw,40px)}
 .collab-strip img {width:100%;height:clamp(40px,3.7vw,64px);object-fit:contain;filter:grayscale(1) contrast(1.35) brightness(1.35);mix-blend-mode:screen}
