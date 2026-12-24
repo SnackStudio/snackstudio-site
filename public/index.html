@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.">
 <meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
 <meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
-<link rel="stylesheet" href="/layout.css?v=7621d7ebf1"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
-<link rel="stylesheet" href="/home-sections.css?v=40e1c82776">
+<link rel="stylesheet" href="/layout.css?v=5768c032e6"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
+<link rel="stylesheet" href="/home-sections.css?v=f8f88d800b">
 <script defer src="/home-sections.js?v=fff0e53375"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/","name":"Snack Studio · Interactive production for agencies","description":"Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.","inLanguage":"en","image":"https://snackstud.io/social/snack-studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"},"isPartOf":{"@type":"WebSite","@id":"https://snackstud.io/#website","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
@@ -165,13 +165,52 @@
     <img class="lunar-astronaut" src="/layout/universe/astronaut.webp" loading="lazy" alt="">
   </div>
 </nav>
-<section class="orbit-band home-band" aria-label="Collaborators and studio updates"><div class="collab-strip"><h2 class="eyebrow">Select clients &amp; collaborators</h2><div><img src="/layout/home-sections/collab-0.webp" alt="Adobe" loading="lazy"><img src="/layout/home-sections/collab-1.webp" alt="NVIDIA" loading="lazy"><img src="/layout/home-sections/collab-2.webp" alt="NASA" loading="lazy"><img src="/layout/home-sections/collab-3.webp" alt="Stripe" loading="lazy"><img src="/layout/home-sections/collab-4.webp" alt="Vercel" loading="lazy"><img src="/layout/home-sections/collab-5.webp" alt="ElevenLabs" loading="lazy"><img src="/layout/home-sections/collab-6.webp" alt="Blender" loading="lazy"><img src="/layout/home-sections/collab-7.webp" alt="Affinity" loading="lazy"></div><a href="/work/#partners">and more →</a></div><a class="orbit-journal" href="/journal/"><small>Journal</small><strong>Ideas, experiments,<br>and the road ahead.</strong><span aria-hidden="true">→</span></a><div class="orbit-signup"><small>Stay in orbit</small><strong>Get new projects,<br>research, and releases.</strong><form action="mailto:hi@zachshallbetter.com" method="get"><input type="hidden" name="subject" value="Snack Studio updates request"><label><input type="email" required name="body" aria-label="Your email for studio updates" placeholder="Enter your email"></label><button type="submit" aria-label="Request updates by email">→</button></form><small class="mail-note">Opens an email request.</small></div></section>
-<section class="contact-band"><div><h2>Still hungry?</h2><p>Send the brief, the launch date, and the piece you’d like us to own.</p></div><div class="contact-actions"><a class="button pink" href="/contact/#content">Talk about a build <span>↗</span></a><button class="button reel" type="button">Watch reel ▸</button></div></section></main><footer class="site-footer">
-<a href="/">Snack Studio</a>
-<a href="/work/">Work</a>
-<a href="/journal/">Journal</a>
-<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
-<p class="footer-owner">Snack Studio is run by <a href="https://zachshallbetter.com/">Zach Shallbetter</a>.</p>
+<section class="collab-strip home-band" id="collaborators" aria-labelledby="clients-title">
+  <div class="collab-heading">
+    <h2 class="eyebrow" id="clients-title">Clients &amp; collaborators</h2>
+    <a href="/work/#partners">See more →</a>
+  </div>
+  <div class="collab-logos">
+    <img src="/layout/home-sections/collab-0.webp" alt="Adobe">
+    <img src="/layout/home-sections/collab-1.webp" alt="NVIDIA">
+    <img src="/layout/home-sections/collab-2.webp" alt="NASA">
+    <img src="/layout/home-sections/collab-3.webp" alt="Stripe">
+    <img src="/layout/home-sections/collab-4.webp" alt="Vercel">
+    <img src="/layout/home-sections/collab-5.webp" alt="ElevenLabs">
+    <img src="/layout/home-sections/collab-6.webp" alt="Blender">
+    <img src="/layout/home-sections/collab-7.webp" alt="Affinity">
+  </div>
+</section>
+<section class="diner home-band" id="lunar-diner" aria-labelledby="diner-title">
+  <img class="diner-art" src="/layout/home-sections/lunar-diner.webp" alt="A chrome flying saucer diner on the moon, lit by a neon pink burger." loading="lazy">
+  <div class="diner-copy">
+    <p class="eyebrow">The Lunar Diner</p>
+    <h2 id="diner-title">Still hungry<em>?</em></h2>
+    <p>Grab a booth. Tell us what you’re making and when it needs to launch.</p>
+    <div class="contact-actions">
+      <a class="button pink" href="/contact/#content">Talk about a build <span aria-hidden="true">↗</span></a>
+      <button class="button reel" type="button">Watch reel</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a href="#home" aria-label="Snack Studio home"><img class="logo" src="/layout/wordmark.svg" alt="Snack Studio"></a>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="/work/">Work</a>
+    <a href="/journal/">Journal</a>
+    <a href="/contact/">Contact ↗</a>
+    <a href="#home">Back to top ↑</a>
+  </nav>
+  <form class="orbit-signup" action="mailto:hi@zachshallbetter.com" method="get">
+    <input type="hidden" name="subject" value="Snack Studio updates request">
+    <label for="updates-email">Get studio updates</label>
+    <input id="updates-email" type="email" required name="body" autocomplete="email" placeholder="Your email" aria-describedby="updates-note">
+    <button type="submit" aria-label="Request updates by email">→</button>
+    <small id="updates-note">Opens a draft in your email app.</small>
+  </form>
 </footer>
 <dialog><button class="close" aria-label="Close dialog">×</button><div class="dialog-body"></div></dialog>
 </body></html>

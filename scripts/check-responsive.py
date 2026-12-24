@@ -51,7 +51,12 @@ def check_device(browser, origin, routes, width, height):
         }""")
         assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
         assert universe.locator(".world-pause").is_hidden()
-        assert page.locator("footer").is_visible()
+        page.locator(".diner-art").evaluate("img => img.decode()")
+        assert page.locator('.diner a[href="/contact/#content"]').is_visible()
+        assert page.locator('.collab-strip a[href="/work/#partners"]').is_visible()
+        assert page.locator('.footer-links a[href="/journal/"]').is_visible()
+        assert page.locator(".orbit-signup input[type=email]").is_visible()
+        assert page.get_by_role("button", name="Watch reel").is_visible()
         assert page.locator("dialog .dialog-body").count() == 1
         if width == 1440:
             universe.locator('[data-world="work"]').focus()
@@ -80,7 +85,7 @@ def check_device(browser, origin, routes, width, height):
         if hinge == "vertical":
             for item in page.locator("#featured-projects .card, .capability-band li, .process-band li, "
                                      ".mix-board, .research-layout article, #snack-universe a, "
-                                     ".orbit-journal, .orbit-signup").all():
+                                     ".diner-copy, .collab-logos img, .footer-links, .orbit-signup").all():
                 rect = item.bounding_box()
                 assert rect["x"] >= 574 or rect["x"] + rect["width"] <= 540, item.inner_text()
         if width in (390, 1440):
