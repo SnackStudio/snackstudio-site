@@ -4,6 +4,6 @@ const sceneEntries = new IntersectionObserver(entries => {
     entry.target.classList.toggle('scene-entered', entry.isIntersecting);
   }
 });
-for (const scene of document.querySelectorAll('.world-backdrop,.project-band,.quote-band,.mast,.case-hero')) {
+for (const scene of document.querySelectorAll('.world-backdrop,.mast,.case-hero')) {
   sceneEntries.observe(scene);
 }

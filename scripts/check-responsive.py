@@ -33,18 +33,96 @@ def check_device(browser, origin, routes, width, height):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), route
             heading = page.locator("main h1").first.bounding_box()
             assert heading and heading["x"] + heading["width"] <= width + 1, route
+            if route == "/studio":
+                donut = page.locator('.mast [data-pass="near"]')
+                donut.evaluate("img => img.decode()")
+                assert "/layout/universe/donut" in donut.evaluate("img => img.currentSrc")
+                if width <= 700:
+                    art = donut.bounding_box()
+                    assert art and art["y"] + art["height"] <= heading["y"], "Donut overlaps title"
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
-        first = page.locator(".world-track a").first
-        start = first.get_attribute("href")
-        page.get_by_role("button", name="Next world").tap()
-        assert first.get_attribute("href") != start
-        page.get_by_role("button", name="Previous world").tap()
-        assert first.get_attribute("href") == start
+        universe = page.locator("#snack-universe")
+        assert universe.locator(".world-art img").count() == 5
+        broken = universe.locator("img").evaluate_all("""async images => {
+            const results = await Promise.allSettled(images.map(img => img.decode()));
+            return images.filter((img, i) => results[i].status === "rejected").map(img => img.src);
+        }""")
+        assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
+        assert universe.locator(".world-pause").is_hidden()
+        assert page.locator("#snack-universe + #how-we-work + #collaborators + #lunar-diner").count() == 1
+        steps = page.locator("#how-we-work li button")
+        assert steps.count() == 4 and all(step.is_disabled() for step in steps.all())
+        page.locator(".diner-art").scroll_into_view_if_needed()
+        page.locator(".diner-art").evaluate("img => img.decode()")
+        assert page.locator('.diner a[href="/contact/#content"]').is_visible()
+        assert page.locator('.collab-strip a[href="/work/#partners"]').is_visible()
+        assert page.locator('.footer-links a[href="/journal/"]').is_visible()
+        assert page.locator(".orbit-signup input[type=email]").is_visible()
+        assert page.get_by_role("button", name="Watch reel").is_visible()
+        assert page.locator("dialog .dialog-body").count() == 1
+        universe.scroll_into_view_if_needed()
+        if width == 1440:
+            universe.locator('[data-world="work"]').focus()
+            page.keyboard.press("Tab")
+            assert universe.get_attribute("data-preview") == "journal"
+            page.keyboard.press("Escape")
+            assert universe.get_attribute("data-preview") is None
+            page.emulate_media(reduced_motion="no-preference")
+            universe.locator(".world-pause").click()
+            assert "drifting" not in universe.get_attribute("class").split()
+            page.get_by_role("button", name="Resume world motion").click()
+            assert "drifting" in universe.get_attribute("class").split()
+            for step in steps.all():
+                step.click()
+                assert step.evaluate("el => el.closest('li').getAnimations({subtree:true}).length > 0")
+            logos = page.locator(".collab-logos")
+            logos.scroll_into_view_if_needed()
+            page.wait_for_function("""() => document.querySelector('.collab-logos')
+                .getAnimations({subtree:true}).length === 8""")
+            page.emulate_media(reduced_motion="reduce")
+            page.wait_for_function("""() => !document.querySelector('.collab-logos')
+                .getAnimations({subtree:true}).length""")
+        cards = page.locator("#featured-projects .card")
+        assert cards.count() == 3
+        for images, count in (("#featured-projects img", 3), (".mix-source img", 6), (".research-layout img", 4)):
+            art = page.locator(images)
+            assert art.count() == count
+            assert art.evaluate_all("""async images => {
+                await Promise.all(images.map(img => { img.loading = 'eager'; return img.decode(); }));
+                return images.every(img => img.naturalWidth > 0);
+            }""")
+        assert not page.locator('main a[href*="azimuth"]').count()
+        worlds = page.locator("#snack-universe a")
+        assert set(worlds.evaluate_all("items => items.map(a => a.getAttribute('href'))")) == {
+            "/work/", "/journal/", "/lab/", "/studio/", "/approach/"
+        }
+        for name in ("Work", "Journal", "Snack Lab", "Studio", "Approach"):
+            assert universe.get_by_role("link", name=name, exact=True).count() == 1
+        for item in cards.all() + worlds.all():
+            rect = item.bounding_box()
+            assert rect and rect["x"] >= 0 and rect["x"] + rect["width"] <= width + 1
+        if hinge == "vertical":
+            for item in page.locator("#featured-projects .card, .capability-band li, .process-band li, "
+                                     ".mix-board, .research-layout article, #snack-universe a, "
+                                     ".diner-copy, .collab-logos img, .footer-links, .orbit-signup").all():
+                rect = item.bounding_box()
+                assert rect["x"] >= 574 or rect["x"] + rect["width"] <= 540, item.inner_text()
+        if width in (390, 1440):
+            universe.get_by_role("link", name="Studio", exact=True).tap()
+            page.wait_for_url(origin + "/studio/")
+            assert page.locator(".scene-name").text_content() == "Donut Black Hole"
+            page.go_back()
+        page.locator('#snack-universe a[href="/lab/"]').tap()
+        page.wait_for_url(origin + "/lab/")
+        page.go_back()
         page.get_by_role("button", name="Use Portrait").tap()
         preview = page.locator(".mix-board output img")
         assert preview.get_attribute("src").endswith("/mix-portrait.webp")
+        assert page.locator('.mix-source[aria-pressed="true"]').get_attribute("data-source") == "portrait"
+        page.get_by_role("button", name="Use Neon").press("Enter")
+        assert preview.get_attribute("src").endswith("/mix-shoe.webp")
         page.get_by_label("Color mapping").uncheck()
         assert preview.evaluate("img => img.style.getPropertyValue('--gray')") == "1"
         if width <= 700:

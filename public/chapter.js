@@ -1,7 +1,7 @@
 // Depth is expressed relative to the near plane. Earth and distant dust
 // get a shorter camera move; the foreground takes most of the descent.
 const chapterDepths = {
-  studio:   {far: .025, middle: .59, near: 1},
+  studio:   {far: .025, middle: .32, near: .65},
   approach: {far: .02, middle: .47, near: .92},
   journal:  {far: .055, middle: .24, near: .40},
   lab:      {far: .05, middle: .55, near: 1},
@@ -14,7 +14,10 @@ function initChapterMotion(hero) {
   const still = hero.querySelector('.scene-art');
   const track = hero.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let planes = [];
+  // Some chapters share their artwork between the still and moving scenes.
+  let planes = [...hero.querySelectorAll('.scene-art[data-pass]')].map(image => ({
+    image, depth: chapterDepths[scene][image.dataset.pass]
+  }));
   let loading;
   let visible = true;
   let frame = 0;
@@ -79,9 +82,10 @@ function initChapterMotion(hero) {
   function sync() {
     previous = 0;
     if (reduced.matches) {
+      for (const {image} of planes) image.style.removeProperty('transform');
       aimX = aimY = gazeX = gazeY = 0;
       firstInput = undefined;
-    } else if (visible && !loading) {
+    } else if (visible && !planes.length && !loading) {
       // The original still stays in place if any pass cannot be decoded.
       loading = loadPlanes().catch(() => { loading = undefined; });
     }

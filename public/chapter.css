@@ -309,3 +309,9 @@
 
 .lab-demo .demo-controls {padding:12px 16px;border-top:1px solid #ffffff1f}
 .lab-study .lab-controls {margin-inline:16px}
+
+/* Carry the homepage drawing surface into the first spread below each mast. */
+.inside main :is(.work-featured,.studio-spread.process,.journal-archive#content,.chapter-row#content) {
+  background:linear-gradient(transparent,var(--paper) 360px),url('/layout/drafting-grid.svg') center top,#10181d;
+}
+.inside main :is(.work-featured,.studio-spread.process,.journal-archive#content,.chapter-row#content) .eyebrow {color:#ff91b6}

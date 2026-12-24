@@ -7,10 +7,10 @@ This release checkout serves the studio website directly from `public/`. Its can
 Start a registered local preview from the checkout.
 
 ```sh
-~/Projects/_worktrees/.register/reg serve studio-preview -- python3 -m http.server '{port}' --bind 127.0.0.1 --directory public
+~/Projects/_worktrees/.register/reg serve studio-preview -- python3 scripts/preview.py '{port}'
 ```
 
-Pass the printed origin to the responsive check. It exercises navigation and selected interactions across phone, tablet, spanned and desktop layouts in Chrome.
+Pass the printed origin to the responsive check. It verifies that the map artwork loads and exercises navigation and selected interactions across phone, tablet, spanned and desktop layouts in Chrome.
 
 ```sh
 ~/Projects/_worktrees/.register/reg build --label responsive -- uv run --no-project --with playwright python scripts/check-responsive.py "$PREVIEW_ORIGIN"

@@ -28,3 +28,31 @@
 
 .studio-steps article {justify-content:flex-start}
 .studio-steps article img {width:100%;margin-top:auto;object-fit:contain;background:#0a0c10}
+
+.chapter-studio [data-pass="middle"] {
+  mix-blend-mode:screen;
+  opacity:.72;
+  mask-image:linear-gradient(110deg,transparent 26%,black 76%);
+}
+.chapter-studio [data-pass="near"] {
+  width:52%;
+  top:5%;
+  height:90%;
+  object-fit:contain;
+  object-position:center;
+  transform-origin:28% 55%;
+}
+@media(max-width:700px) {
+  .chapter-studio .mast {flex-direction:column;align-items:stretch;padding-top:70px;gap:20px}
+  .studio-actions {flex-wrap:wrap;gap:12px}
+  .chapter-studio [data-pass="near"] {
+    position:relative;
+    inset:auto;
+    order:-1;
+    z-index:0;
+    margin:auto;
+    width:100%;
+    height:clamp(180px,54vw,310px);
+    transform-origin:40% 32%;
+  }
+}

@@ -112,7 +112,7 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
   gap:24px clamp(24px,3vw,64px);
   padding-block:clamp(64px,8vw,144px);
 }
-.studio-home .work-intro h2,.home-lab-heading h2,.studio-home .contact-band h2 {
+.studio-home .work-intro h2,.home-lab-heading h2 {
   font-size:clamp(42px,4.3vw,80px);line-height:.98;letter-spacing:-.055em;
 }
 .studio-home .work-intro h2 {max-width:12ch;margin:0 0 .38em}
@@ -154,13 +154,6 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
 .home-tools a:not(.home-link) {display:block;padding:14px 0;border-bottom:1px solid #312d36}
 .home-tools strong,.home-tools a:not(.home-link) span {display:block}
 .home-tools a:not(.home-link) span {margin-top:3px;color:#c8c4cb;line-height:1.4}
-.studio-home .contact-band {
-  min-height:clamp(240px,25vw,420px);padding-block:52px;justify-content:flex-start;gap:clamp(24px,5vw,80px);
-  background:#09070b linear-gradient(90deg,#09070b 5%,#09070be0 38%,transparent 92%) center/cover;
-  background-image:linear-gradient(90deg,#09070b 5%,#09070be0 38%,transparent 92%),url(/layout/catalog/pink-moon.webp);
-  background-position:center,right center;background-size:cover,auto 145%;background-repeat:no-repeat;
-}
-.studio-home .contact-band p {max-width:40ch;color:white}
 @media(max-width:1000px){
   .studio-home .featured {grid-template-columns:1fr}
   .studio-home .work-intro p {max-width:58ch}
@@ -172,7 +165,6 @@ dialog{background:#101117;color:white;padding:0;border:1px solid #444;max-width:
   .studio-home .projects .card {min-height:0}
   .studio-home .caption {padding:15px 38px 18px 15px}
   .home-lab-heading {align-items:flex-end;flex-wrap:wrap;gap:4px}
-  .studio-home .contact-band {flex-direction:column;align-items:flex-start;background-position:center,65% center}
 }
 
 :root {
@@ -262,13 +254,13 @@ a[href="/work/azimuth/"] {--project-focus:46% 55%}
 .home-capabilities img {object-fit:contain;aspect-ratio:1}
 
 @media (prefers-reduced-motion:no-preference) {
-  .scene-entered :is(.orbit-art,.scene-art,.case-back,.world-track) {
+  .scene-entered :is(.scene-art,.case-back,.world-track) {
     animation:scene-art-in .62s ease-out backwards;
   }
   .scene-entered :is(.band-intro h2,.world-intro h2,.mast h1,.case-heading h1,blockquote) {
     animation:scene-copy-in .48s cubic-bezier(.16,1,.3,1) 80ms backwards;
   }
-  .scene-entered :is(.feature-scenes,.world-controls,.band-intro p,.deck,.case-heading p,dl) {
+  .scene-entered :is(.band-intro p,.deck,.case-heading p,dl) {
     animation:scene-copy-in .44s cubic-bezier(.16,1,.3,1) 160ms backwards;
   }
   @keyframes scene-art-in {from {opacity:.68} to {opacity:1}}
