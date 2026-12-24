@@ -312,6 +312,6 @@
 
 /* Carry the homepage drawing surface into the first spread below each mast. */
 .inside main :is(.work-featured,.studio-spread.process,.journal-archive#content,.chapter-row#content) {
-  background:linear-gradient(transparent,var(--paper) 360px),url('/layout/drafting-grid.svg') center top,#10181d;
+  background:linear-gradient(transparent,var(--paper) 360px),url('/layout/drafting-grid.svg') center top,#101014;
 }
 .inside main :is(.work-featured,.studio-spread.process,.journal-archive#content,.chapter-row#content) .eyebrow {color:#ff91b6}

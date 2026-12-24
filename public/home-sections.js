@@ -49,11 +49,13 @@ settings.addEventListener('change', updateMix);
 
 // Move only the artwork. Link bounds stay fixed as the camera moves.
 {
-  const map = document.querySelector('#snack-universe');
+  const sky = document.querySelector('.research-sky');
+  const map = sky.querySelector('#snack-universe');
   const pause = map.querySelector('button');
 
   const worlds = map.querySelectorAll('.world-track a');
   let visible = false;
+  let crossing = false;
   let frame = 0;
   let pointerY = null;
   let hovered = null;
@@ -85,7 +87,7 @@ settings.addEventListener('change', updateMix);
     const rect = map.getBoundingClientRect();
     const scroll = (innerHeight - rect.top * 2 - rect.height) / (innerHeight + rect.height);
     const y = pointerY !== null ? (pointerY - rect.top) / rect.height - .5 : 0;
-    map.style.setProperty('--lift', (y * 14 + scroll * 24).toFixed(2) + 'px');
+    sky.style.setProperty('--lift', (y * 14 + Math.max(-1, Math.min(1, scroll)) * 24).toFixed(2) + 'px');
   }
   function scheduleDepth() {
     if (!frame && visible && !paused && !sectionMotion.matches) frame = requestAnimationFrame(renderDepth);
@@ -159,6 +161,7 @@ settings.addEventListener('change', updateMix);
       if (button) button.disabled = paused || sectionMotion.matches;
       if (paused || sectionMotion.matches) resetStep(step);
     }
+    sky.classList.toggle('crossing', crossing && !paused && !sectionMotion.matches);
     pause.hidden = sectionMotion.matches;
     map.classList.toggle('drifting', visible && !paused && !sectionMotion.matches);
     if (sectionMotion.matches || paused || !visible) {
@@ -183,5 +186,9 @@ settings.addEventListener('change', updateMix);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncMotion();
-  }).observe(map);
+  }).observe(sky);
+  new IntersectionObserver(([entry]) => {
+    crossing = entry.isIntersecting;
+    syncMotion();
+  }, {rootMargin:'0px 0px -20% 0px'}).observe(map);
 }

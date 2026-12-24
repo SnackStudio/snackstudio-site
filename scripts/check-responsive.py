@@ -51,7 +51,10 @@ def check_device(browser, origin, routes, width, height):
         }""")
         assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
         assert universe.locator(".world-pause").is_hidden()
-        assert page.locator("#snack-universe + #how-we-work + #collaborators + #lunar-diner").count() == 1
+        sky = page.locator(".research-sky")
+        sky.locator(".star-field").evaluate("img => img.decode()")
+        assert sky.locator(".research-band + #snack-universe").count() == 1
+        assert page.locator(".research-sky + #how-we-work + #collaborators + #lunar-diner").count() == 1
         steps = page.locator("#how-we-work li button")
         assert steps.count() == 4 and all(step.is_disabled() for step in steps.all())
         page.locator(".diner-art").scroll_into_view_if_needed()
@@ -91,7 +94,9 @@ def check_device(browser, origin, routes, width, height):
         page.wait_for_function("() => document.querySelector('.research-layout button').disabled")
         if width in (390, 1440):
             page.emulate_media(reduced_motion="no-preference")
+            page.wait_for_function("() => !document.querySelector('.research-layout button').disabled")
             for diagram in diagrams.all():
+                diagram.scroll_into_view_if_needed()
                 if width == 390:
                     diagram.tap()
                 else:
