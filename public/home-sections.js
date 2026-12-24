@@ -38,7 +38,7 @@ settings.addEventListener('change', updateMix);
   let visible = false;
   let paused = false;
   let frame = 0;
-  let pointer = null;
+  let pointerY = null;
   let hovered = null;
   let focused = null;
 
@@ -67,9 +67,7 @@ settings.addEventListener('change', updateMix);
     frame = 0;
     const rect = map.getBoundingClientRect();
     const scroll = (innerHeight - rect.top * 2 - rect.height) / (innerHeight + rect.height);
-    const x = pointer ? (pointer.x - rect.left) / rect.width - .5 : 0;
-    const y = pointer ? (pointer.y - rect.top) / rect.height - .5 : 0;
-    map.style.setProperty('--look', (x * 32).toFixed(2) + 'px');
+    const y = pointerY !== null ? (pointerY - rect.top) / rect.height - .5 : 0;
     map.style.setProperty('--lift', (y * 14 + scroll * 24).toFixed(2) + 'px');
   }
   function scheduleDepth() {
@@ -89,11 +87,11 @@ settings.addEventListener('change', updateMix);
     syncMotion();
   });
   map.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
-    pointer = {x:event.clientX, y:event.clientY};
+    if (event.pointerType === 'touch' || event.clientY === pointerY) return;
+    pointerY = event.clientY;
     scheduleDepth();
   });
-  map.addEventListener('pointerleave', () => { pointer = null; scheduleDepth(); });
+  map.addEventListener('pointerleave', () => { pointerY = null; scheduleDepth(); });
   window.addEventListener('scroll', scheduleDepth, {passive:true});
   window.addEventListener('resize', scheduleDepth);
   motion.addEventListener('change', syncMotion);

@@ -52,7 +52,7 @@
 .process-band img {display:block;width:100%;aspect-ratio:1.58;object-fit:cover;border:1px solid #48464d;border-radius:6px}
 .feature-intro h2,.world-intro h2 {font-size:clamp(36px,4.8vw,78px);line-height:1;margin:.22em 0 0}
 .world-backdrop {
-  --look:0px;--lift:0px;--ground:clamp(172px,18vw,345px);
+  --lift:0px;--ground:clamp(172px,18vw,345px);
   position:relative;isolation:isolate;overflow:hidden;background:#030308;
   padding:clamp(56px,6vw,110px) var(--content-inset) calc(var(--ground) + 2.5vw)
 }
@@ -112,11 +112,10 @@
     from {transform:translateY(-3%) rotate(calc(-1 * var(--tilt)))}
     to {transform:translateY(3%) rotate(var(--tilt))}
   }
-  .world-sky,.lunar-scene,.lunar-astronaut {transition:transform .38s ease-out}
-  .world-sky {transform:translate(calc(var(--look) * .22),calc(var(--lift) * .25))}
-  .world-art {translate:calc(var(--look) * var(--depth)) calc(var(--lift) * var(--depth));transition-property:filter,scale,translate;transition-duration:.34s,.46s,.36s}
-  .lunar-scene {transform:translate(calc(-.72 * var(--look)),calc(-.38 * var(--lift)))}
-  .lunar-astronaut {transform:translateX(calc(-.12 * var(--look)))}
+  .world-sky,.lunar-scene {transition:transform .38s ease-out}
+  .world-sky {transform:translateY(calc(var(--lift) * .25))}
+  .world-art {translate:0 calc(var(--lift) * var(--depth));transition-property:filter,scale,translate;transition-duration:.34s,.46s,.36s}
+  .lunar-scene {transform:translateY(calc(-.38 * var(--lift)))}
 }
 @media(max-width:850px), (horizontal-viewport-segments:2) {
   .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px;--ground:150px}
