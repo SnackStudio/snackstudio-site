@@ -162,7 +162,21 @@ def check_device(browser, origin, routes, width, height):
         if width <= 700:
             for control in page.locator(".mix-settings label").all():
                 assert control.bounding_box()["height"] >= 44
-        page.goto(origin + "/work/#product-families")
+        page.goto(origin + "/work/")
+        page.evaluate("document.fonts.ready")
+        for image in page.locator(".work-sky img").all():
+            image.scroll_into_view_if_needed()
+            image.evaluate("img => img.decode()")
+        assert page.locator(".work-sky").evaluate("""sky => {
+            const left = sky.querySelector("h1").getBoundingClientRect().left;
+            return ["#work-title", ".project-feature"].every(selector =>
+                Math.abs(sky.querySelector(selector).getBoundingClientRect().left - left) < 1);
+        }""")
+        for label, count in (("Worlds", 1), ("Products", 2), ("All", 3)):
+            page.locator(".filters").get_by_role("button", name=label, exact=True).click()
+            assert page.locator(".project-feature:visible").count() == count
+        page.locator('.work-links a[href="#product-families"]').click()
+        page.wait_for_url(origin + "/work/#product-families")
         products = page.locator(".product-card")
         assert products.count() == 5, "Work collection is missing a product"
         for card in products.all():
