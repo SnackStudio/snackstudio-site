@@ -52,6 +52,8 @@ def check_device(browser, origin, routes, width, height):
         assert not broken, f"Missing map artwork at {width} × {height}: {broken}"
         assert universe.locator(".world-pause").is_hidden()
         assert page.locator("#snack-universe + #how-we-work + #collaborators + #lunar-diner").count() == 1
+        steps = page.locator("#how-we-work li button")
+        assert steps.count() == 4 and all(step.is_disabled() for step in steps.all())
         page.locator(".diner-art").scroll_into_view_if_needed()
         page.locator(".diner-art").evaluate("img => img.decode()")
         assert page.locator('.diner a[href="/contact/#content"]').is_visible()
@@ -72,6 +74,9 @@ def check_device(browser, origin, routes, width, height):
             assert "drifting" not in universe.get_attribute("class").split()
             page.get_by_role("button", name="Resume world motion").click()
             assert "drifting" in universe.get_attribute("class").split()
+            for step in steps.all():
+                step.click()
+                assert step.evaluate("el => el.closest('li').getAnimations({subtree:true}).length > 0")
             logos = page.locator(".collab-logos")
             logos.scroll_into_view_if_needed()
             page.wait_for_function("""() => document.querySelector('.collab-logos')

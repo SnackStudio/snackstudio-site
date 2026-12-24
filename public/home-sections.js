@@ -73,6 +73,39 @@ settings.addEventListener('change', updateMix);
   function scheduleDepth() {
     if (!frame && visible && !paused && !motion.matches) frame = requestAnimationFrame(renderDepth);
   }
+  const steps = [...document.querySelectorAll('#how-we-work li')];
+  function resetStep(step) {
+    step.classList.remove('running');
+  }
+  function replay(step, delay = 0) {
+    if (paused || motion.matches) return;
+    resetStep(step);
+    // Resolve the resting style before restarting even a completed CSS animation.
+    step.getAnimations({subtree:true});
+    step.style.setProperty('--start', delay + 'ms');
+    step.classList.add('running');
+  }
+  const watchSteps = new IntersectionObserver(entries => {
+    let delay = 0;
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .35) {
+        replay(entry.target, delay);
+        delay += 900;
+      } else resetStep(entry.target);
+    }
+  }, {threshold:.35});
+  for (const step of steps) {
+    const button = step.querySelector('button');
+    watchSteps.observe(step);
+    button.addEventListener('click', () => replay(step));
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) replay(step);
+    });
+    step.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') replay(step);
+    });
+  }
+
   const clients = document.querySelector('.collab-logos');
   const marks = [...clients.querySelectorAll('img')];
   const pulses = new Map();
@@ -101,6 +134,10 @@ settings.addEventListener('change', updateMix);
 
   function syncMotion() {
     if (paused || motion.matches) pulses.forEach(pulse => pulse.cancel());
+    for (const step of steps) {
+      step.querySelector('button').disabled = paused || motion.matches;
+      if (paused || motion.matches) resetStep(step);
+    }
     pause.hidden = motion.matches;
     map.classList.toggle('drifting', visible && !paused && !motion.matches);
     if (motion.matches || paused || !visible) {

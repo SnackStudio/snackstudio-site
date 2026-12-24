@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://snackstud.io/social/snack-studio.jpg">
 <meta name="twitter:image:alt" content="Astronauts and a lander on the pink cookie moon beneath Earth.">
 <link rel="stylesheet" href="/layout.css?v=5768c032e6"><script defer src="scene.js?v=709578ba3a"></script><script defer src="/layout.js?v=9a16af8ea7"></script>
-<link rel="stylesheet" href="/home-sections.css?v=1b0ff76c55">
-<script defer src="/home-sections.js?v=bfa1eb09fc"></script>
+<link rel="stylesheet" href="/home-sections.css?v=586e9ba147">
+<script defer src="/home-sections.js?v=60ebfca484"></script>
 <script defer src="/scene-entry.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://snackstud.io/","name":"Snack Studio · Interactive production for agencies","description":"Hand us an installation, a campaign feature, or a difficult integration. Your agency leads the creative. Snack owns the agreed build through launch and handoff.","inLanguage":"en","image":"https://snackstud.io/social/snack-studio.jpg","publisher":{"@type":"Organization","@id":"https://snackstud.io/#studio","name":"Snack Studio","url":"https://snackstud.io/"},"isPartOf":{"@type":"WebSite","@id":"https://snackstud.io/#website","name":"Snack Studio","url":"https://snackstud.io/"}}</script>
 <script defer src="/analytics.js"></script>
@@ -164,7 +164,120 @@
     <img class="lunar-astronaut" src="/layout/universe/astronaut.webp" loading="lazy" alt="">
   </div>
 </nav>
-<section class="process-band home-band" id="how-we-work" aria-label="Our approach"><div class="band-intro"><p class="eyebrow">Our approach</p><h2>How we<br>build<em>.</em></h2><p>We start with the interaction that matters most. You get to try it before we build everything around it.</p><a class="button pink" href="/approach/">Our process <span aria-hidden="true">→</span></a></div><ol><li><small>01</small><h3>Explore</h3><p>Pick the one thing a visitor should be able to do.</p><div><img src="/layout/home-sections/explore.webp" alt="" loading="lazy"></div></li><li><small>02</small><h3>Prototype</h3><p>Try it on the device your audience will use.</p><div><img src="/layout/home-sections/prototype.webp" alt="" loading="lazy"></div></li><li><small>03</small><h3>Build</h3><p>Connect the design, motion and code. Test them together.</p><div><img src="/layout/home-sections/build.webp" alt="" loading="lazy"></div></li><li><small>04</small><h3>Launch</h3><p>Go live and show your team how to run it.</p><div><img src="/layout/home-sections/launch.webp" alt="" loading="lazy"></div></li></ol></section>
+<section class="process-band home-band" id="how-we-work" aria-labelledby="process-title">
+  <div class="band-intro">
+    <div>
+      <p class="eyebrow">Our approach</p>
+      <h2 id="process-title">How we build<em>.</em></h2>
+    </div>
+    <p>We start with the interaction that matters most. You get to try it before we build everything around it.</p>
+    <a class="button pink" href="/approach/">Our process <span aria-hidden="true">→</span></a>
+  </div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="hull">
+        <stop stop-color="#a494b8"/><stop offset=".18" stop-color="#ffede9"/><stop offset=".38" stop-color="#fff"/>
+        <stop offset=".8" stop-color="#a28ba8"/><stop offset=".94" stop-color="#775572"/><stop offset="1" stop-color="#ffc0d9"/>
+      </linearGradient>
+      <linearGradient id="enamel">
+        <stop stop-color="#bd084b"/><stop offset=".23" stop-color="#ff7595"/><stop offset=".48" stop-color="#fc2869"/>
+        <stop offset=".88" stop-color="#920838"/><stop offset="1" stop-color="#ff5787"/>
+      </linearGradient>
+      <linearGradient id="exhaust" x2="0" y2="1">
+        <stop stop-color="#fffbe2"/><stop offset=".25" stop-color="#ffaf65"/><stop offset=".65" stop-color="#ff2b7d"/><stop offset="1" stop-color="#ff2072" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lens" cx=".32" cy=".22" r=".8">
+        <stop stop-color="#abfaff"/><stop offset=".3" stop-color="#3789be"/><stop offset=".78" stop-color="#0b1537"/><stop offset="1" stop-color="#334068"/>
+      </radialGradient>
+      <linearGradient id="scan">
+        <stop stop-color="#ff78ac" stop-opacity="0"/><stop offset="1" stop-color="#ff447c" stop-opacity=".6"/>
+      </linearGradient>
+      <g id="fairing">
+        <path d="M-17-21Q-14-40 0-54Q14-40 17-21Q0-16-17-21" fill="url(#enamel)"/>
+        <path d="M-11-27Q-9-37-3-44" stroke="#ffcfce" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="cabin">
+        <path d="M-17-21Q0-16 17-21Q23 4 13 25Q0 29-13 25Q-23 4-17-21" fill="url(#hull)"/>
+        <circle cy="-3" r="12" fill="#412643" stroke="#fff0e7"/>
+        <circle cy="-3" r="9" fill="url(#lens)" stroke="#b399ae"/>
+        <path d="M-6-5Q-5-9 0-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-16 16Q0 20 16 16L14 22Q0 26-14 22Z" fill="url(#enamel)"/>
+      </g>
+      <g id="engine">
+        <path d="M-12 25H12L14 36Q0 39-14 36Z" fill="#513b57" stroke="#c391aa"/>
+        <path d="M-12 29Q0 32 12 29M-13 33Q0 36 13 33" fill="none" stroke="#e2c3bf"/>
+        <path d="M-18 4Q-36 17-31 43Q-26 28-11 26ZM18 4Q36 17 31 43Q26 28 11 26Z" fill="url(#enamel)"/>
+        <path d="M0 10Q-7 23 0 43Q7 23 0 10" fill="url(#enamel)"/>
+      </g>
+    </defs>
+  </svg>
+  <ol>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 90)">
+          <g fill="none" stroke="#ff89b4" stroke-opacity=".45">
+            <circle r="70" stroke-dasharray="1 4" stroke-width="4"/><circle r="63"/><circle r="42"/><circle r="21"/>
+            <path d="M-78 0H78M0-78V78M-46-46L46 46M-46 46L46-46" stroke-dasharray="2 4"/>
+          </g>
+          <g class="scanner">
+            <path d="M0 0L-61-16A63 63 0 0 1 0-63Z" fill="url(#scan)"/>
+            <path d="M0 0V-63" stroke="#ffafcf" stroke-width="2"/>
+          </g>
+          <g fill="#ff5596"><circle r="4"/><circle cx="-31" cy="30" r="3"/><circle cx="-23" cy="-13" r="2"/></g>
+          <g transform="translate(33 -32)" stroke="#ffb3c9">
+            <circle class="echo" r="15" fill="none"/><circle r="6" fill="#ff346c"/>
+          </g>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Explore"><small>01</small> Explore</button></h3>
+      <p>Pick the one thing a visitor should be able to do.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 93) rotate(29)" fill="none" stroke="#a8e5ff">
+          <path stroke-opacity=".5" stroke-dasharray="3 4" d="M0-90V85M-70-66H65M-70 54H65M-47-79V73M47-79V73M-66-24H65M-66 31H65"/>
+          <g class="draft" stroke-width="1.5">
+            <path pathLength="1" d="M0-66Q-40-24-16 31L-18 45H18L16 31Q40-24 0-66ZM-21-25Q0-19 21-25M-16 31Q0 36 16 31M-23 6Q-43 23-39 54Q-34 36-16 31M23 6Q43 23 39 54Q34 36 16 31"/>
+            <circle pathLength="1" cy="-4" r="14"/><circle pathLength="1" cy="-4" r="10"/>
+            <path pathLength="1" d="M-20 20Q0 25 20 20M-18 26Q0 31 18 26M0 13Q-8 30 0 54Q8 30 0 13" stroke="#ff74ac"/>
+          </g>
+          <path d="M-57-66V54M-60-62L-57-66L-54-62M-60 50L-57 54L-54 50" stroke="#ff74ac"/>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Prototype"><small>02</small> Prototype</button></h3>
+      <p>Try it on the device your audience will use.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(130 95) rotate(22)">
+          <path d="M-26-69V68M26-69V68M0-81V74" stroke="#ff8eb5" stroke-dasharray="2 4" opacity=".55"/>
+          <path d="M-40-44H-50V44H-40M40-44H50V44H40" stroke="#ff8eb5" opacity=".55" fill="none"/>
+          <use class="nose" href="#fairing" y="-20"/>
+          <use href="#cabin"/>
+          <use class="motor" href="#engine" y="20"/>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Build"><small>03</small> Build</button></h3>
+      <p>Connect the design, motion and code. Test them together.</p>
+    </li>
+    <li>
+      <svg aria-hidden="true" viewBox="0 0 260 180">
+        <g transform="translate(148 72) rotate(41)">
+          <path class="streaks" d="M-53-34V-5M-44 15V72M-29 73V90M49-20V33M36 53V95M62 45V53" stroke="#ff93bd" opacity=".6"/>
+          <g class="liftoff">
+            <g class="flame">
+              <path d="M-13 36Q-15 51 0 138Q15 51 13 36Z" fill="url(#exhaust)"/>
+              <path d="M-7 36L0 84L7 36" fill="#fff8d9"/>
+            </g>
+            <use href="#fairing"/><use href="#cabin"/><use href="#engine"/>
+          </g>
+        </g>
+      </svg>
+      <h3><button type="button" disabled aria-label="Replay Launch"><small>04</small> Launch</button></h3>
+      <p>Go live and show your team how to run it.</p>
+    </li>
+  </ol>
+</section>
 <section class="collab-strip home-band" id="collaborators" aria-labelledby="clients-title">
   <div class="collab-heading">
     <h2 class="eyebrow" id="clients-title">Clients &amp; collaborators</h2>
