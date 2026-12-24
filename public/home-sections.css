@@ -1,4 +1,12 @@
 .studio-home {font-kerning:normal;font-synthesis:none}
+.studio-home .site-header {padding-inline:var(--content-inset)}
+.studio-home .moon-overlay .intro {margin-inline-start:var(--content-inset)}
+@media (max-width:330px) {
+  .studio-home .site-header .inquiry {padding-inline:7px}
+}
+/* Hang the first stroke of Archivo Black's I, P and H on the eyebrow edge. */
+.moon-overlay h1 > span:first-child,#home-lab-title,#research-title,#process-title {text-indent:-.06em}
+#diner-title {text-indent:-.03em}
 .studio-home .moon-overlay h1 {letter-spacing:-.04em;line-height:1.02}
 .studio-home :is(.summary p,.feature-detail,.capability-band p,.mix-intro p,.research-layout p,.process-band p,.diner-copy p) {
   text-wrap:balance;
@@ -85,7 +93,6 @@
   position:relative;isolation:isolate;overflow:hidden;background:transparent;
   padding:clamp(56px,6vw,110px) var(--content-inset) calc(var(--ground) + 2.5vw)
 }
-.world-intro {padding-inline:2vw}
 .world-intro .eyebrow {color:#ff72ad;font-size:clamp(12px,1.15vw,19px);letter-spacing:.21em}
 .world-intro h2 {font-size:clamp(46px,6.4vw,112px);margin-top:.1em}
 .world-sky,.lunar-scene,.flight-path {position:absolute;pointer-events:none;z-index:-1}
@@ -142,7 +149,6 @@
   .star-field {height:86%}
   .world-backdrop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:28px 12px;--ground:150px}
   .world-track {display:contents}
-  .world-intro {padding:0}
   .world-intro h2 {font-size:clamp(32px,7vw,56px);text-wrap:balance}
   .world-intro .eyebrow {font-size:10px}
   .flight-path {display:none}

@@ -8,7 +8,7 @@ PUBLIC = Path(__file__).resolve().parents[1] / "public"
 # CSS viewport dimensions. The spanned Duo has two 540px panels and a 34px hinge.
 VIEWPORTS = (
     (320, 640), (390, 844), (844, 390), (540, 720), (720, 540),
-    (768, 1024), (1024, 768), (1114, 720), (720, 1114), (1440, 900),
+    (768, 1024), (1024, 768), (1114, 720), (720, 1114), (1440, 900), (1920, 1080),
 )
 HINGES = {(1114, 720): "vertical", (720, 1114): "horizontal"}
 
@@ -43,6 +43,14 @@ def check_device(browser, origin, routes, width, height):
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
+        page.evaluate("document.fonts.ready")
+        edges = page.evaluate("""() => [
+            '.site-header .logo', '#kicker', '#headline', '#work-heading', '#capability-heading',
+            '.mix-kicker', '#home-lab-title', '.research-intro .eyebrow', '#research-title',
+            '.world-intro .eyebrow', '#universe-title', '#process-title', '#clients-title',
+            '#diner-title', '.footer-brand .logo'
+        ].map(selector => document.querySelector(selector).getBoundingClientRect().left)""")
+        assert max(edges) - min(edges) < 1, f"Homepage alignment at {width} × {height}: {edges}"
         universe = page.locator("#snack-universe")
         assert universe.locator(".world-art img").count() == 5
         broken = universe.locator("img").evaluate_all("""async images => {
