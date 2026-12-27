@@ -25,7 +25,8 @@
 <meta name="twitter:image:alt" content="Studio · Snack Studio">
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/chapter.css">
-<link rel="stylesheet" href="/studio/studio.css?v=singularity-3">
+<link rel="stylesheet" href="/studio/studio.css?v=assembly-1">
+<script type="module" src="/studio/assembly.js"></script>
 <script defer src="/vendor/three/three.min.js"></script>
 <script type="module" src="/studio/singularity/scene.js"></script>
 <script defer src="/chapter.js?v=a95211c0d7"></script>
@@ -76,38 +77,104 @@
 <small class="scene-name">Donut Singularity<span> · Drag to rotate</span></small>
 </section>
 </div>
-<!-- capabilities -->
-<ul class="home-capabilities" aria-label="Studio capabilities" id="capabilities">
-  <li><img src="/layout/home-sections/capability-cube.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Interactive <br>Experiences</strong><p>Products, platforms, <br>and playful systems.</p></div></li>
-  <li><img src="/layout/home-sections/capability-globe.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Real-World <br>Intelligence</strong><p>Spatial, physical, <br>and sensor-driven.</p></div></li>
-  <li><img src="/layout/home-sections/capability-atom.webp" width="96" height="96" loading="lazy" alt=""><div><strong>Simulation <br>&amp; Visualization</strong><p>Engines, worlds, <br>and scientific systems.</p></div></li>
-  <li><img src="/layout/home-sections/capability-sliders.webp" width="96" height="96" loading="lazy" alt=""><div><strong>AI-Enabled <br>Products</strong><p>Useful, grounded, <br>and human-centered.</p></div></li>
-  <li><img src="/layout/home-sections/capability-layers.webp" width="96" height="96" loading="lazy" alt=""><div><strong>End-to-End <br>Delivery</strong><p>From concept to <br>shipped experience.</p></div></li>
-</ul>
-<!-- end capabilities -->
-<section class="process studio-spread" id="process">
-<div class="work-intro"><p class="eyebrow">Our approach</p><h2>From idea to experience<em>.</em></h2><p>Your team owns the creative direction. We prototype the difficult part early so you can see how it feels before committing to the build.</p><a class="button pink" href="/approach/">See how we work ↗</a></div>
-<div class="studio-steps">
-<article><div><h3>Discover</h3><p>Identify the audience, the constraints, and what has to work on launch day.</p></div><img src="/layout/process/discover.webp" alt="" loading="lazy"></article>
-<article><div><h3>Design</h3><p>Put a working sketch in someone’s hands and watch what they do.</p></div><img src="/layout/process/design.webp" alt="" loading="lazy"></article>
-<article><div><h3>Build</h3><p>Connect the interface, content, and underlying systems.</p></div><img src="/layout/process/build.webp" alt="" loading="lazy"></article>
-<article><div><h3>Ship</h3><p>Test on real devices and leave your team ready to run it.</p></div><img src="/layout/process/ship.webp" alt="" loading="lazy"></article>
-</div></section>
-<section class="featured studio-spread"><div class="work-intro"><p class="eyebrow">What we work on</p><h2>Different worlds<em>.</em><br>Same appetite<em>.</em></h2><p>Alongside agency builds, we develop our own products and research. Explore the work behind each discipline, or browse our <a href="/work/#product-families">studio products</a>.</p><a class="journal-link" href="/work/">Explore all work ↗</a></div>
-<div class="projects">
-<a class="card" href="/work/azimuth/"><img src="/layout/azimuth-cloud-light.webp" loading="lazy" alt=""><span class="caption"><strong>Worlds</strong><small>Real-time planetary rendering</small><b aria-hidden="true">↗</b></span></a>
-<a class="card" href="/work/infinite-suite/"><img src="/layout/infinite-suite.webp" loading="lazy" alt=""><span class="caption"><strong>Stories</strong><small>Spatial manga readers</small><b aria-hidden="true">↗</b></span></a>
-<a class="card" href="/work/cando/"><img src="/layout/cando-companion.webp" loading="lazy" alt=""><span class="caption"><strong>People</strong><small>Guided workouts</small><b aria-hidden="true">↗</b></span></a>
-<a class="card" href="/lab/"><img src="/layout/catalog/audio-reactive.webp" loading="lazy" alt=""><span class="caption"><strong>Experiments</strong><small>Sound and interactive tools</small><b aria-hidden="true">↗</b></span></a>
-</div></section>
-<section class="studio-spread studio-practice"><div class="work-intro"><p class="eyebrow">Inside the studio</p><h2>Built for building<em>.</em></h2><p>You work directly with Zach Shallbetter, co-founder of Uxiliary. Snack can deliver under your agency’s name, from the first prototype through launch and handoff.</p></div>
-<div class="studio-gallery">
-<img src="/layout/workshop/desk.webp" loading="lazy" alt="Earth rendering on a studio monitor">
-<img src="/layout/workshop/sketches.webp" loading="lazy" alt="A wall of illustrations and working sketches">
-<img src="/layout/workshop/shelf.webp" loading="lazy" alt="Pink Snack light and astronaut figures">
-<img src="/layout/workshop/lounge.webp" loading="lazy" alt="A sunlit seating area by the studio windows">
-</div></section>
-<section class="contact-band work-contact"><div><h2>Hungry for<br>what’s next<em>?</em></h2><p>Send us the brief, the launch date, and the piece you’d like us to own.</p><a class="button pink" href="/contact/">Talk about a build ↗</a></div></section>
+<div class="studio-space">
+<section id="capabilities">
+  <p class="eyebrow">Capabilities</p>
+  <h2>What we do<em>.</em></h2>
+  <ul class="disciplines">
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <defs><pattern id="squares" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0H12"/></pattern></defs>
+        <g fill="url(#squares)"><rect width="60" height="60" transform="matrix(.8 .32 0 1 28 24)"/><rect width="60" height="60" transform="matrix(.8 -.32 0 1 76 43)"/><rect width="60" height="60" transform="matrix(.8 .32 -.8 .32 76 5)"/></g>
+        <circle cx="76" cy="43" r="4"/><path class="pointer" d="M87 60l40 16-16 5 14 18-9 6-13-19-9 14Z"/>
+      </svg>
+      Interactive<br>experiences
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <circle class="guide" cx="80" cy="55" r="51" stroke-dasharray="1 4"/>
+        <g id="meridian"><ellipse cx="80" cy="55" rx="17" ry="44"/><ellipse cx="80" cy="55" rx="33" ry="44"/></g>
+        <use href="#meridian" transform="rotate(90 80 55)"/>
+        <path d="M80 0v110M22 55h116"/><path class="sweep" d="M80 55l22-38a44 44 0 0 1 22 38Z"/><circle cx="80" cy="55" r="3"/>
+      </svg>
+      Real-world<br>intelligence
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <defs><path id="ridge" d="M0 0Q16 6 32-12T60-24T94 0"/></defs>
+        <g transform="translate(5 71) skewY(19) scale(.92 1)">
+          <g id="contours"><use href="#ridge"/><use href="#ridge" x="5" y="-5"/><use href="#ridge" x="10" y="-10"/><use href="#ridge" x="15" y="-15"/></g>
+          <use href="#contours" x="20" y="-20"/><use href="#contours" x="40" y="-40"/><use href="#contours" x="60" y="-60"/>
+          <use class="profile" href="#ridge" x="30" y="-30"/>
+        </g>
+      </svg>
+      Simulation &amp;<br>visualization
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <path d="M25 52 47 19 82 9 120 23 135 58 110 93 62 101 25 52 80 58 47 19 135 58 62 101 82 9 110 93 25 52 120 23 80 58 110 93M47 19 62 101 120 23M82 9 135 58 80 58"/>
+        <circle cx="25" cy="52" r="4"/><circle cx="47" cy="19" r="3"/><circle cx="82" cy="9" r="4"/><circle cx="120" cy="23" r="4"/><circle cx="135" cy="58" r="3"/><circle cx="110" cy="93" r="4"/><circle cx="62" cy="101" r="4"/><circle cx="80" cy="58" r="6"/>
+      </svg>
+      AI-enabled<br>products
+    </li>
+    <li>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <ellipse cx="80" cy="55" rx="74" ry="27" transform="rotate(-30 80 55)" stroke-dasharray="3 3"/>
+        <g transform="rotate(22 80 55)">
+          <path d="M48 55h64M80 27v60"/><g fill="url(#squares)"><rect x="12" y="42" width="36" height="26"/><rect x="112" y="42" width="36" height="26"/></g>
+          <rect x="63" y="39" width="34" height="32" rx="6"/><ellipse cx="80" cy="38" rx="15" ry="6"/><circle cx="80" cy="56" r="6"/><circle cx="80" cy="26" r="3"/>
+        </g>
+      </svg>
+      End-to-end<br>delivery
+    </li>
+  </ul>
+</section>
+<section id="process">
+  <div class="flight">
+    <div class="flight-copy">
+      <p class="eyebrow">Our approach</p>
+      <h2>From idea to <br>experience<em>.</em></h2>
+      <ol>
+        <li><button type="button" aria-controls="phase-1" aria-expanded="true"><span>01</span>Discover</button><p id="phase-1">Identify the audience, the constraints, and what has to work on launch day.</p></li>
+        <li><button type="button" aria-controls="phase-2" aria-expanded="true"><span>02</span>Design</button><p id="phase-2">Put a working sketch in someone’s hands and watch what they do.</p></li>
+        <li><button type="button" aria-controls="phase-3" aria-expanded="true"><span>03</span>Build</button><p id="phase-3">Connect the interface, content, and underlying systems.</p></li>
+        <li><button type="button" aria-controls="phase-4" aria-expanded="true"><span>04</span>Ship</button><p id="phase-4">Test on real devices and leave your team ready to run it.</p></li>
+      </ol>
+      <a class="studio-link" href="/approach/">See how we work <em>↗</em></a>
+    </div>
+    <div class="assembly" aria-hidden="true">
+      <div class="guides"></div>
+      <img src="/studio/assembly/cracker.webp" alt="" loading="lazy">
+      <img src="/studio/assembly/chocolate.webp" alt="" loading="lazy">
+      <img src="/studio/assembly/deck.webp" alt="" loading="lazy">
+      <img src="/studio/assembly/mallow.webp" alt="" loading="lazy">
+      <img src="/studio/assembly/cracker.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+<section class="studio-work">
+  <p class="eyebrow">What we work on</p>
+  <div class="studio-line"><h2>Different worlds<em>.</em> Same appetite<em>.</em></h2><a class="studio-link" href="/work/">Explore all work <em>↗</em></a></div>
+  <div class="studio-covers">
+    <a href="/work/azimuth/"><img src="/layout/scenes/earth-limb.webp" loading="lazy" alt="">Worlds <em>↗</em></a>
+    <a href="/work/infinite-suite/"><img src="/work/cover-infinite.webp" loading="lazy" alt="">Stories <em>↗</em></a>
+    <a href="/work/cando/"><img src="/work/cover-cando.webp" loading="lazy" alt="">People <em>↗</em></a>
+    <a href="/lab/"><img src="/layout/catalog/audio-reactive.webp" loading="lazy" alt="">Experiments <em>↗</em></a>
+  </div>
+  <a class="studio-link" href="/work/#product-families">Studio products <em>↗</em></a>
+</section>
+<section class="studio-room">
+  <div><img src="/studio/assembly/room.webp" alt="Donut and satellite blueprints at a lunar workstation" loading="lazy" width="1500" height="1000">
+    <img src="/work/products/astronaut.webp" alt="" loading="lazy"></div>
+  <div><p class="eyebrow">Inside the studio</p><h2>Built for<br>building<em>.</em></h2>
+    <p>You work directly with Zach Shallbetter, co-founder of Uxiliary. We can build under your agency’s name from prototype to launch.</p>
+  </div>
+</section>
+<section class="studio-line studio-invite">
+  <h2>Hungry for what’s next<em>?</em></h2>
+  <a class="button pink" href="/contact/">Talk about a build ↗</a>
+</section>
+</div>
 </main>
 <footer class="site-footer">
 <a href="/">Snack Studio</a>

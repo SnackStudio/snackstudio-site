@@ -52,6 +52,26 @@ def check_device(browser, origin, routes, width, height):
                 if width <= 700:
                     art = donut.bounding_box()
                     assert art and art["y"] + art["height"] <= heading["y"], "Donut overlaps title"
+                flight = page.locator(".flight")
+                assert page.locator("#process.pinned").count() == 0, "Reduced motion pinned the page"
+                flight.locator("button").last.press("Enter")
+                assert flight.locator("#phase-4").is_visible()
+                assert flight.locator(".assembly img").count() == 5
+                flight.locator(".assembly img").evaluate_all("imgs => Promise.all(imgs.map(img => img.decode()))")
+                if width in (390, 1440):
+                    page.emulate_media(reduced_motion="no-preference")
+                    page.locator("#process.pinned").wait_for()
+                    for phase in (0, 1, 2, 3, 2, 1, 0):
+                        flight.evaluate("""(el, i) => {
+                            const track = el.parentElement;
+                            const start = scrollY + track.getBoundingClientRect().top;
+                            const length = track.offsetHeight - el.offsetHeight;
+                            scrollTo({top: start + length * (i + .5) / 4, behavior: 'instant'});
+                        }""", phase)
+                        page.locator(f'.flight[data-phase="{phase}"]').wait_for(timeout=2500)
+                        assert abs(flight.bounding_box()["y"]) < 1, "Assembly left viewport"
+                        assert flight.locator(f"#phase-{phase + 1}").is_visible()
+                    page.emulate_media(reduced_motion="reduce")
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
