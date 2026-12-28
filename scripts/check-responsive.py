@@ -33,6 +33,13 @@ def check_device(browser, origin, routes, width, height):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), route
             heading = page.locator("main h1").first.bounding_box()
             assert heading and heading["x"] + heading["width"] <= width + 1, route
+            if route == "/approach":
+                assert page.locator(".expedition a[href^='/journal/']:not([href='/journal/'])").count() == 4
+                assert page.locator("#content.pinned").count() == 0
+                page.wait_for_function("document.querySelector('.kit').style.getPropertyValue('--open') === '0deg'", timeout=2500)
+                for scan in page.locator(".scan input").all():
+                    scan.press("End")
+                    assert scan.evaluate("el => el.parentNode.style.getPropertyValue('--split') === '100%'")
             if route == "/studio":
                 donut = page.locator('.mast [data-pass="near"]')
                 assert donut.evaluate("el => getComputedStyle(el).maskImage === 'none' && getComputedStyle(el).opacity === '1'"), "Stars show through donut"
@@ -58,20 +65,24 @@ def check_device(browser, origin, routes, width, height):
                 assert flight.locator("#phase-4").is_visible()
                 assert flight.locator(".assembly img").count() == 5
                 flight.locator(".assembly img").evaluate_all("imgs => Promise.all(imgs.map(img => img.decode()))")
-                if width in (390, 1440):
-                    page.emulate_media(reduced_motion="no-preference")
-                    page.locator("#process.pinned").wait_for()
-                    for phase in (0, 1, 2, 3, 2, 1, 0):
-                        flight.evaluate("""(el, i) => {
-                            const track = el.parentElement;
-                            const start = scrollY + track.getBoundingClientRect().top;
-                            const length = track.offsetHeight - el.offsetHeight;
-                            scrollTo({top: start + length * (i + .5) / 4, behavior: 'instant'});
-                        }""", phase)
-                        page.locator(f'.flight[data-phase="{phase}"]').wait_for(timeout=2500)
-                        assert abs(flight.bounding_box()["y"]) < 1, "Assembly left viewport"
-                        assert flight.locator(f"#phase-{phase + 1}").is_visible()
-                    page.emulate_media(reduced_motion="reduce")
+            if route in ("/approach", "/studio") and width in (390, 1440):
+                page.emulate_media(reduced_motion="no-preference")
+                panel = page.locator(".pinned > :is(.mission,.flight)")
+                panel.wait_for(timeout=3000)
+                for phase in (0, 1, 2, 3, 2, 1, 0):
+                    panel.evaluate("""(el, i) => {
+                        const track = el.parentElement;
+                        const start = scrollY + track.getBoundingClientRect().top;
+                        const length = track.offsetHeight - el.offsetHeight;
+                        scrollTo({top: start + length * (i + .5) / 4, behavior: 'instant'});
+                    }""", phase)
+                    panel.locator("li").nth(phase).locator("p").wait_for(timeout=2500)
+                    assert abs(panel.bounding_box()["y"]) < 1, "Process left viewport"
+                    if route == "/studio":
+                        assert panel.get_attribute("data-phase") == str(phase)
+                    else:
+                        assert panel.locator(".rover input").input_value() == ("94", "58", "30", "5")[phase]
+                page.emulate_media(reduced_motion="reduce")
             menu = page.locator(".mobile-menu summary")
             assert menu.is_visible() or page.locator('.site-header > nav').is_visible(), route
         page.goto(origin + "/#snack-universe")
